@@ -82,10 +82,28 @@ export interface CarDetails {
 	updatedAt: string
 }
 
-export type CreateCarInput = Omit<
+type CarBaseFields = Omit<
 	CarDetails,
-	'id' | 'createdAt' | 'updatedAt' | 'client' | 'deals'
+	| 'id'
+	| 'createdAt'
+	| 'updatedAt'
+	| 'client'
+	| 'clientId'
+	| 'deals'
+	| 'purchasePrice'
+	| 'sellingPrice'
 >
+
+export type CreateCarInput = CarBaseFields & {
+	purchasePrice: number
+	sellingPrice: number
+	vin: string | null
+	licensePlate: string | null
+	color: string | null
+	equipment: string | null
+	showroom: string | null
+	comments: string | null
+}
 
 export type UpdateCarInput = Partial<CreateCarInput>
 

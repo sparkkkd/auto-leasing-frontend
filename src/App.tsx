@@ -5,6 +5,7 @@ import { routes } from '@/shared/routes'
 
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute'
 
+import { CarsPage } from '@/pages/cars/CarsPage'
 import { LoginPage } from '@/pages/login/LoginPage'
 import { TestUIPage } from '@/pages/test-ui/TestUIPage'
 
@@ -26,6 +27,7 @@ function App() {
 				{/* Protected routes */}
 				<Route element={<ProtectedRoute />}>
 					<Route path={routes.dashboard} element={<DashboardPage />} />
+					<Route path={routes.cars.list} element={<CarsPage />} />
 				</Route>
 
 				{/* Redirect to login/dashboard */}

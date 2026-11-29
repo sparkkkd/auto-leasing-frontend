@@ -1,7 +1,7 @@
-import { useAuth } from '@/hooks/useAuth'
+import { useAuth } from '@/features/auth/useAuth'
 import { Navigate, Outlet } from 'react-router-dom'
 
-import type { UserRole } from '@/shared/types'
+import type { UserRole } from '@/entities/user/types'
 
 interface RoleGuardProps {
 	allowedRoles: UserRole[]

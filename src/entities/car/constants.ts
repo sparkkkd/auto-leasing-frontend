@@ -6,6 +6,17 @@ interface StatusMeta {
 	variant: BadgeVariant
 }
 
+export const CAR_STATUS_VALUES = [
+	'IN_STOCK',
+	'IN_WORK',
+	'RESERVED',
+	'SOLD',
+	'REPAIR',
+	'IN_PURCHASE',
+	'FOR_ISSUE',
+	'SEIZED',
+] as const
+
 export const CAR_STATUS_MAP: Record<CarStatus, StatusMeta> = {
 	IN_STOCK: { label: 'На складе', variant: 'success' },
 	IN_WORK: { label: 'В работе', variant: 'info' },

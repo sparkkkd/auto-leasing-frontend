@@ -145,3 +145,13 @@ export const truncate = (
 	if (!value) return fallback
 	return value.length > maxLength ? `${value.slice(0, maxLength)}…` : value
 }
+
+// Initials
+export const getInitials = (person: {
+	firstName?: string | null
+	lastName?: string | null
+}): string => {
+	const first = person.firstName?.charAt(0)?.toUpperCase() || ''
+	const last = person.lastName?.charAt(0)?.toUpperCase() || ''
+	return `${last}${first}` || '—'
+}

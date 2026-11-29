@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import { z } from 'zod'
 
 import { loginApi } from '@/entities/user/api'
-import { useAuth } from '@/hooks/useAuth'
+import { useAuth } from '@/features/auth/useAuth'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { routes } from '@/shared/routes'
 import toast from 'react-hot-toast'

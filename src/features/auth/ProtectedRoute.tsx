@@ -1,7 +1,8 @@
-import { refreshApi } from '@/entities/user/api'
-import { useAuth } from '@/hooks/useAuth'
 import { useEffect, useState } from 'react'
 import { Navigate, Outlet } from 'react-router-dom'
+
+import { refreshApi } from '@/entities/user/api'
+import { useAuth } from '@/features/auth/useAuth'
 
 export const ProtectedRoute = () => {
 	const { isAuthenticated, setAuth, logout } = useAuth()
