@@ -1,38 +1,54 @@
-import clsx from 'clsx'
+import { cn } from '@/shared/utils'
 import { type HTMLAttributes } from 'react'
 
 export type BadgeVariant = 'default' | 'success' | 'warning' | 'danger' | 'info'
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 	variant?: BadgeVariant
+	isDot?: boolean
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-	default: 'bg-gray-700 text-white',
-	success: 'bg-success text-white',
+	default: 'bg-wash text-muted',
+	success: 'bg-green-bg text-green',
 	warning: 'bg-warning text-dark',
-	danger: 'bg-error text-white',
+	danger: 'bg-red-bg text-red',
 	info: 'bg-blue-500 text-white',
+}
+
+const dotVariantStyles: Record<BadgeVariant, string> = {
+	default: 'bg-muted',
+	success: 'bg-green',
+	warning: 'bg-dark',
+	danger: 'bg-red',
+	info: 'bg-white',
 }
 
 export const Badge = ({
 	variant = 'default',
 	className,
 	children,
-	...props
+	isDot,
 }: BadgeProps) => {
 	return (
 		<span
-			className={clsx(
+			className={cn(
 				'inline-flex items-center',
-				'px-2.5 py-0.5',
+				'px-[7px] py-1',
 				'text-xs font-medium',
 				'rounded-full',
 				variantStyles[variant],
 				className,
 			)}
-			{...props}
 		>
+			{isDot && (
+				<div
+					className={cn(
+						'mt-[1px] mr-1.5 w-1.5 h-1.5 rounded-full',
+						dotVariantStyles[variant],
+					)}
+				/>
+			)}
 			{children}
 		</span>
 	)

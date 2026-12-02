@@ -1,14 +1,7 @@
+import type { CAR_STATUS_VALUES } from '@/entities/car/constants'
 import type { DealStatus } from '@/entities/deal/types'
 
-export type CarStatus =
-	| 'IN_STOCK'
-	| 'IN_WORK'
-	| 'RESERVED'
-	| 'SOLD'
-	| 'REPAIR'
-	| 'IN_PURCHASE'
-	| 'FOR_ISSUE'
-	| 'SEIZED'
+export type CarStatus = (typeof CAR_STATUS_VALUES)[number]
 
 export interface CarListItem {
 	id: string

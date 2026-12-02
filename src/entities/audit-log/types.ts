@@ -10,16 +10,39 @@ export type EntityType =
 	| 'DEAL'
 	| 'PAYMENT'
 	| 'DOCUMENT'
+	| 'EXPENSE'
 
-export interface AuditLog {
+export type AuditSnapshot = Record<string, string>
+
+export interface AuditLogListItem {
 	id: string
-	userId: string
-	user: User
+	action: AuditAction
+	entityType: EntityType
+	entityId: string
+	summary: AuditSnapshot | null
+	user: Pick<User, 'name' | 'role'>
+	createdAt: string
+}
+
+export interface AuditLogDetails {
+	id: string
 	action: AuditAction
 	entityType: EntityType
 	entityId: string
 	changes: Record<string, unknown>
-	ipAddress?: string
-	userAgent?: string
+	summary: AuditSnapshot | null
+	previousState: AuditSnapshot | null
+	user: Omit<User, 'createdAt' | 'updatedAt'>
+	ipAddress: string | null
+	userAgent: string | null
+	createdAt: string
+}
+
+export interface RecentActivity {
+	id: string
+	action: AuditAction
+	entityType: EntityType
+	summary: AuditSnapshot | null
+	userName: string
 	createdAt: string
 }

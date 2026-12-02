@@ -1,7 +1,8 @@
 import api from '@/shared/api/axios'
 
+import type { AuditLogDetails, AuditLogListItem, RecentActivity } from './types'
+
 import type { PaginatedResponse } from '@/shared/types'
-import type { AuditLog } from './types'
 
 export const getAuditLogsApi = (params?: {
 	page?: number
@@ -11,4 +12,10 @@ export const getAuditLogsApi = (params?: {
 	action?: string
 	dateFrom?: string
 	dateTo?: string
-}) => api.get<PaginatedResponse<AuditLog>>('/audit-logs', { params })
+}) => api.get<PaginatedResponse<AuditLogListItem>>('/audit-logs', { params })
+
+export const getAuditLogByIdApi = (id: string) =>
+	api.get<AuditLogDetails>(`/audit-logs/${id}`)
+
+export const getRecentAuditLogApi = () =>
+	api.get<RecentActivity[]>('/audit-logs/recent')

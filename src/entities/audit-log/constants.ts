@@ -22,6 +22,7 @@ export const ENTITY_TYPE_MAP: Record<EntityType, string> = {
 	DEAL: 'Сделка',
 	PAYMENT: 'Платёж',
 	DOCUMENT: 'Документ',
+	EXPENSE: 'Расход',
 }
 
 export const AUDIT_ACTION_OPTIONS = Object.entries(AUDIT_ACTION_MAP).map(

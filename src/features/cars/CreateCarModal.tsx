@@ -1,43 +1,14 @@
 import { Button, Input, Modal } from '@/components/ui'
-import { CAR_STATUS_OPTIONS, CAR_STATUS_VALUES } from '@/entities/car/constants'
+import { CAR_STATUS_OPTIONS } from '@/entities/car/constants'
 import { useCreateCar } from '@/entities/car/hooks'
-import { getApiErrorMessage } from '@/shared/api/api-error'
 import {
-	licensePlateSchema,
-	notesSchema,
-	optionalString,
-	requiredString,
-	vinSchema,
-} from '@/shared/utils/validation/schemas'
+	carFormSchema,
+	type CarFormValues,
+} from '@/features/cars/lib/car-schemas'
+import { getApiErrorMessage } from '@/shared/api/api-error'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
-import { z } from 'zod'
-
-const createCarSchema = z.object({
-	make: requiredString('Укажите марку'),
-	model: requiredString('Укажите модел'),
-	year: z
-		.number({ error: 'Должно быть числом' })
-		.min(1900, { error: 'Минимальный год: 1900' })
-		.max(new Date().getFullYear() + 1, { error: 'Некорректный год' }),
-	vin: vinSchema,
-	licensePlate: licensePlateSchema,
-	color: optionalString(),
-	equipment: optionalString(),
-	showroom: optionalString(),
-	purchasePrice: z
-		.number({ error: 'Должно быть числом' })
-		.min(0, { error: 'Цена не может быть отрицательной' }),
-	sellingPrice: z
-		.number({ error: 'Должно быть числом' })
-		.min(0, { error: 'Цена не может быть отрицательной' }),
-	status: z.enum(CAR_STATUS_VALUES),
-	comments: optionalString(),
-	notes: notesSchema,
-})
-
-type CreateCarFormValues = z.infer<typeof createCarSchema>
 
 interface CreateCarModalProps {
 	isOpen: boolean
@@ -50,8 +21,8 @@ export const CreateCarModal = ({ isOpen, onClose }: CreateCarModalProps) => {
 		handleSubmit,
 		reset,
 		formState: { errors, isSubmitting },
-	} = useForm<CreateCarFormValues>({
-		resolver: zodResolver(createCarSchema),
+	} = useForm<CarFormValues>({
+		resolver: zodResolver(carFormSchema),
 		defaultValues: {
 			make: '',
 			model: '',
@@ -71,7 +42,7 @@ export const CreateCarModal = ({ isOpen, onClose }: CreateCarModalProps) => {
 
 	const { mutateAsync: createCar } = useCreateCar()
 
-	const onSubmit = async (data: CreateCarFormValues) => {
+	const onSubmit = async (data: CarFormValues) => {
 		try {
 			await createCar(data)
 			toast.success('Машина успешна создана')

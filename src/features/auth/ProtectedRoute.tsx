@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, Outlet } from 'react-router-dom'
 
+import { Spinner } from '@/components/ui'
 import { refreshApi } from '@/entities/user/api'
 import { useAuth } from '@/features/auth/useAuth'
 
@@ -29,8 +30,8 @@ export const ProtectedRoute = () => {
 
 	if (isLoading) {
 		return (
-			<div className='min-h-screen flex items-center justify-center bg-dark'>
-				<div className='text-accent text-xl'>Загрузка...</div>
+			<div className='min-h-screen flex items-center justify-center'>
+				<Spinner size='lg' />
 			</div>
 		)
 	}

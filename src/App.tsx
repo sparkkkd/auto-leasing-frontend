@@ -6,15 +6,10 @@ import { routes } from '@/shared/routes'
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute'
 
 import { CarsPage } from '@/pages/cars/CarsPage'
+import { DashboardPage } from '@/pages/dashboard/DashboardPage'
 import { LoginPage } from '@/pages/login/LoginPage'
 import { TestUIPage } from '@/pages/test-ui/TestUIPage'
-
-const DashboardPage = () => (
-	<div className='p-10 text-2xl'>
-		<h1>Дашборд</h1>
-		<p>Вы успешно авторизованы!</p>
-	</div>
-)
+import { MainLayout } from '@/widgets/MainLayout'
 
 function App() {
 	return (
@@ -26,8 +21,10 @@ function App() {
 
 				{/* Protected routes */}
 				<Route element={<ProtectedRoute />}>
-					<Route path={routes.dashboard} element={<DashboardPage />} />
-					<Route path={routes.cars.list} element={<CarsPage />} />
+					<Route element={<MainLayout />}>
+						<Route path={routes.dashboard} element={<DashboardPage />} />
+						<Route path={routes.cars.list} element={<CarsPage />} />
+					</Route>
 				</Route>
 
 				{/* Redirect to login/dashboard */}
