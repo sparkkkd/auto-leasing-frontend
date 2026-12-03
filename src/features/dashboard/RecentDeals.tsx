@@ -4,6 +4,7 @@ import { useRecentDeals } from '@/entities/dashboard'
 import { RecentDealsCards } from '@/features/dashboard/RecentDealsCards'
 import { RecentDealsTable } from '@/features/dashboard/RecentDealsTable'
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
+import { ArrowIcon } from '@/shared/icons/ArrowIcon'
 import { routes } from '@/shared/routes'
 import { cn } from '@/shared/utils'
 import { Link } from 'react-router-dom'
@@ -61,30 +62,12 @@ export const RecentDeals = ({ className }: RecentDealsTableProps) => {
 					)}
 				>
 					Смотреть все
-					<svg
+					<ArrowIcon
 						className={cn(
 							'w-3 h-3 translate-y-[1.15px]',
 							'lg:w-4 lg:h-4 lg:translate-y-[1px]',
 						)}
-						viewBox='0 0 16 16'
-						fill='none'
-						xmlns='http://www.w3.org/2000/svg'
-					>
-						<path
-							d='M3.33337 8H12.6667'
-							strokeWidth='1.13333'
-							strokeLinecap='round'
-							strokeLinejoin='round'
-							stroke='currentColor'
-						/>
-						<path
-							d='M8 3.33334L12.6667 8.00001L8 12.6667'
-							strokeWidth='1.13333'
-							strokeLinecap='round'
-							strokeLinejoin='round'
-							stroke='currentColor'
-						/>
-					</svg>
+					/>
 				</Link>
 			</div>
 

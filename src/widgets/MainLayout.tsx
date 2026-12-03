@@ -17,10 +17,7 @@ export const MainLayout = ({ className }: MainLayoutProps) => {
 				<Header className='hidden lg:flex' />
 
 				<main
-					className={cn(
-						'px-2 pt-[52px] pb-[60px]',
-						'lg:py-6 lg:px-6 lg:pl-[242px]',
-					)}
+					className={cn('px-2 pt-4 pb-[60px]', 'lg:py-6 lg:px-6 lg:pl-[242px]')}
 				>
 					<Outlet />
 				</main>

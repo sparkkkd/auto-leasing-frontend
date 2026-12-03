@@ -55,9 +55,9 @@ export const MobileMenu = ({
 					<motion.button
 						className='py-2 px-2 fixed right-2 top-2 z-[51] rounded-full transition-colors glass-dark'
 						onClick={onClose}
-						initial={{ x: '50%', opacity: 0 }}
-						animate={{ x: '0%', opacity: 1 }}
-						exit={{ x: '50%', opacity: 0 }}
+						initial={{ x: '50%', y: '8px', rotateZ: 60, opacity: 0 }}
+						animate={{ x: '0%', y: '8px', rotateZ: 0, opacity: 1 }}
+						exit={{ x: '50%', y: '8px', rotateZ: 60, opacity: 0 }}
 						transition={{
 							duration: 0.3,
 						}}

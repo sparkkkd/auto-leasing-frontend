@@ -25,8 +25,9 @@ export const Header = ({ className }: headerProps) => {
 	return (
 		<header className={cn('lg:pl-[206px]')}>
 			<BurgerButton
-				className='fixed left-2 top-2 z-40'
+				className='fixed right-2 top-2 z-40'
 				onClick={() => setIsMenuOpen(true)}
+				isMenuOpen={isMenuOpen}
 			/>
 			<MobileMenu
 				isOpen={isMenuOpen}

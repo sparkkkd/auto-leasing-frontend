@@ -6,45 +6,17 @@ import { BaseSkeleton } from '@/components/ui/BaseSkeleton'
 import {
 	getActivitySubtitle,
 	getActivityTitle,
-	type AuditAction,
-	type EntityType,
 	type RecentActivity,
 } from '@/entities/audit-log'
 import { useRecentActivity } from '@/entities/dashboard'
+import { ACTION_COLOR_MAP, ENTITY_ICON_MAP } from '@/shared/constants'
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
-import {
-	CarsIcon,
-	ClientsIcon,
-	DealsIcon,
-	InvestorsIcon,
-	KeyIcon,
-	PaymentsIcon,
-	PlusIcon,
-} from '@/shared/icons'
+import { PlusIcon } from '@/shared/icons'
 import { routes } from '@/shared/routes'
 import { cn } from '@/shared/utils'
 
 interface ActivityFeedProps {
 	className?: string
-}
-
-const entityIconMap: Record<EntityType, React.ReactNode> = {
-	CAR: <CarsIcon />,
-	CLIENT: <ClientsIcon />,
-	INVESTOR: <InvestorsIcon />,
-	DEAL: <DealsIcon />,
-	PAYMENT: <PaymentsIcon />,
-	EXPENSE: <PaymentsIcon />,
-	DOCUMENT: <PlusIcon />,
-	USER: <KeyIcon />,
-}
-
-const actionColorMap: Record<AuditAction, string> = {
-	CREATE: 'bg-green-bg text-green',
-	UPDATE: 'bg-blue-bg text-[#375F83]',
-	DELETE: 'bg-red-bg text-red',
-	LOGIN: 'bg-wash text-muted',
-	LOGOUT: 'bg-wash text-muted',
 }
 
 export const ActivityFeed = ({ className }: ActivityFeedProps) => {
@@ -80,7 +52,7 @@ export const ActivityFeed = ({ className }: ActivityFeedProps) => {
 					</Badge>
 				</div>
 				<Link
-					to={routes.auditLogs}
+					to={routes.auditLogs.list}
 					className='lg:hidden flex items-center gap-x-1.5 mt-1 text-xs font-semibold text-ink hover:text-accent transition-colors'
 				>
 					Открыть журнал
@@ -129,7 +101,7 @@ export const ActivityFeed = ({ className }: ActivityFeedProps) => {
 			</div>
 
 			<Link
-				to={routes.auditLogs}
+				to={routes.auditLogs.list}
 				className='hidden lg:flex items-center gap-x-1.5 mt-1 text-sm font-semibold text-ink hover:text-accent transition-colors'
 			>
 				Открыть журнал
@@ -168,8 +140,8 @@ const ActivityRow = ({
 	activity: RecentActivity
 	isMobile: boolean
 }) => {
-	const icon = entityIconMap[activity.entityType] ?? <PlusIcon />
-	const bg = actionColorMap[activity.action] ?? actionColorMap.CREATE
+	const icon = ENTITY_ICON_MAP[activity.entityType] ?? <PlusIcon />
+	const bg = ACTION_COLOR_MAP[activity.action] ?? ACTION_COLOR_MAP.CREATE
 
 	return (
 		<Card isClean={!isMobile} padding='none'>

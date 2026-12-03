@@ -14,6 +14,12 @@ export type EntityType =
 
 export type AuditSnapshot = Record<string, string>
 
+export interface AuditLogChanges {
+	created?: Record<string, unknown>
+	updated?: Record<string, unknown>
+	deleted?: Record<string, unknown>
+}
+
 export interface AuditLogListItem {
 	id: string
 	action: AuditAction
@@ -29,7 +35,7 @@ export interface AuditLogDetails {
 	action: AuditAction
 	entityType: EntityType
 	entityId: string
-	changes: Record<string, unknown>
+	changes: AuditLogChanges
 	summary: AuditSnapshot | null
 	previousState: AuditSnapshot | null
 	user: Omit<User, 'createdAt' | 'updatedAt'>
@@ -45,4 +51,10 @@ export interface RecentActivity {
 	summary: AuditSnapshot | null
 	userName: string
 	createdAt: string
+}
+
+export interface ChangeField {
+	name: string
+	before: string
+	after: unknown
 }

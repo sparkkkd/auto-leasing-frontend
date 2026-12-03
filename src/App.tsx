@@ -4,9 +4,10 @@ import { routes } from '@/shared/routes'
 
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute'
 
-import { CarsPage } from '@/pages/cars/CarsPage'
-import { DashboardPage } from '@/pages/dashboard/DashboardPage'
-import { LoginPage } from '@/pages/login/LoginPage'
+import { AuditLogDetailsPage } from '@/pages/AuditLogs/AuditLogDetailsPage'
+import { CarsPage } from '@/pages/Cars/CarsPage'
+import { DashboardPage } from '@/pages/Dashboard/DashboardPage'
+import { LoginPage } from '@/pages/Login/LoginPage'
 import { TestUIPage } from '@/pages/test-ui/TestUIPage'
 import { MainLayout } from '@/widgets/MainLayout'
 import { Toaster } from 'react-hot-toast'
@@ -24,6 +25,7 @@ function App() {
 					<Route element={<MainLayout />}>
 						<Route path={routes.dashboard} element={<DashboardPage />} />
 						<Route path={routes.cars.list} element={<CarsPage />} />
+						<Route path='/audit-logs/:id' element={<AuditLogDetailsPage />} />
 					</Route>
 				</Route>
 

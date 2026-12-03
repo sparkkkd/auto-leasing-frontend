@@ -155,3 +155,27 @@ export const getInitials = (person: {
 	const last = person.lastName?.charAt(0)?.toUpperCase() || ''
 	return `${last}${first}` || '—'
 }
+
+export const getFieldLabel = (key: string): string => {
+	const labels: Record<string, string> = {
+		contractNumber: 'Номер договора',
+		status: 'Статус',
+		amount: 'Сумма',
+		make: 'Марка',
+		model: 'Модель',
+		year: 'Год выпуска',
+		firstName: 'Имя',
+		lastName: 'Фамилия',
+		middleName: 'Отчество',
+		name: 'Название / Имя',
+		comments: 'Комментарий',
+		notes: 'Заметки',
+		originalName: 'Имя файла',
+		expenseType: 'Тип расхода',
+		carInfo: 'Информация о машине',
+		email: 'Email',
+		role: 'Роль',
+		isActive: 'Статус аккаунта',
+	}
+	return labels[key] || key
+}

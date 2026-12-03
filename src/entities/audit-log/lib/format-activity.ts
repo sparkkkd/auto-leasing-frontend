@@ -96,3 +96,80 @@ const formatEntityDetails = (
 			return ''
 	}
 }
+
+export const formatEntitySummary = (
+	entityType: EntityType,
+	summary: AuditSnapshot | null,
+): string => {
+	if (!summary || Object.keys(summary).length === 0) {
+		return 'Не указано'
+	}
+
+	switch (entityType) {
+		case 'CAR': {
+			return [summary.make, summary.model, summary.year]
+				.filter(Boolean)
+				.join(' ')
+		}
+
+		case 'DEAL':
+			return summary.contractNumber || 'Не указано'
+
+		case 'CLIENT': {
+			return [summary.lastName, summary.firstName].filter(Boolean).join(' ')
+		}
+
+		case 'INVESTOR':
+			return summary.name || 'Не указано'
+
+		case 'PAYMENT': {
+			const parts: string[] = []
+			if (summary.contractNumber) parts.push(summary.contractNumber)
+			if (summary.amount) parts.push(`${summary.amount} ₽`)
+			return parts.length > 0 ? parts.join(' · ') : 'Не указано'
+		}
+
+		case 'EXPENSE': {
+			const parts: string[] = []
+			if (summary.amount) parts.push(`${summary.amount} ₽`)
+			if (summary.carInfo) parts.push(summary.carInfo)
+			if (summary.expenseType) parts.push(summary.expenseType)
+			return parts.length > 0 ? parts.join(' · ') : 'Не указано'
+		}
+
+		case 'DOCUMENT':
+			return summary.originalName || 'Не указано'
+
+		case 'USER':
+			return summary.name || summary.email || 'Не указано'
+
+		default:
+			return 'Не указано'
+	}
+}
+
+export const formatAuditValue = (value: unknown): string => {
+	if (value === null || value === undefined) return '—'
+
+	if (Array.isArray(value)) {
+		return value.length > 0 ? value.map(String).join(', ') : 'Пусто'
+	}
+
+	if (typeof value === 'string') {
+		try {
+			const parsed = JSON.parse(value)
+
+			if (Array.isArray(parsed)) {
+				return parsed.length > 0 ? parsed.join(', ') : 'Пусто'
+			}
+			if (typeof parsed === 'object' && parsed !== null) {
+				return JSON.stringify(parsed, null, 2)
+			}
+			return String(parsed)
+		} catch {
+			return value || '—'
+		}
+	}
+
+	return String(value)
+}

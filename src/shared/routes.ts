@@ -32,6 +32,10 @@ export const routes = {
 		list: '/documents',
 	},
 
-	auditLogs: '/audit-logs',
+	auditLogs: {
+		list: '/audit-logs',
+		details: (id: string) => `/audit-logs/${id}`,
+	},
+
 	users: '/users',
 } as const

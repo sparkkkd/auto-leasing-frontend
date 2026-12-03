@@ -1,0 +1,63 @@
+import {
+	CarsIcon,
+	ClientsIcon,
+	DealsIcon,
+	InvestorsIcon,
+	KeyIcon,
+	PaymentsIcon,
+	PlusIcon,
+} from '@/shared/icons'
+
+import type { AuditAction, EntityType } from '@/entities/audit-log'
+
+export const ENTITY_ICON_MAP: Record<EntityType, React.ReactNode> = {
+	CAR: <CarsIcon />,
+	CLIENT: <ClientsIcon />,
+	INVESTOR: <InvestorsIcon />,
+	DEAL: <DealsIcon />,
+	PAYMENT: <PaymentsIcon />,
+	EXPENSE: <PaymentsIcon />,
+	DOCUMENT: <PlusIcon />,
+	USER: <KeyIcon />,
+}
+
+export const ENTITY_MAP: Record<EntityType, string> = {
+	CLIENT: 'Клиента',
+	INVESTOR: 'Инвестора',
+	DEAL: 'Сделки',
+	CAR: 'Машины',
+	PAYMENT: 'Платежа',
+	EXPENSE: 'Расхода',
+	DOCUMENT: 'Документа',
+	USER: 'Пользователя',
+}
+
+export const ACTION_COLOR_MAP: Record<AuditAction, string> = {
+	CREATE: 'bg-green-bg text-green',
+	UPDATE: 'bg-blue-bg text-[#375F83]',
+	DELETE: 'bg-red-bg text-red',
+	LOGIN: 'bg-wash text-muted',
+	LOGOUT: 'bg-wash text-muted',
+}
+
+export const getActionTitle = (
+	action: string,
+	entityType: string,
+	entityTitle?: string,
+): string => {
+	const actions: Record<string, string> = {
+		CREATE: 'Создание',
+		UPDATE: 'Обновление',
+		DELETE: 'Удаление',
+		LOGIN: 'Вход в систему',
+		LOGOUT: 'Выход из системы',
+	}
+
+	const actionText = actions[action] || 'Действие'
+
+	if (entityTitle && entityTitle !== 'Не указано') {
+		return `${actionText}: ${entityTitle}`
+	}
+
+	return `${actionText}: ${entityType}`
+}
