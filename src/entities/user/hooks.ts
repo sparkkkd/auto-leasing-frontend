@@ -1,14 +1,56 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useNavigate } from 'react-router-dom'
 
 import {
 	createUserApi,
 	deactivateUserApi,
 	deleteUserPermanentlyApi,
 	getUsersApi,
+	loginApi,
+	logoutApi,
 	updateUserApi,
 } from './api'
 
+import { useAuth } from '@/features/auth/useAuth'
+import { routes } from '@/shared/routes'
+
 import type { User } from './types'
+
+export const useLogin = () => {
+	const { setAuth } = useAuth()
+	const navigate = useNavigate()
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: loginApi,
+		onSuccess: (response) => {
+			const { user, accessToken } = response.data
+			setAuth(user, accessToken)
+			queryClient.clear()
+			navigate(routes.dashboard)
+		},
+	})
+}
+
+export const useLogout = () => {
+	const queryClient = useQueryClient()
+	const navigate = useNavigate()
+	const { logout } = useAuth()
+
+	return useMutation({
+		mutationFn: logoutApi,
+		onSuccess: () => {
+			logout()
+			queryClient.clear()
+			navigate(routes.login)
+		},
+		onError: () => {
+			logout()
+			queryClient.clear()
+			navigate(routes.login)
+		},
+	})
+}
 
 export const useUsers = (params?: { page?: number; limit?: number }) => {
 	return useQuery({

@@ -1,14 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
+import toast from 'react-hot-toast'
 import { z } from 'zod'
 
-import { loginApi } from '@/entities/user/api'
-import { useAuth } from '@/features/auth/useAuth'
+import { Card } from '@/components/ui'
+import { useLogin } from '@/entities/user'
 import { getApiErrorMessage } from '@/shared/api/api-error'
-import { routes } from '@/shared/routes'
-import toast from 'react-hot-toast'
+import { cn } from '@/shared/utils'
 
 const loginSchema = z.object({
 	email: z.string().email('Введите корректный email'),
@@ -18,9 +16,6 @@ const loginSchema = z.object({
 type LoginFormData = z.infer<typeof loginSchema>
 
 export const LoginPage = () => {
-	const navigate = useNavigate()
-	const { setAuth } = useAuth()
-
 	const {
 		register,
 		handleSubmit,
@@ -29,17 +24,7 @@ export const LoginPage = () => {
 		resolver: zodResolver(loginSchema),
 	})
 
-	const loginMutation = useMutation({
-		mutationFn: loginApi,
-		onSuccess: (response) => {
-			const { user, accessToken } = response.data
-			setAuth(user, accessToken)
-			navigate(routes.dashboard)
-		},
-		onError: (error: unknown) => {
-			console.error('Login failed:', getApiErrorMessage(error))
-		},
-	})
+	const loginMutation = useLogin()
 
 	const onSubmit = (data: LoginFormData) => {
 		toast.promise(
@@ -47,43 +32,55 @@ export const LoginPage = () => {
 			{
 				loading: 'Входим в систему...',
 				success: 'Добро пожаловать!',
-				error: getApiErrorMessage,
+				error: (err) => getApiErrorMessage(err) || 'Ошибка входа',
 			},
 			{ position: 'top-center' },
 		)
 	}
 
 	return (
-		<div className='min-h-screen flex items-center justify-center bg-dark text-white'>
-			<div className='w-full max-w-md p-8 bg-[#2A2A2A] rounded-xl shadow-lg'>
-				<h1 className='text-2xl font-bold mb-6 text-center text-accent'>
-					Auto Leasing Login
+		<div className='min-h-screen flex items-center justify-center'>
+			<Card className={cn('w-full max-w-[350px]', 'lg:max-w-md')}>
+				<h1
+					className={cn(
+						'mb-4 text-2xl font-bold text-center leading-none',
+						'lg:mb-6',
+					)}
+				>
+					Вход в систему
 				</h1>
 
 				<form onSubmit={handleSubmit(onSubmit)} className='space-y-4'>
 					<div>
-						<label className='block text-sm mb-1'>Email</label>
+						<label className='mb-1 block text-sm font-medium'>Email</label>
 						<input
 							{...register('email')}
-							type='email'
-							className='w-full p-2 rounded bg-dark border border-gray-700 focus:border-accent outline-none'
+							className={cn(
+								'w-full p-2 rounded border border-edge focus:border-muted/50 outline-none',
+								errors.email && 'border-red',
+							)}
 							placeholder='admin@example.com'
 						/>
 						{errors.email && (
-							<p className='text-error text-sm mt-1'>{errors.email.message}</p>
+							<p className='mt-1 text-red font-medium text-sm'>
+								{errors.email.message}
+							</p>
 						)}
 					</div>
 
 					<div>
-						<label className='block text-sm mb-1'>Пароль</label>
+						<label className='mb-1 block text-sm font-medium'>Пароль</label>
 						<input
 							{...register('password')}
 							type='password'
-							className='w-full p-2 rounded bg-dark border border-gray-700 focus:border-accent outline-none'
+							className={cn(
+								'w-full p-2 rounded border border-edge focus:border-muted/50 outline-none',
+								errors.password && 'border-red',
+							)}
 							placeholder='admin123'
 						/>
 						{errors.password && (
-							<p className='text-error text-sm mt-1'>
+							<p className='mt-1 text-red font-medium text-sm '>
 								{errors.password.message}
 							</p>
 						)}
@@ -92,12 +89,12 @@ export const LoginPage = () => {
 					<button
 						type='submit'
 						disabled={isSubmitting}
-						className='w-full py-2 bg-accent text-dark font-bold rounded hover:opacity-90 disabled:opacity-50 transition'
+						className='w-full py-2 font-semibold rounded hover:opacity-90 disabled:opacity-50 transition cursor-pointer text-white bg-accent'
 					>
 						{isSubmitting ? 'Вход...' : 'Войти'}
 					</button>
 				</form>
-			</div>
+			</Card>
 		</div>
 	)
 }

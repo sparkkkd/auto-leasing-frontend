@@ -1,10 +1,12 @@
 interface DashboardIconProps {
 	color?: string
+	size?: string
 }
 
-export const DashboardIcon = ({ color }: DashboardIconProps) => {
+export const DashboardIcon = ({ color, size }: DashboardIconProps) => {
 	return (
 		<svg
+			className={size && `w-[${size}px] h-[${size}px]`}
 			width='18'
 			height='18'
 			viewBox='0 0 18 18'

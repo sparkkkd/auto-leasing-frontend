@@ -1,10 +1,12 @@
 interface CrossIconProps {
 	color?: string
+	className?: string
 }
 
-export const CrossIcon = ({ color = '1C1C1C' }: CrossIconProps) => {
+export const CrossIcon = ({ color, className }: CrossIconProps) => {
 	return (
 		<svg
+			className={className}
 			width='18'
 			height='18'
 			viewBox='0 0 18 18'
@@ -16,14 +18,14 @@ export const CrossIcon = ({ color = '1C1C1C' }: CrossIconProps) => {
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color}
+				stroke={color ? color : 'currentColor'}
 			/>
 			<path
 				d='M4.5 4.5L13.5 13.5'
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color}
+				stroke={color ? color : 'currentColor'}
 			/>
 		</svg>
 	)

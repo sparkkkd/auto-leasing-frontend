@@ -1,10 +1,12 @@
 interface DealsIconProps {
 	color?: string
+	size?: string
 }
 
-export const DealsIcon = ({ color }: DealsIconProps) => {
+export const DealsIcon = ({ color, size }: DealsIconProps) => {
 	return (
 		<svg
+			className={size && `w-[${size}px] h-[${size}px]`}
 			width='18'
 			height='18'
 			viewBox='0 0 18 18'

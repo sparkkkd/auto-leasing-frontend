@@ -1,10 +1,12 @@
 interface PaymentsIconProps {
 	color?: string
+	size?: string
 }
 
-export const PaymentsIcon = ({ color }: PaymentsIconProps) => {
+export const PaymentsIcon = ({ color, size }: PaymentsIconProps) => {
 	return (
 		<svg
+			className={size && `w-[${size}px] h-[${size}px]`}
 			width='18'
 			height='18'
 			viewBox='0 0 18 18'

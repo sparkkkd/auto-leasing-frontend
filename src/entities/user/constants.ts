@@ -1,9 +1,15 @@
 import type { BadgeVariant } from '@/components/ui'
-import type { UserRole } from '@/shared/types'
+import type { UserRole } from './types'
 
 interface RoleMeta {
 	label: string
 	variant: BadgeVariant
+}
+
+export const USER_ROLES = {
+	ADMIN: 'Администратор',
+	MANAGER: 'Менеджер',
+	VIEWER: 'Наблюдатель',
 }
 
 export const USER_ROLE_MAP: Record<UserRole, RoleMeta> = {

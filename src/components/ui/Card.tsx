@@ -1,14 +1,16 @@
-import clsx from 'clsx'
 import { forwardRef } from 'react'
 
 import arrowUpIcon from '@/assets/arrow-up.svg'
+import { cn } from '@/shared/utils'
 import { Link } from 'react-router-dom'
 
 interface CardProps {
 	padding?: 'sm' | 'md' | 'lg' | 'none'
 	linkSrc?: string
+	isClean?: boolean
 	children: React.ReactNode
 	className?: string
+	onClick?: () => void
 }
 
 const paddingStyles: Record<string, string> = {
@@ -19,21 +21,28 @@ const paddingStyles: Record<string, string> = {
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(
-	({ padding = 'md', linkSrc, className, children, ...props }, ref) => {
+	({ padding = 'md', linkSrc, className, children, isClean, onClick }, ref) => {
 		if (linkSrc) {
 			return (
 				<div
 					ref={ref}
-					className={clsx(
-						'bg-white rounded-xl shadow-soft relative',
+					className={cn(
+						'rounded-xl relative',
+						!isClean && 'bg-white shadow-soft border border-edge',
 						paddingStyles[padding],
 						className,
 					)}
-					{...props}
+					onClick={onClick}
 				>
 					{linkSrc && (
 						<Link to={linkSrc}>
-							<img src={arrowUpIcon} className='absolute right-4 top-[19px]' />
+							<img
+								src={arrowUpIcon}
+								className={cn(
+									'absolute top-1.5 right-1.5',
+									'lg:right-4 lg:top-[19px]',
+								)}
+							/>
 						</Link>
 					)}
 					{children}
@@ -44,12 +53,13 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
 		return (
 			<div
 				ref={ref}
-				className={clsx(
-					'bg-white text-dark rounded-xl shadow-soft relative',
+				className={cn(
+					'rounded-xl relative',
+					!isClean && 'bg-white shadow-soft border border-edge',
 					paddingStyles[padding],
 					className,
 				)}
-				{...props}
+				onClick={onClick}
 			>
 				{children}
 			</div>

@@ -1,10 +1,12 @@
 interface CarsIconProps {
 	color?: string
+	size?: string
 }
 
-export const CarsIcon = ({ color }: CarsIconProps) => {
+export const CarsIcon = ({ color, size }: CarsIconProps) => {
 	return (
 		<svg
+			className={size && `w-[${size}px] h-[${size}px]`}
 			width='18'
 			height='18'
 			viewBox='0 0 18 18'

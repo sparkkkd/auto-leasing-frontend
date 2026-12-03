@@ -12,14 +12,24 @@ export const WelcomeBanner = ({ className }: WelcomeBannerProps) => {
 	return (
 		<div
 			className={cn(
-				'py-8 px-7 relative w-full flex flex-col gap-y-1.5 bg-panel rounded-xl text-white overflow-hidden',
+				'py-4 px-3 relative w-full flex flex-col gap-y-1 bg-panel text-white overflow-hidden rounded-lg',
+				'lg:py-8 lg:px-7 lg:gap-y-1.5 lg:rounded-xl',
 				className,
 			)}
 		>
-			<span className='font-bold text-[36px]'>Добрый день, {user?.name}</span>
-			<span className='text-[20px]'>Вот сводка по системе на сегодня</span>
+			<span className={cn('text-xl font-bold', 'lg:text-[36px]')}>
+				Добрый день, {user?.name}
+			</span>
+			<span className={cn('text-sm', 'lg:text-[20px]')}>
+				Вот сводка по системе на сегодня
+			</span>
 			<img
-				className='absolute right-0 top-0 w-[518px] h-[186px]'
+				className={cn(
+					'absolute',
+					'w-[150px] h-[50px] bottom-[-8px] right-[-25px]',
+					'lg:top-0 lg:right-0 lg:w-[354px] lg:h-[186px]',
+					'xl:w-[518px]',
+				)}
 				src={welcomeCarImage}
 				alt=''
 			/>

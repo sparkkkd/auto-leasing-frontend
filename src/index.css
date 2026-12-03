@@ -7,18 +7,23 @@
   --color-white: #FFFFFF;
   --color-accent: #FF8438;
   --color-green: #216748;
-  --color-green-bg: #E3F2E8;
+  --color-red: #9B4245;
   --color-wash: #F5F7F2;
   --color-panel: #252321;
+  --color-green-bg: #E3F2E8;
   --color-blue-bg: #E9F0F8;
   --color-red-bg: #F9EBEB;
 
   --shadow-soft: 0 2px 6px 0 rgba(24, 37, 19, 0.05);
 }
 
+@utility glass-dark {
+  @apply border border-white/20 bg-[#1C1C1C]/30 backdrop-blur-[3px] text-white;
+}
+
 @layer base {
   body {
-    @apply bg-edge text-ink;
+    @apply bg-wash text-ink;
   }
 }
 

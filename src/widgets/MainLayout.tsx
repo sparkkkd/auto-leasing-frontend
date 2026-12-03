@@ -1,8 +1,8 @@
 import { cn } from '@/shared/utils'
 import { Outlet } from 'react-router-dom'
 
-import { Header } from '@/widgets/header/Header'
-import { Sidebar } from '@/widgets/Sidebar'
+import { BottomNav, Sidebar } from '@/widgets/navigation'
+import { Header } from './header'
 
 interface MainLayoutProps {
 	className?: string
@@ -10,16 +10,23 @@ interface MainLayoutProps {
 
 export const MainLayout = ({ className }: MainLayoutProps) => {
 	return (
-		<div className={cn('flex min-h-screen bg-wash', className)}>
-			<Sidebar />
+		<div className={cn('flex min-h-screen', className)}>
+			<Sidebar className='hidden lg:flex fixed top-0 left-0' />
 
 			<div className='flex-1 flex flex-col min-w-0'>
-				<Header />
+				<Header className='hidden lg:flex' />
 
-				<main className='py-6 px-6'>
+				<main
+					className={cn(
+						'px-2 pt-[52px] pb-[60px]',
+						'lg:py-6 lg:px-6 lg:pl-[242px]',
+					)}
+				>
 					<Outlet />
 				</main>
 			</div>
+
+			<BottomNav />
 		</div>
 	)
 }

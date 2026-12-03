@@ -1,10 +1,9 @@
 import {
 	ActivityFeed,
-	RecentDealsTable,
+	RecentDeals,
 	StatsGrid,
 	WelcomeBanner,
 } from '@/features/dashboard'
-
 import { cn } from '@/shared/utils'
 
 interface DashboardProps {
@@ -17,8 +16,13 @@ export const DashboardPage = ({ className }: DashboardProps) => {
 			<WelcomeBanner />
 			<StatsGrid />
 
-			<div className='mt-4 grid grid-cols-[2fr_1fr] gap-4 items-start'>
-				<RecentDealsTable />
+			<div
+				className={cn(
+					'mt-4 flex flex-col items-start',
+					'xl:grid xl:grid-cols-[2fr_1fr] xl:gap-4',
+				)}
+			>
+				<RecentDeals />
 				<ActivityFeed />
 			</div>
 		</div>

@@ -51,23 +51,47 @@ export const StatsGrid = ({ className }: StatsGridProps) => {
 	]
 
 	return (
-		<div className={cn('mt-4 grid grid-cols-4 gap-x-2.5', className)}>
+		<div
+			className={cn(
+				'mt-4 grid grid-cols-2 gap-1',
+				'md:grid-cols-4 md:gap-x-2',
+				'lg:gap-x-2.5',
+				className,
+			)}
+		>
 			{statCards.map((stat) => (
 				<Card
 					key={stat.title}
-					className='py-3 px-4 border border-edge'
+					className={cn('py-2 px-3', 'lg:py-3 lg:px-4')}
 					linkSrc={stat.link}
 				>
-					<div className='flex flex-col gap-y-2'>
-						<div className='flex items-center gap-x-2'>
+					<div className={cn('flex flex-col gap-y-1', 'lg:gap-y-2')}>
+						<div
+							className={cn(
+								'flex flex-col items-start gap-y-1 ',
+								'lg:flex-row lg:items-center lg:gap-x-2',
+							)}
+						>
 							<div className='p-1 inline-block bg-panel rounded-lg'>
 								<img src={stat.icon} alt='deals' />
 							</div>
-							<div className='text-[17px] font-medium text-muted'>
+							<div
+								className={cn(
+									'text-sm font-medium text-muted',
+									'lg:text-[17px]',
+								)}
+							>
 								{stat.title}
 							</div>
 						</div>
-						<div className='text-[38px] font-bold'>{stat.value}</div>
+						<div
+							className={cn(
+								'lg:text-lg font-bold leading-none',
+								'lg:text-[38px]',
+							)}
+						>
+							{stat.value}
+						</div>
 					</div>
 				</Card>
 			))}

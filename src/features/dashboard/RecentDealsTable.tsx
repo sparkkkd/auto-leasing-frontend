@@ -1,73 +1,28 @@
-import { Badge, Card, Spinner } from '@/components/ui'
-import { BaseSkeleton } from '@/components/ui/BaseSkeleton'
-import { useRecentDeals, type RecentDeal } from '@/entities/dashboard'
+import { Badge, Spinner } from '@/components/ui'
+import type { RecentDeal } from '@/entities/dashboard'
 import { routes } from '@/shared/routes'
 import { cn, formatCurrency, formatDate } from '@/shared/utils'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
 interface RecentDealsTableProps {
 	className?: string
+	isLoading: boolean
+	deals: RecentDeal[] | undefined
 }
 
-export const RecentDealsTable = ({ className }: RecentDealsTableProps) => {
-	const { data: deals, isLoading } = useRecentDeals()
-	const visibleDeals = deals?.length ?? 0
-
+export const RecentDealsTable = ({
+	className,
+	isLoading,
+	deals,
+}: RecentDealsTableProps) => {
 	return (
-		<Card
-			className={cn('bg-white border border-edge', className)}
-			padding='none'
-		>
-			{/* Header */}
-			<div className='py-4.5 px-4 flex items-center justify-between'>
-				<div className='flex items-center gap-x-2'>
-					<h3 className='text-[17px] leading-[135%] font-semibold text-ink'>
-						Последние активные сделки
-					</h3>
+		<div className={cn('w-full relative', className)}>
+			{isLoading && (
+				<>
+					<Spinner className='absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2' />
+				</>
+			)}
 
-					{isLoading ? (
-						<BaseSkeleton className='w-[47px] h-[22px] bg-wash rounded-full translate-y-[1px]' />
-					) : (
-						<Badge
-							variant='default'
-							className='py-0.5 px-2 border border-edge translate-y-[1px]'
-						>
-							{visibleDeals} из {visibleDeals}
-						</Badge>
-					)}
-				</div>
-				<Link
-					to={routes.deals.list}
-					className='flex items-center gap-x-1.5 text-sm leading-[142%] font-semibold text-ink hover:text-accent transition-colors'
-				>
-					Смотреть все
-					<svg
-						className='translate-y-[1px]'
-						width='16'
-						height='16'
-						viewBox='0 0 16 16'
-						fill='none'
-						xmlns='http://www.w3.org/2000/svg'
-					>
-						<path
-							d='M3.33337 8H12.6667'
-							strokeWidth='1.13333'
-							strokeLinecap='round'
-							strokeLinejoin='round'
-							stroke='currentColor'
-						/>
-						<path
-							d='M8 3.33334L12.6667 8.00001L8 12.6667'
-							strokeWidth='1.13333'
-							strokeLinecap='round'
-							strokeLinejoin='round'
-							stroke='currentColor'
-						/>
-					</svg>
-				</Link>
-			</div>
-
-			{/* Table */}
 			<table className='w-full'>
 				<thead>
 					<tr className='bg-wash'>
@@ -92,18 +47,12 @@ export const RecentDealsTable = ({ className }: RecentDealsTableProps) => {
 					</tr>
 				</thead>
 				<tbody className='relative'>
-					{isLoading && (
-						<>
-							<Spinner className='absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2' />
-							<div className='opacity-0 p-4'>1</div>
-						</>
-					)}
 					{deals?.length &&
 						!isLoading &&
 						deals.map((deal) => <DealRow key={deal.id} deal={deal} />)}
 				</tbody>
 			</table>
-		</Card>
+		</div>
 	)
 }
 

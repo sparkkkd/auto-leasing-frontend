@@ -1,4 +1,3 @@
-import { Toaster } from 'react-hot-toast'
 import { Navigate, Route, Routes } from 'react-router-dom'
 
 import { routes } from '@/shared/routes'
@@ -10,6 +9,7 @@ import { DashboardPage } from '@/pages/dashboard/DashboardPage'
 import { LoginPage } from '@/pages/login/LoginPage'
 import { TestUIPage } from '@/pages/test-ui/TestUIPage'
 import { MainLayout } from '@/widgets/MainLayout'
+import { Toaster } from 'react-hot-toast'
 
 function App() {
 	return (
@@ -42,15 +42,15 @@ function App() {
 				toastOptions={{
 					duration: 3000,
 					style: {
-						background: '#1C1C1C',
-						color: '#FFF',
+						background: '#fff',
+						color: '#1C1C1C',
 						borderRadius: '8px',
-						border: '1px solid #333',
+						border: '1px solid #F5F7F2',
 					},
 					success: {
 						iconTheme: {
-							primary: '#CDFA03',
-							secondary: '#1C1C1C',
+							primary: '#FF8438',
+							secondary: '#fff',
 						},
 					},
 					error: {
