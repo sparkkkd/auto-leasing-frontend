@@ -20,7 +20,7 @@ export const ClientsPage = () => {
 
 	const debouncedSearch = useDebounce(searchInput, 400)
 
-	const { data, isLoading } = useClients({
+	const { data, isLoading, isFetching } = useClients({
 		page: currentPage,
 		limit: LIMIT,
 		search: debouncedSearch || undefined,
@@ -78,6 +78,7 @@ export const ClientsPage = () => {
 					clients={clients}
 					isLoading={isLoading}
 					onClick={navigate}
+					isFetching={isFetching}
 				/>
 
 				<ClientsCards
@@ -85,6 +86,7 @@ export const ClientsPage = () => {
 					clients={clients}
 					isLoading={isLoading}
 					onClick={navigate}
+					isFetching={isFetching}
 				/>
 
 				<Pagination

@@ -9,6 +9,7 @@ interface ClientsTableProps {
 	className?: string
 	clients: ClientListItem[]
 	isLoading: boolean
+	isFetching: boolean
 	onClick: (id: string) => void
 }
 
@@ -17,6 +18,7 @@ export const ClientsTable = ({
 	clients,
 	isLoading,
 	onClick,
+	isFetching,
 }: ClientsTableProps) => {
 	return (
 		<div className={cn(className)}>
@@ -56,7 +58,12 @@ export const ClientsTable = ({
 								</tr>
 							))
 						: clients.map((client) => (
-								<ClientRow key={client.id} client={client} onClick={onClick} />
+								<ClientRow
+									key={client.id}
+									client={client}
+									onClick={onClick}
+									isFetching={isFetching}
+								/>
 							))}
 				</tbody>
 			</table>
@@ -70,14 +77,18 @@ export const ClientsTable = ({
 
 interface ClientRow {
 	client: ClientListItem
+	isFetching: boolean
 	onClick: (id: string) => void
 }
 
-const ClientRow = ({ client, onClick }: ClientRow) => {
+const ClientRow = ({ client, onClick, isFetching }: ClientRow) => {
 	return (
 		<tr
 			key={client.id}
-			className='border-b border-edge last:border-b-0 hover:bg-wash/50 transition-colors cursor-pointer'
+			className={cn(
+				'border-b border-edge last:border-b-0 hover:bg-wash/50 transition-colors cursor-pointer duration-200',
+				isFetching && 'opacity-50 pointer-events-none',
+			)}
 			onClick={() => onClick(routes.clients.details(client.id))}
 		>
 			<td className='py-3 px-4'>

@@ -2,24 +2,21 @@ import { Badge, Card } from '@/components/ui'
 import { BaseSkeleton } from '@/components/ui/BaseSkeleton'
 import type { ClientListItem } from '@/entities/client/types'
 import { routes } from '@/shared/routes'
-import { cn } from '@/shared/utils'
+import { cn, formatFullName } from '@/shared/utils'
 
 interface ClientsCardsProps {
 	className?: string
 	clients: ClientListItem[]
 	isLoading: boolean
+	isFetching: boolean
 	onClick: (id: string) => void
 }
-
-const formatFullName = (client: ClientListItem) =>
-	[client.lastName, client.firstName, client.middleName]
-		.filter(Boolean)
-		.join(' ')
 
 export const ClientsCards = ({
 	className,
 	clients,
 	isLoading,
+	isFetching,
 	onClick,
 }: ClientsCardsProps) => {
 	return (
@@ -40,7 +37,12 @@ export const ClientsCards = ({
 			) : (
 				<div className='flex flex-col gap-y-4'>
 					{clients.map((client) => (
-						<ClientCard key={client.id} client={client} onClick={onClick} />
+						<ClientCard
+							key={client.id}
+							client={client}
+							onClick={onClick}
+							isFetching={isFetching}
+						/>
 					))}
 				</div>
 			)}
@@ -50,20 +52,28 @@ export const ClientsCards = ({
 
 interface ClientCardProps {
 	client: ClientListItem
+	isFetching: boolean
 	onClick: (id: string) => void
 }
 
-const ClientCard = ({ client, onClick }: ClientCardProps) => {
+const ClientCard = ({ client, onClick, isFetching }: ClientCardProps) => {
 	return (
 		<Card
 			key={client.id}
-			className='p-4 hover:bg-wash/50 active:bg-wash transition-colors cursor-pointer'
+			className={cn(
+				'p-4 hover:bg-wash/50 active:bg-wash transition-colors cursor-pointer',
+				isFetching && 'opacity-50 pointer-events-none',
+			)}
 			onClick={() => onClick(routes.clients.details(client.id))}
 		>
 			<div className='flex items-start justify-between gap-x-3'>
 				<div className='min-w-0'>
 					<div className='text-base font-semibold text-ink truncate'>
-						{formatFullName(client)}
+						{formatFullName(
+							client.lastName,
+							client.firstName,
+							client.middleName,
+						)}
 					</div>
 					<div className='text-sm text-muted mt-1'>{client.phone}</div>
 				</div>

@@ -10,7 +10,6 @@ import { CarsPage } from '@/pages/Cars/CarsPage'
 import { ClientsPage } from '@/pages/Clients/ClientsPage'
 import { DashboardPage } from '@/pages/Dashboard/DashboardPage'
 import { LoginPage } from '@/pages/Login/LoginPage'
-import { TestUIPage } from '@/pages/test-ui/TestUIPage'
 import { MainLayout } from '@/widgets/MainLayout'
 import { Toaster } from 'react-hot-toast'
 
@@ -20,7 +19,6 @@ function App() {
 			<Routes>
 				{/* Public routes */}
 				<Route path={routes.login} element={<LoginPage />} />
-				<Route path='/test-ui' element={<TestUIPage />} />
 
 				{/* Protected routes */}
 				<Route element={<ProtectedRoute />}>
