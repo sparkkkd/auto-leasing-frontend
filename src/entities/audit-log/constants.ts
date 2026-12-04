@@ -1,3 +1,5 @@
+import { ENTITY_TYPE_MAP } from '@/shared/constants'
+
 import type { BadgeVariant } from '@/components/ui'
 import type { AuditAction, EntityType } from './types'
 
@@ -12,17 +14,6 @@ export const AUDIT_ACTION_MAP: Record<AuditAction, Meta> = {
 	DELETE: { label: 'Удаление', variant: 'danger' },
 	LOGIN: { label: 'Вход', variant: 'default' },
 	LOGOUT: { label: 'Выход', variant: 'default' },
-}
-
-export const ENTITY_TYPE_MAP: Record<EntityType, string> = {
-	USER: 'Пользователь',
-	CLIENT: 'Клиент',
-	INVESTOR: 'Инвестор',
-	CAR: 'Автомобиль',
-	DEAL: 'Сделка',
-	PAYMENT: 'Платёж',
-	DOCUMENT: 'Документ',
-	EXPENSE: 'Расход',
 }
 
 export const AUDIT_ACTION_OPTIONS = Object.entries(AUDIT_ACTION_MAP).map(

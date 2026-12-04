@@ -2,16 +2,13 @@ import { Badge, Card } from '@/components/ui'
 import {
 	ACTION_COLOR_MAP,
 	ENTITY_ICON_MAP,
+	ENTITY_TYPE_MAP,
 	getActionTitle,
 } from '@/shared/constants'
 import { PlusIcon } from '@/shared/icons'
 import { cn, formatDateTime } from '@/shared/utils'
 
-import {
-	ENTITY_TYPE_MAP,
-	formatEntitySummary,
-	type AuditLogDetails,
-} from '@/entities/audit-log'
+import { formatEntitySummary, type AuditLogDetails } from '@/entities/audit-log'
 
 interface AuditLogHeaderProps {
 	className?: string

@@ -5,6 +5,7 @@ import { routes } from '@/shared/routes'
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute'
 
 import { AuditLogDetailsPage } from '@/pages/AuditLogs/AuditLogDetailsPage'
+import { AuditLogsPage } from '@/pages/AuditLogs/AuditLogsPage'
 import { CarsPage } from '@/pages/Cars/CarsPage'
 import { DashboardPage } from '@/pages/Dashboard/DashboardPage'
 import { LoginPage } from '@/pages/Login/LoginPage'
@@ -25,6 +26,7 @@ function App() {
 					<Route element={<MainLayout />}>
 						<Route path={routes.dashboard} element={<DashboardPage />} />
 						<Route path={routes.cars.list} element={<CarsPage />} />
+						<Route path={routes.auditLogs.list} element={<AuditLogsPage />} />
 						<Route path='/audit-logs/:id' element={<AuditLogDetailsPage />} />
 					</Route>
 				</Route>

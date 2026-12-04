@@ -19,3 +19,9 @@ export const getAuditLogByIdApi = (id: string) =>
 
 export const getRecentAuditLogApi = () =>
 	api.get<RecentActivity[]>('/audit-logs/recent')
+
+export const resolveEntityNamesApi = (idsByField: Record<string, string[]>) =>
+	api.post<Record<string, Record<string, string>>>(
+		'/audit-logs/resolve-entities',
+		{ idsByField },
+	)

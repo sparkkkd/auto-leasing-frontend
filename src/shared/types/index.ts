@@ -11,3 +11,5 @@ export interface ApiError {
 	message: string | string[]
 	error: string
 }
+
+export type ActionType = 'CREATE' | 'UPDATE' | 'DELETE' | 'LOGIN' | 'LOGOUT'

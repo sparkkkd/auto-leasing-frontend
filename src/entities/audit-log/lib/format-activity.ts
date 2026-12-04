@@ -1,3 +1,9 @@
+import {
+	formatCurrency,
+	formatDateTime,
+	formatPhone,
+	isIsoDateString,
+} from '@/shared/utils'
 import type {
 	AuditAction,
 	AuditSnapshot,
@@ -148,14 +154,74 @@ export const formatEntitySummary = (
 	}
 }
 
-export const formatAuditValue = (value: unknown): string => {
+const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
+	amount: (v) => formatCurrency(v as number | string | null | undefined),
+	firstPayment: (v) => formatCurrency(v as number | string | null | undefined),
+	clientTotalAmount: (v) =>
+		formatCurrency(v as number | string | null | undefined),
+	investorTotalAmount: (v) =>
+		formatCurrency(v as number | string | null | undefined),
+	monthlyPayment: (v) =>
+		formatCurrency(v as number | string | null | undefined),
+	finalCarPrice: (v) => formatCurrency(v as number | string | null | undefined),
+	purchasePrice: (v) => formatCurrency(v as number | string | null | undefined),
+	sellingPrice: (v) => formatCurrency(v as number | string | null | undefined),
+
+	contractDate: (v) => formatDateTime(v as string | Date | null | undefined),
+	createdAt: (v) => formatDateTime(v as string | Date | null | undefined),
+	updatedAt: (v) => formatDateTime(v as string | Date | null | undefined),
+
+	isActive: (v) => (v === true || v === 'true' ? 'Активен' : 'Неактивен'),
+
+	phone: (v) => formatPhone(String(v)),
+
+	direction: (v) => {
+		const directionMap: Record<string, string> = {
+			CLIENT_TO_COMPANY: 'Оплата клиента',
+			COMPANY_TO_INVESTOR: 'Оплата инвестору',
+		}
+
+		return directionMap[String(v)] || String(v)
+	},
+
+	status: (v) => {
+		const statusMap: Record<string, string> = {
+			ACTIVE: 'Активна',
+			COMPLETED: 'Завершена',
+			CANCELLED: 'Отменена',
+
+			IN_STOCK: 'На складе',
+			IN_WORK: 'В работе',
+			RESERVED: 'Зарезервирована',
+			SOLD: 'Продана',
+			REPAIR: 'На ремонте',
+			IN_PURCHASE: 'В процессе покупки',
+			FOR_ISSUE: 'Готова к выдаче',
+			SEIZED: 'Изъята',
+		}
+		return statusMap[String(v)] || String(v)
+	},
+}
+
+export const formatAuditValue = (
+	value: unknown,
+	fieldName?: string,
+): string => {
 	if (value === null || value === undefined) return '—'
+
+	if (fieldName && FIELD_FORMATTERS[fieldName]) {
+		return FIELD_FORMATTERS[fieldName](value)
+	}
 
 	if (Array.isArray(value)) {
 		return value.length > 0 ? value.map(String).join(', ') : 'Пусто'
 	}
 
 	if (typeof value === 'string') {
+		if (isIsoDateString(value)) {
+			return formatDateTime(value)
+		}
+
 		try {
 			const parsed = JSON.parse(value)
 

@@ -9,6 +9,7 @@ import {
 } from '@/shared/icons'
 
 import type { AuditAction, EntityType } from '@/entities/audit-log'
+import type { ActionType } from '@/shared/types'
 
 export const ENTITY_ICON_MAP: Record<EntityType, React.ReactNode> = {
 	CAR: <CarsIcon />,
@@ -19,6 +20,17 @@ export const ENTITY_ICON_MAP: Record<EntityType, React.ReactNode> = {
 	EXPENSE: <PaymentsIcon />,
 	DOCUMENT: <PlusIcon />,
 	USER: <KeyIcon />,
+}
+
+export const ENTITY_TYPE_MAP: Record<EntityType, string> = {
+	USER: 'Пользователь',
+	CLIENT: 'Клиент',
+	INVESTOR: 'Инвестор',
+	CAR: 'Автомобиль',
+	DEAL: 'Сделка',
+	PAYMENT: 'Платёж',
+	DOCUMENT: 'Документ',
+	EXPENSE: 'Расход',
 }
 
 export const ENTITY_MAP: Record<EntityType, string> = {
@@ -41,8 +53,8 @@ export const ACTION_COLOR_MAP: Record<AuditAction, string> = {
 }
 
 export const getActionTitle = (
-	action: string,
-	entityType: string,
+	action: ActionType,
+	entityType: EntityType,
 	entityTitle?: string,
 ): string => {
 	const actions: Record<string, string> = {
@@ -59,5 +71,9 @@ export const getActionTitle = (
 		return `${actionText}: ${entityTitle}`
 	}
 
-	return `${actionText}: ${entityType}`
+	if ((entityType === 'USER' && action === 'LOGIN') || action === 'LOGOUT') {
+		return `${actionText}`
+	}
+
+	return `${actionText}: ${ENTITY_MAP[entityType]}`
 }

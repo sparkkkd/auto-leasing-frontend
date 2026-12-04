@@ -1,14 +1,17 @@
-import { formatAuditValue, type ChangeField } from '@/entities/audit-log'
+import { type ChangeField } from '@/entities/audit-log'
+import { AuditFieldValue } from '@/features/audit-log/AuditFieldValue'
 import { cn, getFieldLabel } from '@/shared/utils'
 
 interface AuditLogChangesTableProps {
 	className?: string
 	changedFields: ChangeField[]
+	entityNames?: Record<string, Record<string, string>>
 }
 
 export const AuditLogChangesTable = ({
 	className,
 	changedFields,
+	entityNames,
 }: AuditLogChangesTableProps) => {
 	return (
 		<table className={cn('w-full', className)}>
@@ -35,10 +38,18 @@ export const AuditLogChangesTable = ({
 							{getFieldLabel(field.name)}
 						</td>
 						<td className='py-3 px-4 text-sm text-red-600 font-mono break-all'>
-							{formatAuditValue(field.before)}
+							<AuditFieldValue
+								value={field.before}
+								fieldName={field.name}
+								entityNames={entityNames?.[field.name]}
+							/>
 						</td>
 						<td className='py-3 px-4 text-sm text-green-600 font-mono break-all'>
-							{formatAuditValue(field.after)}
+							<AuditFieldValue
+								value={field.after}
+								fieldName={field.name}
+								entityNames={entityNames?.[field.name]}
+							/>
 						</td>
 					</tr>
 				))}

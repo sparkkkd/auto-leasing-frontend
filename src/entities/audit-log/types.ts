@@ -58,3 +58,11 @@ export interface ChangeField {
 	before: string
 	after: unknown
 }
+
+export interface AuditLogFilterState {
+	userId?: string
+	entityType?: EntityType
+	action?: AuditAction
+	dateFrom?: string
+	dateTo?: string
+}

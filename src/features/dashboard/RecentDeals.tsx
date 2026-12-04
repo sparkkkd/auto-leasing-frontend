@@ -72,13 +72,11 @@ export const RecentDeals = ({ className }: RecentDealsTableProps) => {
 			</div>
 
 			<RecentDealsTable
-				// className='hidden lg:flex'
 				className='hidden md:flex'
 				deals={deals}
 				isLoading={isLoading}
 			/>
 			<RecentDealsCards
-				// className='lg:hidden mt-2'
 				className='md:hidden mt-2'
 				deals={deals}
 				isLoading={isLoading}
