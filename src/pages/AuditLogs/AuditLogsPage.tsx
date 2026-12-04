@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { Badge, Card, Pagination, Spinner } from '@/components/ui'
+import { Badge, Card, Pagination } from '@/components/ui'
 import type { AuditLogFilterState } from '@/entities/audit-log'
 import { useAuditLogs } from '@/entities/audit-log/hooks'
 import { AuditLogFilters } from '@/features/audit-log/AuditLogFilters'
@@ -64,22 +64,13 @@ export const AuditLogsPage = () => {
 				onReset={handleResetFilters}
 			/>
 
-			<Card padding='sm' isClean={isMobile}>
-				<div className='hidden md:block relative'>
-					{isLoading && (
-						<Spinner className='absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2' />
-					)}
-
-					<AuditLogsTable
-						logs={logs}
-						isLoading={isLoading}
-						onClick={navigate}
-					/>
-
-					{!isLoading && logs.length === 0 && (
-						<div className='p-8 text-center text-muted'>Записи не найдены</div>
-					)}
-				</div>
+			<Card padding={isMobile ? 'none' : 'sm'} isClean={isMobile}>
+				<AuditLogsTable
+					className='hidden md:block'
+					logs={logs}
+					isLoading={isLoading}
+					onClick={navigate}
+				/>
 
 				<AuditLogsCards logs={logs} isLoading={isLoading} onClick={navigate} />
 

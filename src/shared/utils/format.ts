@@ -108,12 +108,12 @@ export const formatFileSize = (
 }
 
 // Format fullname - (lastname, firstname, middlename - Иванов Иван Иванович)
-export const formatFullName = (person: {
-	lastName?: string | null
-	firstName?: string | null
-	middleName?: string | null
-}): string => {
-	const parts = [person.lastName, person.firstName, person.middleName].filter(
+export const formatFullName = (
+	lastName?: string | null,
+	firstName?: string | null,
+	middleName?: string | null,
+): string => {
+	const parts = [lastName, firstName, middleName].filter(
 		(part): part is string => Boolean(part?.trim()),
 	)
 

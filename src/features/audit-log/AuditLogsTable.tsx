@@ -28,50 +28,52 @@ export const AuditLogsTable = ({
 	onClick,
 }: AuditLogsTableProps) => {
 	return (
-		<table className={cn('w-full', className)}>
-			<thead>
-				<tr className='bg-wash'>
-					<th className='text-left py-3 px-4 text-sm font-medium text-muted'>
-						Дата и время
-					</th>
-					<th className='text-left py-3 px-4 text-sm font-medium text-muted'>
-						Пользователь
-					</th>
-					<th className='text-left py-3 px-4 text-sm font-medium text-muted'>
-						Действие
-					</th>
-					<th className='text-left py-3 px-4 text-sm font-medium text-muted'>
-						Сущность
-					</th>
-				</tr>
-			</thead>
-			<tbody>
-				{isLoading
-					? Array.from({ length: 5 }).map((_, i) => (
-							<tr key={i} className='border-t border-edge'>
-								<td className='py-3 px-4'>
-									<BaseSkeleton className='w-32 h-4' />
-								</td>
-								<td className='py-3 px-4'>
-									<BaseSkeleton className='w-24 h-4' />
-								</td>
-								<td className='py-3 px-4'>
-									<BaseSkeleton className='w-28 h-4' />
-								</td>
-								<td className='py-3 px-4'>
-									<BaseSkeleton className='w-40 h-4' />
-								</td>
-							</tr>
-						))
-					: logs.map((log) => (
-							<LogRow
-								key={log.id}
-								log={log}
-								onClick={() => onClick(routes.auditLogs.details(log.id))}
-							/>
-						))}
-			</tbody>
-		</table>
+		<div className={cn(className)}>
+			<table className='w-full'>
+				<thead>
+					<tr className='bg-wash'>
+						<th className='text-left py-3 px-4 text-sm font-medium text-muted'>
+							Дата и время
+						</th>
+						<th className='text-left py-3 px-4 text-sm font-medium text-muted'>
+							Пользователь
+						</th>
+						<th className='text-left py-3 px-4 text-sm font-medium text-muted'>
+							Действие
+						</th>
+						<th className='text-left py-3 px-4 text-sm font-medium text-muted'>
+							Сущность
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					{isLoading
+						? Array.from({ length: 5 }).map((_, i) => (
+								<tr key={i} className='border-t border-edge'>
+									<td className='py-3 px-4'>
+										<BaseSkeleton className='w-32 h-4' />
+									</td>
+									<td className='py-3 px-4'>
+										<BaseSkeleton className='w-24 h-4' />
+									</td>
+									<td className='py-3 px-4'>
+										<BaseSkeleton className='w-28 h-4' />
+									</td>
+									<td className='py-3 px-4'>
+										<BaseSkeleton className='w-40 h-4' />
+									</td>
+								</tr>
+							))
+						: logs.map((log) => (
+								<LogRow key={log.id} log={log} onClick={onClick} />
+							))}
+				</tbody>
+			</table>
+
+			{!isLoading && logs.length === 0 && (
+				<div className='p-8 text-center text-muted'>Записи не найдены</div>
+			)}
+		</div>
 	)
 }
 
@@ -80,14 +82,14 @@ const LogRow = ({
 	onClick,
 }: {
 	log: AuditLogListItem
-	onClick: () => void
+	onClick: (id: string) => void
 }) => {
 	const entityTitle = formatEntitySummary(log.entityType, log.summary)
 
 	return (
 		<tr
 			className='border-b border-edge last:border-none hover:bg-wash/50 transition-colors cursor-pointer'
-			onClick={onClick}
+			onClick={() => onClick(routes.auditLogs.details(log.id))}
 		>
 			<td className='py-3 px-4 text-sm'>{formatDateTime(log.createdAt)}</td>
 			<td className='py-3 px-4 text-sm'>

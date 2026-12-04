@@ -7,6 +7,7 @@ import { ProtectedRoute } from '@/features/auth/ProtectedRoute'
 import { AuditLogDetailsPage } from '@/pages/AuditLogs/AuditLogDetailsPage'
 import { AuditLogsPage } from '@/pages/AuditLogs/AuditLogsPage'
 import { CarsPage } from '@/pages/Cars/CarsPage'
+import { ClientsPage } from '@/pages/Clients/ClientsPage'
 import { DashboardPage } from '@/pages/Dashboard/DashboardPage'
 import { LoginPage } from '@/pages/Login/LoginPage'
 import { TestUIPage } from '@/pages/test-ui/TestUIPage'
@@ -28,6 +29,8 @@ function App() {
 						<Route path={routes.cars.list} element={<CarsPage />} />
 						<Route path={routes.auditLogs.list} element={<AuditLogsPage />} />
 						<Route path='/audit-logs/:id' element={<AuditLogDetailsPage />} />
+
+						<Route path={routes.clients.list} element={<ClientsPage />} />
 					</Route>
 				</Route>
 

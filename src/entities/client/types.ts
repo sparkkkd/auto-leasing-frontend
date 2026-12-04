@@ -1,73 +1,51 @@
 import type { DealStatus } from '@/entities/deal/types'
 
+export interface ClientCar {
+	id: string
+	make: string
+	model: string
+	year: number
+	color: string | null
+	licensePlate: string | null
+	vin: string | null
+	equipment: string | null
+}
+
+export interface ClientDeal {
+	id: string
+	contractNumber: string
+	status: DealStatus
+	startDate: string
+	endDate: string
+	monthlyPayment: number
+	term: number
+	car: ClientCar
+}
+
 export interface ClientListItem {
 	id: string
 	firstName: string
 	lastName: string
 	middleName: string | null
 	phone: string
-
-	deals: {
-		id: string
-		contractNumber: string
-		status: DealStatus
-	}[]
-
-	cars: {
-		id: string
-		model: string
-		make: string | null
-		color: string | null
-		licensePlate: string | null
-		vin: string | null
-		equipment: string | null
-	}[]
-
+	cars: ClientCar[]
+	deals: Pick<ClientDeal, 'id' | 'contractNumber' | 'status'>[]
 	_count: {
-		deals: number
 		cars: number
+		deals: number
 	}
 }
 
-export interface ClientDetails {
-	id: string
-	firstName: string
-	lastName: string
-	middleName: string | null
-	phone: string
+export interface ClientDetails extends ClientListItem {
 	email: string | null
 	passportData: string
 	address: string
-	notes: string[]
 	comments: string | null
-
-	deals: {
-		id: string
-		contractNumber: string
-		startDate: string
-		endDate: string
-		createdAt: string
-		status: DealStatus
-	}[]
-
-	cars: {
-		id: string
-		make: string
-		model: string
-		color: string | null
-		year: number
-		equipment: string | null
-		licensePlate: string | null
-		vin: string | null
-	}[]
-
-	_count: {
-		deals: number
-		cars: number
-	}
-
-	updatedAt: string
+	notes: string[]
+	deals: ClientDeal[]
+	cars: ClientCar[]
 	createdAt: string
+	updatedAt: string
 }
 
 export type CreateClientInput = Omit<
@@ -76,6 +54,33 @@ export type CreateClientInput = Omit<
 >
 
 export type UpdateClientInput = Partial<CreateClientInput>
+
+export type PaymentStatus = 'paid' | 'pending' | 'overdue'
+
+export interface PaymentScheduleItem {
+	month: number
+	dueDate: string
+	status: PaymentStatus
+	paymentId?: string
+	paidAt?: string
+	amount?: number
+}
+
+export interface DealPaymentSchedule {
+	dealId: string
+	dealStatus: DealStatus
+	clientName: string
+	monthlyPayment: number
+	term: number
+	startDate: string
+	payments: PaymentScheduleItem[]
+}
+
+export interface ClientPaymentSchedules {
+	clientId: string
+	clientName: string
+	schedules: DealPaymentSchedule[]
+}
 
 export interface ClientsQueryParams {
 	search?: string
@@ -92,18 +97,15 @@ export interface PaymentScheduleItem {
 	amount?: number
 }
 
-export interface DealPaymentSchedule {
-	dealId: string
-	dealStatus: string
-	clientName: string
-	monthlyPayment: number
-	term: number
-	startDate: string
-	payments: PaymentScheduleItem[]
-}
+export type OverdueStatus = 'warning' | 'critical' | 'overdue'
 
-export interface ClientPaymentSchedules {
+export interface OverduePayment {
+	dealId: string
 	clientId: string
 	clientName: string
-	schedules: DealPaymentSchedule[]
+	nextPaymentDate: string
+	monthlyPayment: number
+	status: OverdueStatus
+	daysUntilDue: number
+	currentMonth: number
 }

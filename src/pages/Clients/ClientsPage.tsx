@@ -1,0 +1,72 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+
+import { Badge, Card, Pagination } from '@/components/ui'
+import { useClients } from '@/entities/client/hooks'
+import { ClientsCards } from '@/features/clients/ClientsCards'
+import { ClientsTable } from '@/features/clients/ClientsTable'
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
+import { cn } from '@/shared/utils'
+
+const LIMIT = 15
+
+export const ClientsPage = () => {
+	const navigate = useNavigate()
+	const [currentPage, setCurrentPage] = useState(1)
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
+	const { data, isLoading } = useClients({
+		page: currentPage,
+		limit: LIMIT,
+	})
+
+	const clients = data?.data ?? []
+	const totalItems = data?.total ?? 0
+	const totalPages = data?.totalPages ?? 1
+
+	const handlePageChange = (page: number) => {
+		setCurrentPage(page)
+		window.scrollTo({ top: 0, behavior: 'smooth' })
+	}
+
+	return (
+		<div>
+			<div className={cn('flex items-center gap-x-2', 'lg:justify-between')}>
+				<h1 className='ml-1 text-2xl font-semibold'>Клиенты</h1>
+				<Badge
+					variant='default'
+					className={cn(
+						'px-2 py-0.5 border border-edge translate-y-[3px]',
+						'lg:translate-y-[3.4px]',
+					)}
+				>
+					{totalItems}
+				</Badge>
+			</div>
+
+			<Card padding='sm' isClean={isMobile} className='mt-4'>
+				<ClientsTable
+					className='hidden md:block'
+					clients={clients}
+					isLoading={isLoading}
+					onClick={navigate}
+				/>
+
+				<ClientsCards
+					className='md:hidden'
+					clients={clients}
+					isLoading={isLoading}
+					onClick={navigate}
+				/>
+
+				<Pagination
+					currentPage={currentPage}
+					totalPages={totalPages}
+					totalItems={totalItems}
+					limit={LIMIT}
+					onPageChange={handlePageChange}
+				/>
+			</Card>
+		</div>
+	)
+}

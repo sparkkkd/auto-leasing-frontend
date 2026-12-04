@@ -29,21 +29,19 @@ export const Pagination = ({
 				className,
 			)}
 		>
-			{/* Информация о записях */}
 			<div className='text-sm text-muted'>
 				Показано{' '}
-				<span className='font-medium text-ink'>
+				<span className='font-medium'>
 					{from}–{to}
 				</span>{' '}
-				из <span className='font-medium text-ink'>{totalItems}</span>
+				из <span className='font-medium'>{totalItems}</span>
 			</div>
 
-			{/* Кнопки навигации */}
 			<div className='flex items-center gap-x-2'>
 				<button
 					onClick={() => onPageChange(currentPage - 1)}
 					disabled={currentPage === 1}
-					className='px-3 py-1.5 text-sm font-medium rounded-lg border border-edge text-ink hover:bg-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed'
+					className='px-3 py-1.5 text-sm font-medium rounded-lg border border-edge hover:bg-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed'
 				>
 					Назад
 				</button>
