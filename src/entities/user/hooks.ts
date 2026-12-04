@@ -55,7 +55,7 @@ export const useLogout = () => {
 export const useUsers = (params?: { page?: number; limit?: number }) => {
 	return useQuery({
 		queryKey: ['users', params],
-		queryFn: () => getUsersApi(params).then((res) => res.data),
+		queryFn: () => getUsersApi().then((res) => res.data),
 	})
 }
 

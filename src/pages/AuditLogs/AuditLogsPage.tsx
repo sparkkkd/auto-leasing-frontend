@@ -58,14 +58,13 @@ export const AuditLogsPage = () => {
 				</Badge>
 			</div>
 
-			{/* Отступ создаётся через mb-4 на кнопке "Фильтры" */}
 			<AuditLogFilters
 				initialFilters={filters}
 				onApply={handleApplyFilters}
 				onReset={handleResetFilters}
 			/>
 
-			<Card padding='none' isClean={isMobile}>
+			<Card padding='sm' isClean={isMobile}>
 				<div className='hidden md:block relative'>
 					{isLoading && (
 						<Spinner className='absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2' />

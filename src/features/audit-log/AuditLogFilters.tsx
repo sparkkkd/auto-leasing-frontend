@@ -27,7 +27,7 @@ export const AuditLogFilters = ({
 	const [isFiltersVisible, setIsFiltersVisible] = useState(false)
 
 	const { data: usersData } = useUsers({ limit: 100 })
-	const users = usersData?.data || []
+	const users = usersData?.users || []
 
 	const handleChange = (key: keyof AuditLogFilterState, value: string) => {
 		setFilters((prev) => ({ ...prev, [key]: value || undefined }))
@@ -71,11 +71,10 @@ export const AuditLogFilters = ({
 					>
 						<div
 							className={cn(
-								'mb-4 space-y-4 p-4 bg-wash/30 rounded-xl border border-edge',
+								'mb-4 space-y-4 p-4 bg-white rounded-xl border border-edge',
 								className,
 							)}
 						>
-							{/* Сетка фильтров */}
 							<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4'>
 								<div className='space-y-1.5'>
 									<label className='text-xs font-medium text-muted'>

@@ -1,7 +1,6 @@
 import api from '@/shared/api/axios'
 
 import type { AuthResponse, LoginRequest, User } from '@/entities/user/types'
-import type { PaginatedResponse } from '@/shared/types'
 
 // Auth
 export const loginApi = (data: LoginRequest) =>
@@ -15,8 +14,8 @@ export const refreshApi = () =>
 export const getMeApi = () => api.get<User>('/auth/me')
 
 // Users
-export const getUsersApi = (params?: { page?: number; limit?: number }) =>
-	api.get<PaginatedResponse<User>>('/users', { params })
+export const getUsersApi = () =>
+	api.get<{ users: User[]; total: number }>('/users')
 
 export const createUserApi = (data: Partial<User> & { password: string }) =>
 	api.post<User>('/users', data)
