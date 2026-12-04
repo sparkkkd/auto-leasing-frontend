@@ -65,7 +65,6 @@ export const MobileMenu = ({
 						<CrossIcon className='w-6 h-6' />
 					</motion.button>
 
-					{/* overlay */}
 					<motion.div
 						className='fixed inset-0 bg-black/50 z-50 lg:hidden backdrop-blur-sm'
 						onClick={onClose}
@@ -94,7 +93,6 @@ export const MobileMenu = ({
 							duration: 0.3,
 						}}
 					>
-						{/* header */}
 						<div className='p-2 border-b border-edge'>
 							<div className='flex items-center gap-x-3'>
 								<div className='w-10 h-10 rounded-full bg-accent flex items-center justify-center font-bold text-lg text-wash'>

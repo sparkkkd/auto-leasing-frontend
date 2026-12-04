@@ -21,7 +21,6 @@ export const RecentDeals = ({ className }: RecentDealsTableProps) => {
 
 	return (
 		<Card className={cn(className, 'w-full')} padding='none' isClean={isMobile}>
-			{/* Header */}
 			<div
 				className={cn(
 					'px-2 flex flex-col gap-y-1',

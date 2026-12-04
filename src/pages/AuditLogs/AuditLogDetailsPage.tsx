@@ -42,7 +42,6 @@ export const AuditLogDetailsPage = () => {
 
 	return (
 		<div>
-			{/* Кнопка назад */}
 			<button
 				onClick={() => navigate(routes.auditLogs.list)}
 				className='mb-4 flex items-center gap-x-2 text-sm text-muted hover:text-accent transition-colors cursor-pointer'

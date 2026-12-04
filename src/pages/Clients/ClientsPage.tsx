@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { Badge, Card, Pagination } from '@/components/ui'
+import { SearchInput } from '@/components/ui/SearchInput'
 import { useClients } from '@/entities/client/hooks'
 import { ClientsCards } from '@/features/clients/ClientsCards'
 import { ClientsTable } from '@/features/clients/ClientsTable'
+import { useDebounce } from '@/shared/hooks'
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { cn } from '@/shared/utils'
 
@@ -13,11 +15,15 @@ const LIMIT = 15
 export const ClientsPage = () => {
 	const navigate = useNavigate()
 	const [currentPage, setCurrentPage] = useState(1)
+	const [searchInput, setSearchInput] = useState('')
 	const isMobile = useMediaQuery('(max-width: 768px)')
+
+	const debouncedSearch = useDebounce(searchInput, 400)
 
 	const { data, isLoading } = useClients({
 		page: currentPage,
 		limit: LIMIT,
+		search: debouncedSearch || undefined,
 	})
 
 	const clients = data?.data ?? []
@@ -27,6 +33,16 @@ export const ClientsPage = () => {
 	const handlePageChange = (page: number) => {
 		setCurrentPage(page)
 		window.scrollTo({ top: 0, behavior: 'smooth' })
+	}
+
+	const handleSearchChange = (value: string) => {
+		setSearchInput(value)
+		setCurrentPage(1)
+	}
+
+	const handleClearSearch = () => {
+		setSearchInput('')
+		setCurrentPage(1)
 	}
 
 	return (
@@ -44,7 +60,19 @@ export const ClientsPage = () => {
 				</Badge>
 			</div>
 
-			<Card padding='sm' isClean={isMobile} className='mt-4'>
+			<SearchInput
+				className='mt-4'
+				value={searchInput}
+				handleClear={handleClearSearch}
+				onChange={handleSearchChange}
+				placeholder='Поиск по ФИО или телефону'
+			/>
+
+			<Card
+				padding={isMobile ? 'none' : 'sm'}
+				isClean={isMobile}
+				className='mt-4'
+			>
 				<ClientsTable
 					className='hidden md:block'
 					clients={clients}

@@ -39,14 +39,12 @@ export const AuditLogChanges = ({ changedFields }: AuditLogChangesProps) => {
 				<h2 className='text-lg font-semibold text-ink'>История изменений</h2>
 			</div>
 
-			{/* ДЕСКТОП: Таблица */}
 			<AuditLogChangesTable
 				className='hidden md:table'
 				changedFields={changedFields}
 				entityNames={entityNames}
 			/>
 
-			{/* МОБИЛКА: Карточки */}
 			<AuditLogChangesCards
 				className='md:hidden'
 				changedFields={changedFields}

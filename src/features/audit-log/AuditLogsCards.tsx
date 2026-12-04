@@ -65,7 +65,6 @@ const LogCard = ({
 			className='p-4 border-b border-edge last:border-b-0 hover:bg-wash/50 active:bg-wash transition-colors cursor-pointer'
 			onClick={onClick}
 		>
-			{/* Верх: иконка + действие + бейдж */}
 			<div className='flex items-start justify-between gap-x-3'>
 				<div className='flex items-center gap-x-2.5 min-w-0'>
 					<div
@@ -90,7 +89,6 @@ const LogCard = ({
 				</Badge>
 			</div>
 
-			{/* Сущность */}
 			<div className='mt-3 pt-3 border-t border-edge flex items-center justify-between'>
 				<div className='text-sm text-ink truncate'>{entityTitle}</div>
 				<svg
@@ -110,7 +108,6 @@ const LogCard = ({
 				</svg>
 			</div>
 
-			{/* Пользователь */}
 			<div className='mt-2 text-xs text-muted'>
 				{log.user.name} ({log.user.role})
 			</div>

@@ -42,14 +42,12 @@ export const Header = ({ className }: headerProps) => {
 					className,
 				)}
 			>
-				{/* Breadcrumbs */}
 				<div className='flex gap-x-2 items-center'>
 					<span>Рабочее пространство</span>
 					<img src={nextIcon} alt='>' />
 					<span>Дашборд</span>
 				</div>
 				<div className='ml-auto flex items-center gap-x-5 relative'>
-					{/* Calendar */}
 					<div className='flex items-center gap-x-2'>
 						<div>
 							<img src={calendarIcon} alt='calendar' />
@@ -59,10 +57,8 @@ export const Header = ({ className }: headerProps) => {
 						</div>
 					</div>
 
-					{/* Divider */}
 					<div className='h-[25px] w-[1px] bg-edge' />
 
-					{/* User */}
 					<div className='flex items-center gap-x-2'>
 						<div className='w-[40px] h-[40px] flex items-center justify-center bg-[#E8EDE2] rounded-full font-semibold'>
 							{userName[0].toUpperCase()}
