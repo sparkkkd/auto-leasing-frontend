@@ -18,7 +18,7 @@ export const AuditLogsPage = () => {
 	const [filters, setFilters] = useState<AuditLogFilterState>({})
 	const isMobile = useMediaQuery('(max-width: 768px)')
 
-	const { data, isLoading } = useAuditLogs({
+	const { data, isLoading, isFetching } = useAuditLogs({
 		page: currentPage,
 		limit: LIMIT,
 		...filters,
@@ -70,9 +70,16 @@ export const AuditLogsPage = () => {
 					logs={logs}
 					isLoading={isLoading}
 					onClick={navigate}
+					isFetching={isFetching}
 				/>
 
-				<AuditLogsCards logs={logs} isLoading={isLoading} onClick={navigate} />
+				<AuditLogsCards
+					className='md:hidden'
+					logs={logs}
+					isLoading={isLoading}
+					onClick={navigate}
+					isFetching={isFetching}
+				/>
 
 				<Pagination
 					currentPage={currentPage}

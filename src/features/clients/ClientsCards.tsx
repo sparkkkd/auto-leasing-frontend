@@ -61,7 +61,7 @@ const ClientCard = ({ client, onClick, isFetching }: ClientCardProps) => {
 		<Card
 			key={client.id}
 			className={cn(
-				'p-4 hover:bg-wash/50 active:bg-wash transition-colors cursor-pointer',
+				'p-4 hover:bg-wash/50 active:bg-wash transition-colors cursor-pointer duration-200',
 				isFetching && 'opacity-50 pointer-events-none',
 			)}
 			onClick={() => onClick(routes.clients.details(client.id))}

@@ -18,6 +18,7 @@ interface AuditLogsCardsProps {
 	className?: string
 	logs: AuditLogListItem[]
 	isLoading: boolean
+	isFetching: boolean
 	onClick: (id: string) => void
 }
 
@@ -26,9 +27,10 @@ export const AuditLogsCards = ({
 	isLoading,
 	logs,
 	onClick,
+	isFetching,
 }: AuditLogsCardsProps) => {
 	return (
-		<div className={cn('md:hidden space-y-2', className)}>
+		<div className={cn('space-y-2', className)}>
 			{isLoading ? (
 				Array.from({ length: 5 }).map((_, i) => (
 					<div key={i} className='p-4 border-b border-edge space-y-2'>
@@ -44,6 +46,7 @@ export const AuditLogsCards = ({
 					<LogCard
 						key={log.id}
 						log={log}
+						isFetching={isFetching}
 						onClick={() => onClick(routes.auditLogs.details(log.id))}
 					/>
 				))
@@ -51,18 +54,22 @@ export const AuditLogsCards = ({
 		</div>
 	)
 }
-const LogCard = ({
-	log,
-	onClick,
-}: {
+
+interface LogCardProps {
 	log: AuditLogListItem
 	onClick: () => void
-}) => {
+	isFetching: boolean
+}
+
+const LogCard = ({ log, onClick, isFetching }: LogCardProps) => {
 	const entityTitle = formatEntitySummary(log.entityType, log.summary)
 
 	return (
 		<Card
-			className='p-4 border-b border-edge last:border-b-0 hover:bg-wash/50 active:bg-wash transition-colors cursor-pointer'
+			className={cn(
+				'p-4 border-b border-edge last:border-b-0 hover:bg-wash/50 active:bg-wash transition-colors cursor-pointer duration-200',
+				isFetching && 'opacty-50 pointer-events-none',
+			)}
 			onClick={onClick}
 		>
 			<div className='flex items-start justify-between gap-x-3'>

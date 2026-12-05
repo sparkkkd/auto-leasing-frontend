@@ -4,6 +4,7 @@ import {
 	formatEntitySummary,
 	type AuditLogListItem,
 } from '@/entities/audit-log'
+import { USER_ROLES } from '@/entities/user'
 import {
 	ACTION_COLOR_MAP,
 	ENTITY_ICON_MAP,
@@ -18,6 +19,7 @@ interface AuditLogsTableProps {
 	className?: string
 	logs: AuditLogListItem[]
 	isLoading: boolean
+	isFetching: boolean
 	onClick: (id: string) => void
 }
 
@@ -26,6 +28,7 @@ export const AuditLogsTable = ({
 	isLoading,
 	logs,
 	onClick,
+	isFetching,
 }: AuditLogsTableProps) => {
 	return (
 		<div className={cn(className)}>
@@ -65,7 +68,12 @@ export const AuditLogsTable = ({
 								</tr>
 							))
 						: logs.map((log) => (
-								<LogRow key={log.id} log={log} onClick={onClick} />
+								<LogRow
+									key={log.id}
+									log={log}
+									onClick={onClick}
+									isFetching={isFetching}
+								/>
 							))}
 				</tbody>
 			</table>
@@ -77,24 +85,27 @@ export const AuditLogsTable = ({
 	)
 }
 
-const LogRow = ({
-	log,
-	onClick,
-}: {
+interface LogRowProps {
 	log: AuditLogListItem
 	onClick: (id: string) => void
-}) => {
+	isFetching: boolean
+}
+
+const LogRow = ({ log, onClick, isFetching }: LogRowProps) => {
 	const entityTitle = formatEntitySummary(log.entityType, log.summary)
 
 	return (
 		<tr
-			className='border-b border-edge last:border-none hover:bg-wash/50 transition-colors cursor-pointer'
+			className={cn(
+				'border-b border-edge last:border-none hover:bg-wash/50 transition-colors cursor-pointer duration-200',
+				isFetching && 'opacity-50 pointer-events-none',
+			)}
 			onClick={() => onClick(routes.auditLogs.details(log.id))}
 		>
 			<td className='py-3 px-4 text-sm'>{formatDateTime(log.createdAt)}</td>
 			<td className='py-3 px-4 text-sm'>
 				{log.user.name}
-				<span className='text-muted ml-1'>({log.user.role})</span>
+				<span className='text-muted ml-1'>({USER_ROLES[log.user.role]})</span>
 			</td>
 			<td className='py-3 px-4'>
 				<div className='flex items-center gap-x-2'>

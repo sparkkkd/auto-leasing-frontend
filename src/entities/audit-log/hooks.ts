@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 
 import {
 	getAuditLogByIdApi,
@@ -21,6 +21,7 @@ export const useAuditLogs = (params?: {
 	return useQuery({
 		queryKey: auditLogQueryKeys.list(params),
 		queryFn: () => getAuditLogsApi(params).then((res) => res.data),
+		placeholderData: keepPreviousData,
 	})
 }
 
