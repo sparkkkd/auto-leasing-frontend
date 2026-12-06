@@ -155,13 +155,7 @@ const ActivityRow = ({
 					{icon}
 				</div>
 				<div className='flex flex-col gap-y-0.5 min-w-0'>
-					<span
-						className={cn(
-							'text-sm font-semibold',
-							'md:text-[16px]',
-							'lg:text-sm',
-						)}
-					>
+					<span className={cn('text-sm font-semibold', 'lg:text-sm')}>
 						{getActivityTitle(activity)}
 					</span>
 					<span className='text-xs text-muted truncate'>

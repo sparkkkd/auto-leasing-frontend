@@ -51,7 +51,7 @@ export const InvestorsPage = () => {
 				<Badge
 					variant='default'
 					className={cn(
-						'px-2 py-0.5 border border-edge translate-y-[3px]',
+						'px-2 py-0.5 flex items-center justify-center border border-edge translate-y-[3px]',
 						'lg:translate-y-[3.4px]',
 					)}
 				>

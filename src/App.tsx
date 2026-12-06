@@ -6,6 +6,7 @@ import { ProtectedRoute } from '@/features/auth/ProtectedRoute'
 
 import { AuditLogDetailsPage } from '@/pages/AuditLogs/AuditLogDetailsPage'
 import { AuditLogsPage } from '@/pages/AuditLogs/AuditLogsPage'
+import { CarDetailsPage } from '@/pages/Cars/CarDetailsPage'
 import { CarsPage } from '@/pages/Cars/CarsPage'
 import { ClientDetailsPage } from '@/pages/Clients/ClientDetailsPage'
 import { ClientsPage } from '@/pages/Clients/ClientsPage'
@@ -27,7 +28,6 @@ function App() {
 				<Route element={<ProtectedRoute />}>
 					<Route element={<MainLayout />}>
 						<Route path={routes.dashboard} element={<DashboardPage />} />
-						<Route path={routes.cars.list} element={<CarsPage />} />
 
 						<Route path={routes.auditLogs.list} element={<AuditLogsPage />} />
 						<Route path='/audit-logs/:id' element={<AuditLogDetailsPage />} />
@@ -37,6 +37,9 @@ function App() {
 
 						<Route path={routes.investors.list} element={<InvestorsPage />} />
 						<Route path='/investors/:id' element={<InvestorDetailsPage />} />
+
+						<Route path={routes.cars.list} element={<CarsPage />} />
+						<Route path='/cars/:id' element={<CarDetailsPage />} />
 					</Route>
 				</Route>
 

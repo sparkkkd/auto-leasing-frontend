@@ -11,7 +11,7 @@ export const InvestorDetailsHeader = ({
 }: InvestorDetailsHeaderProps) => {
 	return (
 		<Card className='p-4 md:p-6'>
-			<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
+			<div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4'>
 				<div>
 					<h1 className='text-2xl font-bold'>{investor.name}</h1>
 					<div className='mt-2 space-y-1'>

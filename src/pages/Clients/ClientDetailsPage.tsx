@@ -1,6 +1,7 @@
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 
 import { Spinner } from '@/components/ui'
+import { BackButton } from '@/components/ui/BackButton'
 import {
 	useClientById,
 	useClientPaymentSchedule,
@@ -10,8 +11,11 @@ import { ClientDetailsDeals } from '@/features/clients/client-details/ClientDeta
 import { ClientDetailsHeader } from '@/features/clients/client-details/ClientDetailsHeader'
 import { ClientDetailsInfo } from '@/features/clients/client-details/ClientDetailsInfo'
 import { ClientDetailsPaymentSchedule } from '@/features/clients/client-details/ClientDetailsPaymentSchedule'
+import { routes } from '@/shared/routes'
 
 export const ClientDetailsPage = () => {
+	const navigate = useNavigate()
+
 	const { id } = useParams<{ id: string }>()
 
 	const { data: client, isLoading: isLoadingClient } = useClientById(id || '')
@@ -28,6 +32,8 @@ export const ClientDetailsPage = () => {
 
 	return (
 		<div className='space-y-6'>
+			<BackButton onClick={() => navigate(routes.clients.list)} />
+
 			<ClientDetailsHeader client={client} />
 
 			<ClientDetailsInfo client={client} />

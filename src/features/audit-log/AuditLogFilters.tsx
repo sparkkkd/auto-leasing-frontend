@@ -83,7 +83,7 @@ export const AuditLogFilters = ({
 									<select
 										value={filters.userId || ''}
 										onChange={(e) => handleChange('userId', e.target.value)}
-										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all'
+										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-2 focus:ring-transparent focus:border-accent transition-all'
 									>
 										<option value=''>Все</option>
 										{users.map((user) => (
@@ -101,7 +101,7 @@ export const AuditLogFilters = ({
 									<select
 										value={filters.entityType || ''}
 										onChange={(e) => handleChange('entityType', e.target.value)}
-										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all'
+										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-2 focus:ring-transparent focus:border-accent transition-all'
 									>
 										<option value=''>Все</option>
 										{ENTITY_TYPE_OPTIONS.map((option) => (
@@ -119,7 +119,7 @@ export const AuditLogFilters = ({
 									<select
 										value={filters.action || ''}
 										onChange={(e) => handleChange('action', e.target.value)}
-										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all'
+										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-2 focus:ring-transparent focus:border-accent transition-all'
 									>
 										<option value=''>Все</option>
 										{AUDIT_ACTION_OPTIONS.map((option) => (
@@ -138,7 +138,7 @@ export const AuditLogFilters = ({
 										type='date'
 										value={filters.dateFrom || ''}
 										onChange={(e) => handleChange('dateFrom', e.target.value)}
-										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all'
+										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-2 focus:ring-transparent focus:border-accent transition-all'
 									/>
 								</div>
 
@@ -150,7 +150,7 @@ export const AuditLogFilters = ({
 										type='date'
 										value={filters.dateTo || ''}
 										onChange={(e) => handleChange('dateTo', e.target.value)}
-										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all'
+										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-2 focus:ring-transparent focus:border-accent transition-all'
 									/>
 								</div>
 							</div>

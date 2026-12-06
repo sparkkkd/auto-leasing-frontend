@@ -1,7 +1,19 @@
 import type { CAR_STATUS_VALUES } from '@/entities/car/constants'
-import type { DealStatus } from '@/entities/deal/types'
+import type { DealStatus } from '@/entities/deal'
 
 export type CarStatus = (typeof CAR_STATUS_VALUES)[number]
+
+export interface CarClient {
+	id: string
+	firstName: string
+	lastName: string
+	middleName: string | null
+}
+
+export interface CarDealListItem {
+	id: string
+	contractNumber: string
+}
 
 export interface CarListItem {
 	id: string
@@ -12,67 +24,34 @@ export interface CarListItem {
 	equipment: string | null
 	licensePlate: string | null
 	vin: string | null
-	purchasePrice: string
-	sellingPrice: string
+	purchasePrice: string | number
+	sellingPrice: string | number
 	status: CarStatus
+	createdAt: string
+	client: CarClient | null
+	deals: CarDealListItem[]
+}
 
-	client: {
-		id: string
-		firstName: string
-		lastName: string
-		middleName: string | null
-	} | null
-
-	deals: {
-		id: string
-		contractNumber: string
-	}[]
-
+export interface CarDealDetails extends CarDealListItem {
+	startDate: string
+	endDate: string
+	term: number
+	firstPayment: string | number
+	monthlyPayment: string | number
+	finalCarPrice: string | number
+	clientTotalAmount: string | number
+	investorTotalAmount: string | number
+	status: DealStatus
 	createdAt: string
 }
 
-export interface CarDetails {
-	id: string
-	make: string
-	model: string
-	year: number
-	color: string | null
-	equipment: string | null
-	licensePlate: string | null
-	vin: string | null
+export interface CarDetails extends CarListItem {
 	showroom: string | null
-	purchasePrice: string
-	sellingPrice: string
-	status: CarStatus
 	comments: string | null
 	notes: string[]
-
-	deals: {
-		id: string
-		contractNumber: string
-		startDate: string
-		endDate: string
-		term: number
-		firstPayment: string
-		monthlyPayment: string
-		finalCarPrice: string
-		clientTotalAmount: string
-		investorTotalAmount: string
-		status: DealStatus
-
-		createdAt: string
-	}[]
-
-	clientId: string | null
-	client: {
-		id: string
-		firstName: string
-		lastName: string
-		middleName: string | null
-	} | null
-
-	createdAt: string
 	updatedAt: string
+	clientId: string | null
+	deals: CarDealDetails[]
 }
 
 type CarBaseFields = Omit<

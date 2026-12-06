@@ -1,26 +1,97 @@
-import { Button } from '@/components/ui'
-import { CreateCarModal } from '@/features/cars/CreateCarModal'
-import { cn } from '@/shared/utils'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
-interface CarsPageProps {
-	className?: string
-}
+import { Badge, Card, Pagination, SearchInput } from '@/components/ui'
+import { useCars } from '@/entities/car/hooks'
+import { CarsCards } from '@/features/cars/CarsCards'
+import { CarsTable } from '@/features/cars/CarsTable'
+import { useDebounce, useMediaQuery } from '@/shared/hooks'
+import { cn } from '@/shared/utils'
 
-export const CarsPage = ({ className }: CarsPageProps) => {
-	const [isCreateModalOpen, setIsCreateModalOpen] = useState<boolean>(false)
+const LIMIT = 15
+
+export const CarsPage = () => {
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
+	const navigate = useNavigate()
+	const [currentPage, setCurrentPage] = useState(1)
+	const [searchInput, setSearchInput] = useState('')
+
+	const debouncedSearch = useDebounce(searchInput, 400)
+
+	const { data, isLoading, isFetching, isPlaceholderData } = useCars({
+		page: currentPage,
+		limit: LIMIT,
+		search: debouncedSearch || undefined,
+	})
+
+	const cars = data?.data ?? []
+	const totalItems = data?.total ?? 0
+	const totalPages = data?.totalPages ?? 1
+
+	const handleSearchChange = (value: string) => {
+		setSearchInput(value)
+		setCurrentPage(1)
+	}
+
+	const handleClearSearch = () => {
+		setSearchInput('')
+		setCurrentPage(1)
+	}
+
+	const handlePageChange = (page: number) => {
+		setCurrentPage(page)
+		window.scrollTo({ top: 0, behavior: 'smooth' })
+	}
 
 	return (
-		<div className={cn(className)}>
-			<h1 className='text-2xl'>Машины</h1>
-			<Button onClick={() => setIsCreateModalOpen(true)}>
-				Добавить машину
-			</Button>
+		<div>
+			<div className={cn('flex items-center gap-x-2', 'lg:justify-between')}>
+				<h1 className='ml-1 text-2xl font-semibold'>Автомобили</h1>
+				<Badge
+					variant='default'
+					className={cn(
+						'px-2 py-0.5 border border-edge translate-y-[3px]',
+						'lg:translate-y-[3.4px]',
+					)}
+				>
+					{totalItems}
+				</Badge>
+			</div>
 
-			<CreateCarModal
-				isOpen={isCreateModalOpen}
-				onClose={() => setIsCreateModalOpen(false)}
+			<SearchInput
+				className='mt-4'
+				handleClear={handleClearSearch}
+				onChange={handleSearchChange}
+				value={searchInput}
+				placeholder='Поиск по марке, модели, VIN или гос. номеру'
 			/>
+
+			<Card padding='none' className='mt-4 md:border-none' isClean={isMobile}>
+				<CarsTable
+					className='hidden md:table'
+					cars={cars}
+					isLoading={isLoading}
+					isFetching={isFetching}
+					onClick={navigate}
+				/>
+
+				<CarsCards
+					cars={cars}
+					isLoading={isLoading}
+					isFetching={isFetching}
+					isPlaceholderData={isPlaceholderData}
+					onClick={navigate}
+				/>
+
+				<Pagination
+					currentPage={currentPage}
+					totalPages={totalPages}
+					totalItems={totalItems}
+					limit={LIMIT}
+					onPageChange={handlePageChange}
+				/>
+			</Card>
 		</div>
 	)
 }
