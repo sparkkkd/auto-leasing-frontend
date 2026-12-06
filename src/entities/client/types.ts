@@ -68,11 +68,13 @@ export interface PaymentScheduleItem {
 
 export interface DealPaymentSchedule {
 	dealId: string
+	dealContractNumber: string
 	dealStatus: DealStatus
 	clientName: string
 	monthlyPayment: number
 	term: number
 	startDate: string
+	endDate: string
 	payments: PaymentScheduleItem[]
 }
 
@@ -89,6 +91,7 @@ export interface ClientsQueryParams {
 }
 
 export interface PaymentScheduleItem {
+	id?: string
 	month: number
 	dueDate: string
 	status: 'paid' | 'pending' | 'overdue'
