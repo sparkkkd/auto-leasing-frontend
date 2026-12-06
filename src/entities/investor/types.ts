@@ -2,6 +2,12 @@ import type { DealStatus } from '@/entities/deal/types'
 
 export type InvestorType = 'INDIVIDUAL' | 'COMPANY' | 'BANK'
 
+export interface InvestorDeal {
+	id: string
+	contractNumber: string
+	status: DealStatus
+}
+
 export interface InvestorListItem {
 	id: string
 	name: string
@@ -10,37 +16,17 @@ export interface InvestorListItem {
 	phone: string | null
 	bankDetails: string | null
 	comments: string | null
-
+	createdAt: string
 	_count: {
 		deals: number
 	}
-
-	createdAt: string
 }
 
-export interface InvestorDetails {
-	id: string
-	name: string
-	type: string
-	contactPerson: string | null
-	phone: string | null
+export interface InvestorDetails extends InvestorListItem {
 	email: string | null
-	bankDetails: string | null
-	comments: string | null
 	notes: string[]
-
-	deals: {
-		id: string
-		contractNumber: string
-		status: DealStatus
-	}[]
-
-	_count: {
-		deals: number
-	}
-
-	createdAt: string
 	updatedAt: string
+	deals: InvestorDeal[]
 }
 
 export type CreateInvestorInput = Omit<

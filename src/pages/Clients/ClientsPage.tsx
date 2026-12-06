@@ -68,13 +68,9 @@ export const ClientsPage = () => {
 				placeholder='Поиск по ФИО или телефону'
 			/>
 
-			<Card
-				padding={isMobile ? 'none' : 'sm'}
-				isClean={isMobile}
-				className='mt-4'
-			>
+			<Card padding='none' isClean={isMobile} className='mt-4 border-none'>
 				<ClientsTable
-					className='hidden md:block'
+					className='hidden md:table'
 					clients={clients}
 					isLoading={isLoading}
 					onClick={navigate}

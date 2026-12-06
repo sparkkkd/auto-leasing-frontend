@@ -64,9 +64,9 @@ export const AuditLogsPage = () => {
 				onReset={handleResetFilters}
 			/>
 
-			<Card padding={isMobile ? 'none' : 'sm'} isClean={isMobile}>
+			<Card className='md:border-none' padding='none' isClean={isMobile}>
 				<AuditLogsTable
-					className='hidden md:block'
+					className='hidden md:table'
 					logs={logs}
 					isLoading={isLoading}
 					onClick={navigate}
@@ -80,15 +80,15 @@ export const AuditLogsPage = () => {
 					onClick={navigate}
 					isFetching={isFetching}
 				/>
-
-				<Pagination
-					currentPage={currentPage}
-					totalPages={totalPages}
-					totalItems={totalItems}
-					limit={LIMIT}
-					onPageChange={handlePageChange}
-				/>
 			</Card>
+
+			<Pagination
+				currentPage={currentPage}
+				totalPages={totalPages}
+				totalItems={totalItems}
+				limit={LIMIT}
+				onPageChange={handlePageChange}
+			/>
 		</div>
 	)
 }

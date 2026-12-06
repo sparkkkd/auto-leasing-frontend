@@ -25,7 +25,7 @@ export const Pagination = ({
 	return (
 		<div
 			className={cn(
-				'flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 pb-0 border-t border-edge',
+				'flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 pb-0',
 				className,
 			)}
 		>

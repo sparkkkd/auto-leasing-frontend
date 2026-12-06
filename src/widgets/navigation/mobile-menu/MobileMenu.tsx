@@ -114,6 +114,7 @@ export const MobileMenu = ({
 						<nav className='p-2 space-y-1'>
 							{MAIN_NAV_ITEMS.map((item) => (
 								<MobileMenuItem
+									key={item.path}
 									label={item.label}
 									icon={item.icon}
 									isActive={location.pathname.startsWith(item.path)}

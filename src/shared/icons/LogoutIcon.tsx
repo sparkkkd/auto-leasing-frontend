@@ -15,16 +15,16 @@ export const LogoutIcon = ({ className, color }: LogoutIconProps) => {
 		>
 			<path
 				d='M10.6666 11.3334L14 8.00008L10.6666 4.66675'
-				stroke-width='1.13333'
-				stroke-linecap='round'
-				stroke-linejoin='round'
+				strokeWidth='1.13333'
+				strokeLinecap='round'
+				strokeLinejoin='round'
 				stroke={color ? color : 'currentColor'}
 			/>
 			<path
 				d='M14 8H6'
-				stroke-width='1.13333'
-				stroke-linecap='round'
-				stroke-linejoin='round'
+				strokeWidth='1.13333'
+				strokeLinecap='round'
+				strokeLinejoin='round'
 				stroke={color ? color : 'currentColor'}
 			/>
 			<path

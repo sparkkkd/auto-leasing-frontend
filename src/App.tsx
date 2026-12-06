@@ -10,6 +10,8 @@ import { CarsPage } from '@/pages/Cars/CarsPage'
 import { ClientDetailsPage } from '@/pages/Clients/ClientDetailsPage'
 import { ClientsPage } from '@/pages/Clients/ClientsPage'
 import { DashboardPage } from '@/pages/Dashboard/DashboardPage'
+import { InvestorDetailsPage } from '@/pages/Investors/InvestorDetailsPage'
+import { InvestorsPage } from '@/pages/Investors/InvestorsPage'
 import { LoginPage } from '@/pages/Login/LoginPage'
 import { MainLayout } from '@/widgets/MainLayout'
 import { Toaster } from 'react-hot-toast'
@@ -32,6 +34,9 @@ function App() {
 
 						<Route path={routes.clients.list} element={<ClientsPage />} />
 						<Route path='/clients/:id' element={<ClientDetailsPage />} />
+
+						<Route path={routes.investors.list} element={<InvestorsPage />} />
+						<Route path='/investors/:id' element={<InvestorDetailsPage />} />
 					</Route>
 				</Route>
 
