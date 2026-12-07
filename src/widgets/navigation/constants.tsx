@@ -23,6 +23,7 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
 	{ label: 'Инвесторы', path: routes.investors.list, icon: <InvestorsIcon /> },
 	{ label: 'Машины', path: routes.cars.list, icon: <CarsIcon /> },
 	{ label: 'Сделки', path: routes.deals.list, icon: <DealsIcon /> },
+	{ label: 'Просрочки', path: routes.overdue, icon: <PaymentsIcon /> },
 	{ label: 'Платежи', path: routes.payments.list, icon: <PaymentsIcon /> },
 	{ label: 'Документы', path: routes.documents.list, icon: <DocumentsIcon /> },
 	{ label: 'Журнал', path: routes.auditLogs.list, icon: <AuditIcon /> },

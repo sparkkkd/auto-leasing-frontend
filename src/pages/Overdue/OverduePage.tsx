@@ -1,0 +1,80 @@
+import { useNavigate } from 'react-router-dom'
+
+import { Badge, Card, Spinner } from '@/components/ui'
+import { useOverduePayments } from '@/entities/deal/hooks'
+import { OverdueCards } from '@/features/overdue/OverdueCards'
+import { OverdueTable } from '@/features/overdue/OverdueTable'
+import { useMediaQuery } from '@/shared/hooks'
+import { cn } from '@/shared/utils'
+
+export const OverduePage = () => {
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
+	const navigate = useNavigate()
+	const { data: overduePayments, isLoading } = useOverduePayments()
+
+	if (isLoading) {
+		return (
+			<div className='flex items-center justify-center min-h-[400px]'>
+				<Spinner />
+			</div>
+		)
+	}
+
+	const hasOverdue = overduePayments && overduePayments.length > 0
+	const criticalCount =
+		overduePayments?.filter(
+			(p) => p.status === 'overdue' || p.status === 'critical',
+		).length || 0
+
+	return (
+		<div>
+			<div
+				className={cn(
+					'flex flex-col items-start gap-y-1 ',
+					'sm:flex-row sm:items-center sm:gap-x-2 sm:gap-y-0',
+					'lg:justify-between',
+				)}
+			>
+				<h1 className='ml-1 text-2xl font-semibold'>Контроль платежей</h1>
+				{hasOverdue && (
+					<Badge
+						variant={criticalCount > 0 ? 'danger' : 'warning'}
+						className={cn(
+							'px-2 py-0.5 border translate-y-[3px]',
+							'lg:translate-y-[3.4px]',
+						)}
+					>
+						{criticalCount > 0 ? 'Требуют внимания' : 'Скоро платеж'}
+					</Badge>
+				)}
+			</div>
+
+			<Card padding='none' className='mt-4 md:border-none' isClean={isMobile}>
+				{!hasOverdue ? (
+					<div className='p-12 text-center'>
+						<div className='text-4xl mb-3'>🎉</div>
+						<h3 className='text-lg font-semibold text-ink mb-1'>
+							Просрочек нет
+						</h3>
+						<p className='text-sm text-muted'>
+							Все клиенты платят вовремя. Отличная работа!
+						</p>
+					</div>
+				) : (
+					<>
+						<OverdueTable
+							className='hidden md:table'
+							payments={overduePayments}
+							onClick={(dealId) => navigate(`/deals/${dealId}`)}
+						/>
+						<OverdueCards
+							payments={overduePayments}
+							onClick={(dealId) => navigate(`/deals/${dealId}`)}
+						/>
+					</>
+				)}
+			</Card>
+		</div>
+	)
+}

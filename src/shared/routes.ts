@@ -37,5 +37,7 @@ export const routes = {
 		details: (id: string) => `/audit-logs/${id}`,
 	},
 
+	overdue: '/overdue',
+
 	users: '/users',
 } as const

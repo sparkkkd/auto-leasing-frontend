@@ -99,6 +99,7 @@ export interface DealDetails extends Omit<
 
 export interface OverduePayment {
 	dealId: string
+	dealContractNumber: string
 	clientId: string
 	clientName: string
 	nextPaymentDate: string

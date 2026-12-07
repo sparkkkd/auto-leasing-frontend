@@ -11,8 +11,8 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 const variantStyles: Record<BadgeVariant, string> = {
 	default: 'bg-wash text-muted',
 	success: 'bg-green-bg text-green',
-	warning: 'bg-warning text-dark',
-	danger: 'bg-red-bg text-red',
+	warning: 'bg-red-bg text-red',
+	danger: 'bg-red text-white',
 	info: 'bg-blue-500 text-white',
 }
 
