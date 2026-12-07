@@ -8,6 +8,7 @@ import { CrossIcon } from '@/shared/icons'
 import { LogoutIcon } from '@/shared/icons/LogoutIcon'
 import { cn } from '@/shared/utils'
 import { MAIN_NAV_ITEMS } from '@/widgets/navigation/constants'
+import { LiquidGlass } from 'liquid-glass-react'
 
 interface MobileMenuProps {
 	isOpen: boolean
@@ -53,7 +54,7 @@ export const MobileMenu = ({
 			{isOpen && (
 				<>
 					<motion.button
-						className='py-2 px-2 fixed right-2 top-2 z-[51] rounded-full transition-colors glass-dark'
+						className='fixed right-2 top-2 z-[51] rounded-full text-white'
 						onClick={onClose}
 						initial={{ x: '50%', y: '8px', rotateZ: 60, opacity: 0 }}
 						animate={{ x: '0%', y: '8px', rotateZ: 0, opacity: 1 }}
@@ -62,7 +63,17 @@ export const MobileMenu = ({
 							duration: 0.3,
 						}}
 					>
-						<CrossIcon className='w-6 h-6' />
+						<LiquidGlass
+							className='p-2'
+							mode='polar'
+							blurAmount={10}
+							glassTintColor='#1c1c1c'
+							glassTintOpacity={0.02}
+							aberrationIntensity={1}
+							boxShadow='none'
+						>
+							<CrossIcon className='w-6 h-6' />
+						</LiquidGlass>
 					</motion.button>
 
 					<motion.div

@@ -1,3 +1,4 @@
+import { LiquidGlass } from 'liquid-glass-react'
 import { NavLink } from 'react-router-dom'
 
 import { cn } from '@/shared/utils'
@@ -12,35 +13,42 @@ export const BottomNav = ({ className }: BottomNavProps) => {
 		<nav
 			className={cn(
 				'fixed bottom-[10px] left-[8px] right-[8px] z-40 lg:hidden',
-				'border-white/20 border-t border-b bg-[#1C1C1C]/30 backdrop-blur-[3px]',
-				'rounded-2xl',
 				'pb-[env(safe-area-inset-bottom)]',
 				className,
 			)}
 		>
-			<ul className='flex items-center'>
-				{bottomNavItems.map((item) => (
-					<li key={item.to} className='flex-1 items-center py-2'>
-						<NavLink
-							to={item.to}
-							end={item.end}
-							className={cn('flex items-center justify-center')}
-						>
-							{({ isActive }) => (
-								<span
-									className={cn(
-										'flex items-center justify-center rounded-full transition-colors text-white',
-										isActive &&
-											'py-2 px-3 bg-[#1C1C1C]/5  backdrop-blur-sm text-white',
-									)}
-								>
-									{item.icon}
-								</span>
-							)}
-						</NavLink>
-					</li>
-				))}
-			</ul>
+			<LiquidGlass
+				className='w-[80%] mx-auto left-1/2 -translate-x-1/2 border-t-[0.5px] border-b-[0.5px] border-black/20'
+				mode='polar'
+				blurAmount={10}
+				glassTintColor='#1c1c1c'
+				glassTintOpacity={0.02}
+				aberrationIntensity={1}
+				boxShadow='none'
+			>
+				<ul className='w-full flex items-center'>
+					{bottomNavItems.map((item) => (
+						<li key={item.to} className='flex-1 items-center py-2'>
+							<NavLink
+								to={item.to}
+								end={item.end}
+								className={cn('flex items-center justify-center')}
+							>
+								{({ isActive }) => (
+									<span
+										className={cn(
+											'flex items-center justify-center rounded-full transition-colors text-muted',
+											isActive && 'py-2 px-3 bg-edge/20  backdrop-blur-sm ',
+										)}
+									>
+										{item.icon}
+									</span>
+								)}
+							</NavLink>
+						</li>
+					))}
+				</ul>
+			</LiquidGlass>
 		</nav>
 	)
 }
