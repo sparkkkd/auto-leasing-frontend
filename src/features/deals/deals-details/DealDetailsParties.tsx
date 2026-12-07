@@ -1,0 +1,61 @@
+import { Card } from '@/components/ui'
+import type { DealDetails } from '@/entities/deal/types'
+import { routes } from '@/shared/routes'
+import { Link } from 'react-router-dom'
+
+interface DealDetailsPartiesProps {
+	deal: DealDetails
+}
+
+export const DealDetailsParties = ({ deal }: DealDetailsPartiesProps) => {
+	const clientName = `${deal.client.lastName} ${deal.client.firstName}`
+
+	return (
+		<Card className='p-4 md:p-6'>
+			<h2 className='text-lg font-semibold text-ink mb-4'>Участники сделки</h2>
+			<div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
+				<Link
+					to={routes.clients.details(deal.client.id)}
+					className='p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors group'
+				>
+					<div className='text-xs font-medium text-muted uppercase mb-1'>
+						Клиент
+					</div>
+					<div className='text-sm font-semibold text-accent group-hover:underline'>
+						{clientName}
+					</div>
+					<div className='text-xs text-muted mt-1'>{deal.client.phone}</div>
+				</Link>
+
+				<Link
+					to={routes.investors.details(deal.investor.id)}
+					className='p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors group'
+				>
+					<div className='text-xs font-medium text-muted uppercase mb-1'>
+						Инвестор
+					</div>
+					<div className='text-sm font-semibold text-accent group-hover:underline'>
+						{deal.investor.name}
+					</div>
+					<div className='text-xs text-muted mt-1'>{deal.investor.type}</div>
+				</Link>
+
+				<Link
+					to={routes.cars.details(deal.car.id)}
+					className='p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors group'
+				>
+					<div className='text-xs font-medium text-muted uppercase mb-1'>
+						Автомобиль
+					</div>
+					<div className='text-sm font-semibold text-accent group-hover:underline'>
+						{deal.car.make} {deal.car.model} {deal.car.year}
+					</div>
+					<div className='text-xs text-muted mt-1 font-mono'>
+						{deal.car.licensePlate || 'Без номера'} /{' '}
+						{deal.car.vin || 'Без VIN'}
+					</div>
+				</Link>
+			</div>
+		</Card>
+	)
+}

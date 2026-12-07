@@ -11,9 +11,12 @@ import { CarsPage } from '@/pages/Cars/CarsPage'
 import { ClientDetailsPage } from '@/pages/Clients/ClientDetailsPage'
 import { ClientsPage } from '@/pages/Clients/ClientsPage'
 import { DashboardPage } from '@/pages/Dashboard/DashboardPage'
+import { DealDetailsPage } from '@/pages/Deals/DealDetailsPage'
+import { DealsPage } from '@/pages/Deals/DealsPage'
 import { InvestorDetailsPage } from '@/pages/Investors/InvestorDetailsPage'
 import { InvestorsPage } from '@/pages/Investors/InvestorsPage'
 import { LoginPage } from '@/pages/Login/LoginPage'
+import { NotFound } from '@/pages/NotFound/NotFound'
 import { MainLayout } from '@/widgets/MainLayout'
 import { Toaster } from 'react-hot-toast'
 
@@ -40,6 +43,9 @@ function App() {
 
 						<Route path={routes.cars.list} element={<CarsPage />} />
 						<Route path='/cars/:id' element={<CarDetailsPage />} />
+
+						<Route path={routes.deals.list} element={<DealsPage />} />
+						<Route path='/deals/:id' element={<DealDetailsPage />} />
 					</Route>
 				</Route>
 
@@ -47,10 +53,7 @@ function App() {
 				<Route path='/' element={<Navigate to={routes.dashboard} replace />} />
 
 				{/* 404 */}
-				<Route
-					path='*'
-					element={<div className='p-10'>Страница не найдена (404)</div>}
-				/>
+				<Route path='*' element={<NotFound />} />
 			</Routes>
 
 			<Toaster

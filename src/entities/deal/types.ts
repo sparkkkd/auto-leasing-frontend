@@ -1,4 +1,4 @@
-import type { InvestorType } from '@/entities/investor/types'
+import type { PaymentDirection } from '@/entities/payment'
 
 export type DealStatus =
 	| 'DRAFT'
@@ -7,116 +7,105 @@ export type DealStatus =
 	| 'CANCELLED'
 	| 'TERMINATED'
 
+export interface DealClient {
+	id: string
+	firstName: string
+	lastName: string
+	phone: string
+}
+
+export interface DealInvestor {
+	id: string
+	name: string
+	type: string
+}
+
+export interface DealCar {
+	id: string
+	make: string
+	model: string
+	year: number
+	vin: string | null
+	licensePlate: string | null
+}
+
 export interface DealListItem {
 	id: string
 	contractNumber: string
 	startDate: string
 	endDate: string
 	term: number
-	monthlyPayment: string
-	finalCarPrice: string
-	clientTotalAmount: string
-	investorTotalAmount: string
+	monthlyPayment: string | number
+	finalCarPrice: string | number
+	clientTotalAmount: string | number
+	investorTotalAmount: string | number
 	status: DealStatus
 	createdAt: string
-
-	client: {
-		id: string
-		firstName: string
-		lastName: string
-		phone: string
-	}
-
-	investor: {
-		id: string
-		name: string
-		type: InvestorType
-	}
-
-	car: {
-		id: string
-		make: string
-		model: string
-		year: number
-		vin: string | null
-		licensePlate: string | null
-	}
-
+	client: DealClient
+	investor: DealInvestor
+	car: DealCar
 	_count: {
 		payments: number
 	}
 }
 
-export interface DealDetails {
+export interface DealPayment {
 	id: string
-	contractNumber: string
-	startDate: string
-	endDate: string
-	term: number
+	direction: PaymentDirection
+	amount: string | number
+	paymentDate: string
+	comments: string | null
+}
 
-	firstPayment: string
-	monthlyPayment: string
-	finalCarPrice: string
-	clientTotalAmount: number
-	investorTotalAmount: number
-
+export interface DealDetails extends Omit<
+	DealListItem,
+	'client' | 'investor' | 'car'
+> {
+	firstPayment: string | number
 	status: DealStatus
 	comments: string | null
 	notes: string[]
-
 	contractScanId: string | null
 	investorContractScanId: string | null
+	updatedAt: string
 
-	client: {
-		id: string
-		firstName: string
-		lastName: string
+	client: DealClient & {
 		middleName: string | null
-		phone: string
 		passportData: string
 		address: string
 		comments: string | null
 	}
-
-	car: {
-		id: string
-		make: string
-		model: string
-		year: number
-		vin: string | null
-		licensePlate: string | null
+	car: DealCar & {
 		color: string | null
 		equipment: string | null
 		showroom: string | null
-		purchasePrice: string
-		sellingPrice: string
+		purchasePrice: string | number
+		sellingPrice: string | number
 	}
-
-	investor: {
-		id: string
-		name: string
-		type: InvestorType
+	investor: DealInvestor & {
 		contactPerson: string | null
 		phone: string | null
 		bankDetails: string | null
 		comments: string | null
 	}
 
-	payments: {
-		id: string
-		direction: string
-		amount: string
-		paymentDate: string
-		comments: string | null
-	}[]
+	payments: DealPayment[]
 
 	clientRemaining: number
 	investorRemaining: number
 	clientPaid: number
 	investorPaid: number
+}
 
-	createdAt: string
-	updatedAt: string
+export interface OverduePayment {
+	dealId: string
+	clientId: string
+	clientName: string
+	nextPaymentDate: string
+	monthlyPayment: number
+	status: 'warning' | 'critical' | 'overdue'
+	daysUntilDue: number
+	currentMonth: number
 }
 
 export type CreateDealInput = Omit<
@@ -143,15 +132,4 @@ export interface DealQueryParams {
 	status?: DealStatus
 	clientId?: string
 	investorId?: string
-}
-
-export interface OverduePayment {
-	dealId: string
-	clientId: string
-	clientName: string
-	nextPaymentDate: string
-	monthlyPayment: number
-	status: 'warning' | 'critical' | 'overdue'
-	daysUntilDue: number
-	currentMonth: number
 }

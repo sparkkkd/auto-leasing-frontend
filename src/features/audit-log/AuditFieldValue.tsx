@@ -7,7 +7,7 @@ import { routes } from '@/shared/routes'
 interface AuditFieldValueProps {
 	value: unknown
 	fieldName: string
-	entityNames?: Record<string, string> // <-- Добавили этот пропс
+	entityNames?: Record<string, string>
 }
 
 const ID_FIELD_ROUTES: Record<string, (id: string) => string> = {

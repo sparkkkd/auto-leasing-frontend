@@ -24,7 +24,6 @@ export const CarDetailsInsurance = ({
 		)
 	}
 
-	// Логика определения статуса (подстрой под свои даты)
 	const getInsuranceStatus = () => {
 		if (!insurance.expiresAt)
 			return { label: 'Не оформлена', variant: 'default' as const }
