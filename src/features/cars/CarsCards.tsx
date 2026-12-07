@@ -22,14 +22,16 @@ export const CarsCards = ({
 }: CarsCardsProps) => {
 	if (!isLoading && cars.length === 0) {
 		return (
-			<div className='p-8 text-center text-muted'>Автомобили не найдены</div>
+			<div className='p-8 text-center text-muted md:hidden'>
+				Автомобили не найдены
+			</div>
 		)
 	}
 
 	return (
 		<div
 			className={cn(
-				'md:hidden divide-y divide-edge space-y-4',
+				'divide-y divide-edge space-y-4',
 				isFetching && 'opacity-50 pointer-events-none',
 				className,
 			)}

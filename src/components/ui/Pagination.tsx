@@ -17,7 +17,7 @@ export const Pagination = ({
 	onPageChange,
 	className,
 }: PaginationProps) => {
-	if (totalPages <= 1) return null
+	// if (totalPages <= 1) return null
 
 	const from = (currentPage - 1) * limit + 1
 	const to = Math.min(currentPage * limit, totalItems)

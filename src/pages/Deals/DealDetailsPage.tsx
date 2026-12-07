@@ -2,11 +2,13 @@ import { useNavigate, useParams } from 'react-router-dom'
 
 import { Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
+import { useClientPaymentSchedule } from '@/entities/client'
 import { useDealById } from '@/entities/deal/hooks'
 import { DealDetailsFinance } from '@/features/deals/deals-details/DealDetailsFinance'
 import { DealDetailsHeader } from '@/features/deals/deals-details/DealDetailsHeader'
 import { DealDetailsParties } from '@/features/deals/deals-details/DealDetailsParties'
 import { DealDetailsPayments } from '@/features/deals/deals-details/DealDetailsPayments'
+import { DealDetailsPaymentSchedule } from '@/features/deals/deals-details/DealDetailsPaymentSchedule'
 import { routes } from '@/shared/routes'
 
 export const DealDetailsPage = () => {
@@ -14,6 +16,13 @@ export const DealDetailsPage = () => {
 
 	const { id } = useParams<{ id: string }>()
 	const { data: deal, isLoading } = useDealById(id || '')
+
+	const { data: scheduleData, isLoading: isLoadingSchedule } =
+		useClientPaymentSchedule(deal?.client.id || '')
+
+	const dealSchedule = scheduleData?.schedules.find(
+		(s) => s.dealId === deal!.id,
+	)
 
 	if (isLoading || !deal) {
 		return (
@@ -30,6 +39,13 @@ export const DealDetailsPage = () => {
 			<DealDetailsFinance deal={deal} />
 			<DealDetailsParties deal={deal} />
 			<DealDetailsPayments payments={deal.payments} />
+
+			{dealSchedule && (
+				<DealDetailsPaymentSchedule
+					schedule={dealSchedule}
+					isLoading={isLoadingSchedule}
+				/>
+			)}
 		</div>
 	)
 }

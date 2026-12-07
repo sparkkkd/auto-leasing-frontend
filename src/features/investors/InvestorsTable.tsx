@@ -22,19 +22,16 @@ export const InvestorsTable = ({
 }: InvestorsTableProps) => {
 	if (!isLoading && investors.length === 0) {
 		return (
-			<div className='p-8 text-center text-muted'>Инвесторы не найдены</div>
+			<div className='p-8 text-center text-muted hidden md:flex'>
+				Инвесторы не найдены
+			</div>
 		)
 	}
 
 	return (
-		<table
-			className={cn(
-				'w-full border-separate border-spacing-0 border border-edge rounded-lg overflow-hidden',
-				className,
-			)}
-		>
+		<table className={cn('w-full rounded-xl overflow-hidden', className)}>
 			<thead>
-				<tr className='bg-wash border-b border-edge'>
+				<tr className='bg-wash'>
 					<th className='text-left py-3 px-4 text-sm font-medium text-muted w-1/3'>
 						Инвестор
 					</th>
@@ -90,7 +87,7 @@ const InvestorRow = ({ investor, onClick, isFetching }: InvestorRowProps) => {
 	return (
 		<tr
 			className={cn(
-				'border-b border-edge last:border-b-0 hover:bg-wash/50 transition-colors cursor-pointer',
+				'border-b border-edge/50 last:border-b-0 hover:bg-wash/50 transition-colors cursor-pointer',
 				isFetching && 'opacity-50 pointer-events-none',
 			)}
 			onClick={() => onClick(routes.investors.details(investor.id))}

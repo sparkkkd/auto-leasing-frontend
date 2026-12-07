@@ -1,29 +1,15 @@
+import { OVERDUE_STATUS_CONFIG } from '@/entities/deal'
+import { cn, formatCurrency, formatDate, formatPhone } from '@/shared/utils'
+
 import { Badge } from '@/components/ui'
+
 import type { OverduePayment } from '@/entities/deal/types'
-import { cn, formatCurrency, formatDate } from '@/shared/utils'
+import { routes } from '@/shared/routes'
 
 interface OverdueTableProps {
 	className?: string
 	payments: OverduePayment[]
 	onClick: (dealId: string) => void
-}
-
-const STATUS_CONFIG = {
-	overdue: {
-		label: 'Просрочено',
-		variant: 'danger' as const,
-		desc: (days: number) => `на ${Math.abs(days)} дн.`,
-	},
-	critical: {
-		label: 'Критично',
-		variant: 'warning' as const,
-		desc: () => 'остался 1 день',
-	},
-	warning: {
-		label: 'Внимание',
-		variant: 'default' as const,
-		desc: (days: number) => `осталось ${days} дн.`,
-	},
 }
 
 export const OverdueTable = ({
@@ -32,14 +18,9 @@ export const OverdueTable = ({
 	onClick,
 }: OverdueTableProps) => {
 	return (
-		<table
-			className={cn(
-				'w-full border-separate border-spacing-0 border border-edge rounded-lg overflow-hidden',
-				className,
-			)}
-		>
+		<table className={cn('w-full rounded-xl overflow-hidden', className)}>
 			<thead>
-				<tr className='bg-wash border-b border-edge'>
+				<tr className='bg-wash'>
 					<th className='text-left py-3 px-4 text-sm font-medium text-muted w-1/4'>
 						Клиент
 					</th>
@@ -79,32 +60,33 @@ interface OverdueRowProps {
 }
 
 const OverdueRow = ({ onClick, payment }: OverdueRowProps) => {
-	const config = STATUS_CONFIG[payment.status]
+	const config = OVERDUE_STATUS_CONFIG[payment.status]
 
 	return (
 		<tr
 			key={payment.dealId}
-			className='border-b border-edge last:border-b-0 hover:bg-wash/50 transition-colors cursor-pointer'
-			onClick={() => onClick(payment.dealId)}
+			className='border-b border-edge/50 last:border-b-0 hover:bg-wash/50 transition-colors cursor-pointer'
+			onClick={() => onClick(routes.deals.details(payment.dealId))}
 		>
-			<td className='py-3 px-4'>
-				<div className='text-sm font-medium text-ink'>{payment.clientName}</div>
+			<td className='py-3 px-4 flex flex-col gap-y-1'>
+				<div className='text-sm font-medium'>{payment.clientName}</div>
+				<div className='text-sm text-muted'>
+					{formatPhone(payment.clientPhone)}
+				</div>
 			</td>
 			<td className='py-3 px-4'>
 				<div className='text-sm text-accent hover:underline'>
 					{payment.dealContractNumber}
 				</div>
 			</td>
-			<td className='py-3 px-4 text-sm text-ink'>
-				{payment.currentMonth} месяц
-			</td>
-			<td className='py-3 px-4 text-sm font-medium text-ink'>
+			<td className='py-3 px-4 text-sm'>{payment.currentMonth} месяц</td>
+			<td className='py-3 px-4 text-sm font-medium'>
 				{formatCurrency(payment.monthlyPayment)}
 			</td>
-			<td className='py-3 px-4 text-sm text-ink'>
+			<td className='py-3 px-4 text-sm'>
 				{formatDate(payment.nextPaymentDate)}
 			</td>
-			<td className='py-3 px-4'>
+			<td className='py-3 px-4 min-w-[145px]'>
 				<div className='flex flex-col items-start gap-1'>
 					<Badge variant={config.variant}>{config.label}</Badge>
 					<span className='text-[10px] text-muted'>

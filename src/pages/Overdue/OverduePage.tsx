@@ -50,13 +50,11 @@ export const OverduePage = () => {
 				)}
 			</div>
 
-			<Card padding='none' className='mt-4 md:border-none' isClean={isMobile}>
+			<Card padding='none' className='mt-4' isClean={isMobile}>
 				{!hasOverdue ? (
 					<div className='p-12 text-center'>
 						<div className='text-4xl mb-3'>🎉</div>
-						<h3 className='text-lg font-semibold text-ink mb-1'>
-							Просрочек нет
-						</h3>
+						<h3 className='text-lg font-semibold mb-1'>Просрочек нет</h3>
 						<p className='text-sm text-muted'>
 							Все клиенты платят вовремя. Отличная работа!
 						</p>
@@ -66,12 +64,9 @@ export const OverduePage = () => {
 						<OverdueTable
 							className='hidden md:table'
 							payments={overduePayments}
-							onClick={(dealId) => navigate(`/deals/${dealId}`)}
+							onClick={navigate}
 						/>
-						<OverdueCards
-							payments={overduePayments}
-							onClick={(dealId) => navigate(`/deals/${dealId}`)}
-						/>
+						<OverdueCards payments={overduePayments} onClick={navigate} />
 					</>
 				)}
 			</Card>

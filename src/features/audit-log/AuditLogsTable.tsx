@@ -35,12 +35,7 @@ export const AuditLogsTable = ({
 	}
 
 	return (
-		<table
-			className={cn(
-				'w-full border-separate border-spacing-0 border border-edge rounded-lg overflow-hidden',
-				className,
-			)}
-		>
+		<table className={cn('w-full rounded-xl overflow-hidden', className)}>
 			<thead>
 				<tr className='bg-wash'>
 					<th className='text-left py-3 px-4 text-sm font-medium text-muted'>
@@ -100,7 +95,7 @@ const LogRow = ({ log, onClick, isFetching }: LogRowProps) => {
 	return (
 		<tr
 			className={cn(
-				'border-b border-edge last:border-none hover:bg-wash/50 transition-colors cursor-pointer duration-200',
+				'border-b border-edge/50 last:border-none hover:bg-wash/50 transition-colors cursor-pointer duration-200',
 				isFetching && 'opacity-50 pointer-events-none',
 			)}
 			onClick={() => onClick(routes.auditLogs.details(log.id))}

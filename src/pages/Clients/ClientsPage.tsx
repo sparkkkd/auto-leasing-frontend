@@ -68,7 +68,7 @@ export const ClientsPage = () => {
 				placeholder='Поиск по ФИО или телефону'
 			/>
 
-			<Card padding='none' isClean={isMobile} className='mt-4 border-none'>
+			<Card padding='none' isClean={isMobile} className='mt-4'>
 				<ClientsTable
 					className='hidden md:table'
 					clients={clients}
@@ -84,15 +84,15 @@ export const ClientsPage = () => {
 					onClick={navigate}
 					isFetching={isFetching}
 				/>
-
-				<Pagination
-					currentPage={currentPage}
-					totalPages={totalPages}
-					totalItems={totalItems}
-					limit={LIMIT}
-					onPageChange={handlePageChange}
-				/>
 			</Card>
+
+			<Pagination
+				currentPage={currentPage}
+				totalPages={totalPages}
+				totalItems={totalItems}
+				limit={LIMIT}
+				onPageChange={handlePageChange}
+			/>
 		</div>
 	)
 }

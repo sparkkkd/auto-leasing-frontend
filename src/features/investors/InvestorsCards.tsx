@@ -21,7 +21,7 @@ export const InvestorsCards = ({
 	onClick,
 }: InvestorsCardsProps) => {
 	return (
-		<div className={cn('md:hidden divide-y divide-edge', className)}>
+		<div className={cn('divide-y divide-edge', className)}>
 			{isLoading ? (
 				Array.from({ length: 5 }).map((_, i) => (
 					<div key={i} className='p-4 space-y-3'>

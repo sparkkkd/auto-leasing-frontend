@@ -6,7 +6,9 @@ import { useDebounce, useMediaQuery } from '@/shared/hooks'
 import { cn } from '@/shared/utils'
 
 import { Badge, Card, Pagination, SearchInput } from '@/components/ui'
+import type { DealStatus } from '@/entities/deal'
 import { DealsCards } from '@/features/deals/DealsCards'
+import { DealsFilters } from '@/features/deals/DealsFilters'
 import { DealsTable } from '@/features/deals/DealsTable'
 
 const LIMIT = 15
@@ -15,6 +17,12 @@ export const DealsPage = () => {
 	const navigate = useNavigate()
 
 	const isMobile = useMediaQuery('(max-width: 767px)')
+
+	const [selectedStatus, setSelectedStatus] = useState<DealStatus | undefined>()
+	const [selectedClientId, setSelectedClientId] = useState<string | undefined>()
+	const [selectedInvestorId, setSelectedInvestorId] = useState<
+		string | undefined
+	>()
 
 	const [currentPage, setCurrentPage] = useState(1)
 	const [searchInput, setSearchInput] = useState('')
@@ -25,11 +33,29 @@ export const DealsPage = () => {
 		page: currentPage,
 		limit: LIMIT,
 		search: debouncedSearch || undefined,
+		status: selectedStatus,
+		clientId: selectedClientId,
+		investorId: selectedInvestorId,
 	})
 
 	const deals = data?.data ?? []
 	const totalItems = data?.total ?? 0
 	const totalPages = data?.totalPages ?? 1
+
+	const handleStatusChange = (status: DealStatus | undefined) => {
+		setSelectedStatus(status)
+		setCurrentPage(1)
+	}
+
+	const handleClientChange = (clientId: string | undefined) => {
+		setSelectedClientId(clientId)
+		setCurrentPage(1)
+	}
+
+	const handleInvestorChange = (investorId: string | undefined) => {
+		setSelectedInvestorId(investorId)
+		setCurrentPage(1)
+	}
 
 	const handleSearchChange = (value: string) => {
 		setSearchInput(value)
@@ -69,7 +95,16 @@ export const DealsPage = () => {
 				placeholder='Поиск по договору, клиенту, авто или инвестору'
 			/>
 
-			<Card padding='none' className='mt-4 md:border-none' isClean={isMobile}>
+			<DealsFilters
+				status={selectedStatus}
+				clientId={selectedClientId}
+				investorId={selectedInvestorId}
+				onStatusChange={handleStatusChange}
+				onClientChange={handleClientChange}
+				onInvestorChange={handleInvestorChange}
+			/>
+
+			<Card padding='none' isClean={isMobile}>
 				<DealsTable
 					className='hidden md:table'
 					deals={deals}
@@ -79,20 +114,21 @@ export const DealsPage = () => {
 				/>
 
 				<DealsCards
+					className='md:hidden'
 					deals={deals}
 					isLoading={isLoading}
 					isFetching={isFetching}
 					onClick={navigate}
 				/>
-
-				<Pagination
-					currentPage={currentPage}
-					totalPages={totalPages}
-					totalItems={totalItems}
-					limit={LIMIT}
-					onPageChange={handlePageChange}
-				/>
 			</Card>
+
+			<Pagination
+				currentPage={currentPage}
+				totalPages={totalPages}
+				totalItems={totalItems}
+				limit={LIMIT}
+				onPageChange={handlePageChange}
+			/>
 		</div>
 	)
 }

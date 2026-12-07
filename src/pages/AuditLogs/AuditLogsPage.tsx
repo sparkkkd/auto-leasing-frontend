@@ -64,7 +64,7 @@ export const AuditLogsPage = () => {
 				onReset={handleResetFilters}
 			/>
 
-			<Card className='md:border-none' padding='none' isClean={isMobile}>
+			<Card padding='none' isClean={isMobile}>
 				<AuditLogsTable
 					className='hidden md:table'
 					logs={logs}

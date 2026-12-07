@@ -15,9 +15,7 @@ export const DealDetailsPayments = ({ payments }: DealDetailsPaymentsProps) => {
 	if (payments.length === 0) {
 		return (
 			<Card className='p-4 md:p-6'>
-				<h2 className='text-lg font-semibold text-ink mb-4'>
-					История платежей
-				</h2>
+				<h2 className='text-lg font-semibold mb-4'>История платежей</h2>
 				<div className='text-sm text-muted'>Платежи пока не поступали</div>
 			</Card>
 		)
@@ -52,15 +50,13 @@ export const DealDetailsPayments = ({ payments }: DealDetailsPaymentsProps) => {
 								key={payment.id}
 								className='border-b border-edge last:border-b-0'
 							>
-								<td className='py-3 px-4 text-ink'>
-									{formatDate(payment.paymentDate)}
-								</td>
+								<td className='py-3 px-4'>{formatDate(payment.paymentDate)}</td>
 								<td className='py-3 px-4'>
 									<Badge variant={DIRECTION_MAP[payment.direction].variant}>
 										{DIRECTION_MAP[payment.direction].label}
 									</Badge>
 								</td>
-								<td className='py-3 px-4 font-medium text-ink'>
+								<td className='py-3 px-4 font-medium'>
 									{formatCurrency(payment.amount)}
 								</td>
 								<td className='py-3 px-4 text-muted'>

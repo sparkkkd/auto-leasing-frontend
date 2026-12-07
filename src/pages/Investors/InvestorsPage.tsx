@@ -7,13 +7,17 @@ import { useInvestors } from '@/entities/investor/hooks'
 import { useDebounce } from '@/shared/hooks'
 import { cn } from '@/shared/utils'
 
+import type { InvestorType } from '@/entities/investor'
 import { InvestorsCards } from '@/features/investors/InvestorsCards'
+import { InvestorsFilters } from '@/features/investors/InvestorsFilters'
 import { InvestorsTable } from '@/features/investors/InvestorsTable'
 
 const LIMIT = 15
 
 export const InvestorsPage = () => {
 	const navigate = useNavigate()
+
+	const [selectedType, setSelectedType] = useState<InvestorType | undefined>()
 	const [currentPage, setCurrentPage] = useState(1)
 	const [searchInput, setSearchInput] = useState('')
 
@@ -23,11 +27,17 @@ export const InvestorsPage = () => {
 		page: currentPage,
 		limit: LIMIT,
 		search: debouncedSearch || undefined,
+		type: selectedType,
 	})
 
 	const investors = data?.data ?? []
 	const totalItems = data?.total ?? 0
 	const totalPages = data?.totalPages ?? 1
+
+	const handleTypeChange = (type: InvestorType | undefined) => {
+		setSelectedType(type)
+		setCurrentPage(1)
+	}
 
 	const handleSearchChange = (value: string) => {
 		setSearchInput(value)
@@ -66,7 +76,13 @@ export const InvestorsPage = () => {
 				value={searchInput}
 			/>
 
-			<Card padding='none' className='mt-4 md:border-none'>
+			<InvestorsFilters
+				className='mt-3'
+				type={selectedType}
+				onTypeChange={handleTypeChange}
+			/>
+
+			<Card padding='none' className='mt-4'>
 				<InvestorsTable
 					className='hidden md:table'
 					investors={investors}
@@ -76,20 +92,21 @@ export const InvestorsPage = () => {
 				/>
 
 				<InvestorsCards
+					className='md:hidden'
 					investors={investors}
 					isLoading={isLoading}
 					isFetching={isFetching}
 					onClick={navigate}
 				/>
-
-				<Pagination
-					currentPage={currentPage}
-					totalPages={totalPages}
-					totalItems={totalItems}
-					limit={LIMIT}
-					onPageChange={handlePageChange}
-				/>
 			</Card>
+
+			<Pagination
+				currentPage={currentPage}
+				totalPages={totalPages}
+				totalItems={totalItems}
+				limit={LIMIT}
+				onPageChange={handlePageChange}
+			/>
 		</div>
 	)
 }

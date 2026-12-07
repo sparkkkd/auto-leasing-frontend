@@ -20,13 +20,17 @@ export const DealsCards = ({
 	onClick,
 }: DealsCardsProps) => {
 	if (!isLoading && deals.length === 0) {
-		return <div className='p-8 text-center text-muted'>Сделки не найдены</div>
+		return (
+			<div className='p-8 text-center text-muted md:hidden'>
+				Сделки не найдены
+			</div>
+		)
 	}
 
 	return (
 		<div
 			className={cn(
-				'md:hidden divide-y divide-edge space-y-4',
+				'divide-y divide-edge space-y-4',
 				isFetching && 'opacity-50 pointer-events-none',
 				className,
 			)}

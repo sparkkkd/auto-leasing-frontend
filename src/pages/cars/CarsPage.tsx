@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { Badge, Card, Pagination, SearchInput } from '@/components/ui'
+import type { CarStatus } from '@/entities/car'
 import { useCars } from '@/entities/car/hooks'
 import { CarsCards } from '@/features/cars/CarsCards'
+import { CarsFilters } from '@/features/cars/CarsFilters'
 import { CarsTable } from '@/features/cars/CarsTable'
 import { useDebounce, useMediaQuery } from '@/shared/hooks'
 import { cn } from '@/shared/utils'
@@ -14,20 +16,28 @@ export const CarsPage = () => {
 	const isMobile = useMediaQuery('(max-width: 768px)')
 
 	const navigate = useNavigate()
+
+	const [selectedStatus, setSelectedStatus] = useState<CarStatus | undefined>()
 	const [currentPage, setCurrentPage] = useState(1)
 	const [searchInput, setSearchInput] = useState('')
 
 	const debouncedSearch = useDebounce(searchInput, 400)
 
-	const { data, isLoading, isFetching, isPlaceholderData } = useCars({
+	const { data, isLoading, isFetching } = useCars({
 		page: currentPage,
 		limit: LIMIT,
 		search: debouncedSearch || undefined,
+		status: selectedStatus,
 	})
 
 	const cars = data?.data ?? []
 	const totalItems = data?.total ?? 0
 	const totalPages = data?.totalPages ?? 1
+
+	const handleStatusChange = (status: CarStatus | undefined) => {
+		setSelectedStatus(status)
+		setCurrentPage(1)
+	}
 
 	const handleSearchChange = (value: string) => {
 		setSearchInput(value)
@@ -67,7 +77,13 @@ export const CarsPage = () => {
 				placeholder='Поиск по марке, модели, VIN или гос. номеру'
 			/>
 
-			<Card padding='none' className='mt-4 md:border-none' isClean={isMobile}>
+			<CarsFilters
+				className='mt-3'
+				status={selectedStatus}
+				onStatusChange={handleStatusChange}
+			/>
+
+			<Card padding='none' className='mt-4' isClean={isMobile}>
 				<CarsTable
 					className='hidden md:table'
 					cars={cars}
@@ -77,21 +93,21 @@ export const CarsPage = () => {
 				/>
 
 				<CarsCards
+					className='md:hidden'
 					cars={cars}
 					isLoading={isLoading}
 					isFetching={isFetching}
-					isPlaceholderData={isPlaceholderData}
 					onClick={navigate}
 				/>
-
-				<Pagination
-					currentPage={currentPage}
-					totalPages={totalPages}
-					totalItems={totalItems}
-					limit={LIMIT}
-					onPageChange={handlePageChange}
-				/>
 			</Card>
+
+			<Pagination
+				currentPage={currentPage}
+				totalPages={totalPages}
+				totalItems={totalItems}
+				limit={LIMIT}
+				onPageChange={handlePageChange}
+			/>
 		</div>
 	)
 }

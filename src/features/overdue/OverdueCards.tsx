@@ -1,37 +1,14 @@
-import { Badge, Card, type BadgeVariant } from '@/components/ui'
+import { OVERDUE_STATUS_CONFIG } from '@/entities/deal'
+import { cn, formatCurrency, formatDate, formatPhone } from '@/shared/utils'
+
+import { Badge, Card } from '@/components/ui'
 import type { OverduePayment } from '@/entities/deal/types'
-import { cn, formatCurrency, formatDate } from '@/shared/utils'
+import { routes } from '@/shared/routes'
 
 interface OverdueCardsProps {
 	className?: string
 	payments: OverduePayment[]
 	onClick: (dealId: string) => void
-}
-
-type OverdueVariant = 'warning' | 'critical' | 'overdue'
-
-interface StatusConfigMeta {
-	label: 'Внимание' | 'Критично' | 'Просрочено'
-	variant: BadgeVariant
-	desc: (days: number) => string
-}
-
-const STATUS_CONFIG: Record<OverdueVariant, StatusConfigMeta> = {
-	overdue: {
-		label: 'Просрочено',
-		variant: 'danger',
-		desc: (days: number) => `Просрочка: ${Math.abs(days)} дн.`,
-	},
-	critical: {
-		label: 'Критично',
-		variant: 'warning',
-		desc: () => 'Оплата сегодня/завтра',
-	},
-	warning: {
-		label: 'Внимание',
-		variant: 'default',
-		desc: (days: number) => `Оплата через ${days} дн.`,
-	},
 }
 
 export const OverdueCards = ({
@@ -58,18 +35,20 @@ interface OverdueCardProps {
 }
 
 const OverdueCard = ({ onClick, payment }: OverdueCardProps) => {
-	const config = STATUS_CONFIG[payment.status]
+	const config = OVERDUE_STATUS_CONFIG[payment.status]
 
 	return (
 		<Card
-			key={payment.dealId}
 			className='p-4 hover:bg-wash/50 active:bg-wash transition-colors cursor-pointer'
-			onClick={() => onClick(payment.dealId)}
+			onClick={() => onClick(routes.deals.details(payment.dealId))}
 		>
 			<div className='flex items-start justify-between gap-x-3 mb-3'>
-				<div className='min-w-0 flex-1'>
-					<div className='text-base font-semibold text-ink truncate'>
+				<div className='min-w-0 flex-1 flex flex-col gap-y-1'>
+					<div className='text-base font-semibold truncate'>
 						{payment.clientName}
+					</div>
+					<div className='text-sm text-muted font-semibold'>
+						{formatPhone(payment.clientPhone)}
 					</div>
 					<div className='text-sm font-semibold text-accent truncate'>
 						{payment.dealContractNumber}
