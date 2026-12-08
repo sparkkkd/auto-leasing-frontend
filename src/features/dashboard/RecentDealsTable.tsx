@@ -69,26 +69,22 @@ const DealRow = ({ deal }: DealRowProps) => {
 			onClick={() => navigate(routes.deals.details(deal.id))}
 		>
 			<td className='py-3 px-4'>
-				<div className='text-sm font-semibold text-ink'>
-					{deal.contractNumber}
-				</div>
+				<div className='text-sm font-semibold'>{deal.contractNumber}</div>
 				<div className='text-[11px] text-muted mt-0.5'>
 					{formatDate(deal.contractDate)}
 				</div>
 			</td>
-			<td className='py-3.5 px-2 text-sm font-medium text-ink'>
-				{deal.clientName}
-			</td>
+			<td className='py-3.5 px-2 text-sm font-medium'>{deal.clientName}</td>
 			<td className='py-3.5 px-2'>
-				<div className='text-sm font-medium text-ink'>
+				<div className='text-sm font-medium'>
 					{deal.carMake} {deal.carModel}
 				</div>
 				<div className='text-xs text-muted mt-0.5'>{deal.carYear}</div>
 			</td>
-			<td className='py-3.5 px-2 text-sm font-semibold text-ink text-right'>
+			<td className='py-3.5 px-2 text-sm font-semibold text-right'>
 				{formatCurrency(deal.amount)}
 			</td>
-			<td className='py-3.5 px-2 text-sm font-semibold text-ink text-right'>
+			<td className='py-3.5 px-2 text-sm font-semibold text-right'>
 				{formatCurrency(deal.remainder)}
 			</td>
 			<td className='py-3.5 px-2 text-center'>

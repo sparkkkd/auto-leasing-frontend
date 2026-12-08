@@ -108,16 +108,16 @@ const DealRow = ({ deal, isFetching, onClick }: DealRowProps) => {
 					{deal._count.payments} платежей
 				</div>
 			</td>
-			<td className='py-3 px-4 text-sm text-ink'>
+			<td className='py-3 px-4 text-sm'>
 				{deal.client.lastName} {deal.client.firstName}
 			</td>
-			<td className='py-3 px-4 text-sm text-ink'>
+			<td className='py-3 px-4 text-sm'>
 				{deal.car.make} {deal.car.model}
 				<div className='text-xs text-muted font-mono'>
 					{deal.car.licensePlate || 'Без номера'}
 				</div>
 			</td>
-			<td className='py-3 px-4 text-sm font-medium text-ink'>
+			<td className='py-3 px-4 text-sm font-medium'>
 				{formatCurrency(deal.clientTotalAmount)}
 			</td>
 			<td className='py-3 px-4'>

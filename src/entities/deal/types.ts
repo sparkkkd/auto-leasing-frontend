@@ -1,4 +1,3 @@
-import type { BadgeVariant } from '@/components/ui'
 import type { PaymentDirection } from '@/entities/payment'
 
 export type DealStatus =
@@ -136,13 +135,3 @@ export interface DealQueryParams {
 	clientId?: string
 	investorId?: string
 }
-
-export type OverdueVariant = 'warning' | 'critical' | 'overdue'
-
-export interface OverdueStatusConfigMeta {
-	label: 'Внимание' | 'Критично' | 'Просрочено'
-	variant: BadgeVariant
-	desc: (days: number) => string
-}
-
-export type PaymentStatusVariant = 'success' | 'default' | 'danger'

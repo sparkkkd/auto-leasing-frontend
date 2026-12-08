@@ -76,7 +76,7 @@ const CarCard = ({ car, isFetching, onClick }: CarCardProps) => {
 		>
 			<div className='flex items-start justify-between gap-x-3'>
 				<div className='min-w-0 flex-1'>
-					<div className='text-base font-semibold text-ink truncate'>
+					<div className='text-base font-semibold truncate'>
 						{car.make} {car.model} {car.year}
 					</div>
 					<div className='text-sm text-muted mt-1 font-mono'>
@@ -91,7 +91,7 @@ const CarCard = ({ car, isFetching, onClick }: CarCardProps) => {
 			<div className='mt-3 pt-3 border-t border-edge space-y-2'>
 				<div className='flex justify-between text-sm'>
 					<span className='text-muted'>Клиент:</span>
-					<span className='text-ink truncate max-w-[60%]'>
+					<span className='truncate max-w-[60%]'>
 						{car.client
 							? `${car.client.lastName} ${car.client.firstName}`
 							: '—'}
@@ -99,7 +99,7 @@ const CarCard = ({ car, isFetching, onClick }: CarCardProps) => {
 				</div>
 				<div className='flex justify-between text-sm font-medium'>
 					<span className='text-muted'>Цена продажи:</span>
-					<span className='text-ink'>{formatCurrency(car.sellingPrice)}</span>
+					<span>{formatCurrency(car.sellingPrice)}</span>
 				</div>
 			</div>
 		</Card>

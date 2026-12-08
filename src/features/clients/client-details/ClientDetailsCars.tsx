@@ -26,24 +26,23 @@ export const ClientDetailsCars = ({ cars }: ClientDetailsCarsProps) => {
 						<div className='space-y-1 text-sm text-muted'>
 							{car.color && (
 								<div>
-									<span className='font-medium text-ink'>Цвет:</span>{' '}
-									{car.color}
+									<span className='font-medium'>Цвет:</span> {car.color}
 								</div>
 							)}
 							{car.licensePlate && (
 								<div>
-									<span className='font-medium text-ink'>Гос. номер:</span>{' '}
+									<span className='font-medium'>Гос. номер:</span>{' '}
 									{car.licensePlate}
 								</div>
 							)}
 							{car.vin && (
 								<div>
-									<span className='font-medium text-ink'>VIN:</span> {car.vin}
+									<span className='font-medium'>VIN:</span> {car.vin}
 								</div>
 							)}
 							{car.equipment && (
 								<div>
-									<span className='font-medium text-ink'>Комплектация:</span>{' '}
+									<span className='font-medium'>Комплектация:</span>{' '}
 									{car.equipment}
 								</div>
 							)}

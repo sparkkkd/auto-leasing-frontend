@@ -106,7 +106,7 @@ const CarRow = ({ car, isFetching, onClick }: CarRowProps) => {
 					{car.year} г. · {car.color || 'Цвет не указан'}
 				</div>
 			</td>
-			<td className='py-3 px-4 text-sm text-ink'>
+			<td className='py-3 px-4 text-sm'>
 				{car.licensePlate ? (
 					<div className='font-mono'>{car.licensePlate}</div>
 				) : (
@@ -121,10 +121,10 @@ const CarRow = ({ car, isFetching, onClick }: CarRowProps) => {
 					{CAR_STATUS_MAP[car.status]?.label || car.status}
 				</Badge>
 			</td>
-			<td className='py-3 px-4 text-sm text-ink'>
+			<td className='py-3 px-4 text-sm'>
 				{car.client ? `${car.client.lastName} ${car.client.firstName}` : '—'}
 			</td>
-			<td className='py-3 px-4 text-sm font-medium text-ink'>
+			<td className='py-3 px-4 text-sm font-medium'>
 				{formatCurrency(car.sellingPrice)}
 			</td>
 		</tr>

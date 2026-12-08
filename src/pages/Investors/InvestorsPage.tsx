@@ -74,6 +74,7 @@ export const InvestorsPage = () => {
 				handleClear={handleClearSearch}
 				onChange={handleSearchChange}
 				value={searchInput}
+				placeholder='Поиск по имени, контактному лицу, номеру телефона, email'
 			/>
 
 			<InvestorsFilters

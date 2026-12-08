@@ -12,7 +12,7 @@ export const DealDetailsParties = ({ deal }: DealDetailsPartiesProps) => {
 
 	return (
 		<Card className='p-4 md:p-6'>
-			<h2 className='text-lg font-semibold text-ink mb-4'>Участники сделки</h2>
+			<h2 className='text-lg font-semibold mb-4'>Участники сделки</h2>
 			<div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
 				<Link
 					to={routes.clients.details(deal.client.id)}

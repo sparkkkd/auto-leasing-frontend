@@ -52,7 +52,7 @@ export const ClientDetailsPaymentSchedule = ({
 	if (isLoading) {
 		return (
 			<Card>
-				<h2 className='text-lg font-semibold text-ink mb-4'>График платежей</h2>
+				<h2 className='text-lg font-semibold mb-4'>График платежей</h2>
 				<div className='text-sm text-muted'>Загрузка...</div>
 			</Card>
 		)

@@ -12,7 +12,7 @@ export const CarDetailsHeader = ({ car }: CarDetailsHeaderProps) => {
 			<div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4'>
 				<div>
 					<div className='flex items-center gap-3 flex-wrap'>
-						<h1 className='text-2xl font-bold text-ink'>
+						<h1 className='text-2xl font-bold'>
 							{car.make} {car.model} {car.year}
 						</h1>
 						<Badge variant={CAR_STATUS_MAP[car.status]?.variant || 'default'}>
@@ -23,24 +23,24 @@ export const CarDetailsHeader = ({ car }: CarDetailsHeaderProps) => {
 					<div className='mt-3 space-y-1 text-sm text-muted'>
 						{car.licensePlate && (
 							<div>
-								<span className='font-medium text-ink'>Гос. номер:</span>{' '}
-								<span className='font-mono'>{car.licensePlate}</span>
+								<span className='font-medium'>Гос. номер:</span>{' '}
+								<span className='font-mono'>{car.licensePlate || 'Нет'}</span>
 							</div>
 						)}
 						{car.vin && (
 							<div>
-								<span className='font-medium text-ink'>VIN:</span>{' '}
-								<span className='font-mono'>{car.vin}</span>
+								<span className='font-medium'>VIN:</span>{' '}
+								<span className='font-mono'>{car.vin || 'Нет'}</span>
 							</div>
 						)}
 						{car.color && (
 							<div>
-								<span className='font-medium text-ink'>Цвет:</span> {car.color}
+								<span className='font-medium'>Цвет:</span> {car.color}
 							</div>
 						)}
 						{car.equipment && (
 							<div>
-								<span className='font-medium text-ink'>Комплектация:</span>{' '}
+								<span className='font-medium'>Комплектация:</span>{' '}
 								{car.equipment}
 							</div>
 						)}

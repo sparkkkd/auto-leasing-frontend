@@ -68,7 +68,7 @@ const ClientCard = ({ client, onClick, isFetching }: ClientCardProps) => {
 		>
 			<div className='flex items-start justify-between gap-x-3'>
 				<div className='min-w-0'>
-					<div className='text-base font-semibold text-ink truncate'>
+					<div className='text-base font-semibold truncate'>
 						{formatFullName(
 							client.lastName,
 							client.firstName,

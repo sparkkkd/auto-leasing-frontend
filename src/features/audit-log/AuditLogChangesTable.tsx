@@ -34,7 +34,7 @@ export const AuditLogChangesTable = ({
 						key={field.name}
 						className={cn('border-b border-edge last:border-none')}
 					>
-						<td className='py-3 px-4 text-sm font-medium text-ink'>
+						<td className='py-3 px-4 text-sm font-medium'>
 							{getFieldLabel(field.name)}
 						</td>
 						<td className='py-3 px-4 text-sm text-red-600 font-mono break-all'>

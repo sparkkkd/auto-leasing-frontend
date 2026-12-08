@@ -1,9 +1,10 @@
-import { OVERDUE_STATUS_CONFIG } from '@/entities/deal'
+import { routes } from '@/shared/routes'
 import { cn, formatCurrency, formatDate, formatPhone } from '@/shared/utils'
 
 import { Badge, Card } from '@/components/ui'
+import { OVERDUE_STATUS_CONFIG } from '@/shared/constants/finance-configs'
+
 import type { OverduePayment } from '@/entities/deal/types'
-import { routes } from '@/shared/routes'
 
 interface OverdueCardsProps {
 	className?: string
@@ -65,7 +66,7 @@ const OverdueCard = ({ onClick, payment }: OverdueCardProps) => {
 			<div className='space-y-2 text-sm'>
 				<div className='flex justify-between'>
 					<span className='text-muted'>Сумма:</span>
-					<span className='font-medium text-ink'>
+					<span className='font-medium'>
 						{formatCurrency(payment.monthlyPayment)}
 					</span>
 				</div>

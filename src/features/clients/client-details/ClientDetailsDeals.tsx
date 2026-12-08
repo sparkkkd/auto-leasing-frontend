@@ -36,18 +36,15 @@ export const ClientDetailsDeals = ({ deals }: ClientDetailsDealsProps) => {
 
 								<div className='space-y-1 text-sm text-muted'>
 									<div>
-										<span className='font-medium text-ink'>Период:</span>{' '}
+										<span className='font-medium'>Период:</span>{' '}
 										{formatDateTime(deal.startDate)} —{' '}
 										{formatDateTime(deal.endDate)}
 									</div>
 									<div>
-										<span className='font-medium text-ink'>Срок:</span>{' '}
-										{deal.term} мес.
+										<span className='font-medium'>Срок:</span> {deal.term} мес.
 									</div>
 									<div>
-										<span className='font-medium text-ink'>
-											Ежемесячный платеж:
-										</span>{' '}
+										<span className='font-medium'>Ежемесячный платеж:</span>{' '}
 										{formatCurrency(deal.monthlyPayment)}
 									</div>
 								</div>

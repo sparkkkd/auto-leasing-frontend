@@ -49,23 +49,23 @@ export const CarDetailsInsurance = ({
 		<Card>
 			<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
 				<div>
-					<h2 className='text-lg font-semibold text-ink mb-2'>Страховка</h2>
+					<h2 className='text-lg font-semibold mb-2'>Страховка</h2>
 					<div className='space-y-1 text-sm'>
 						<div>
-							<span className='font-medium text-ink'>Статус:</span>{' '}
+							<span className='font-medium'>Статус:</span>{' '}
 							<Badge variant={status.variant} className='ml-1'>
 								{status.label}
 							</Badge>
 						</div>
 						{insurance.expiresAt && (
 							<div>
-								<span className='font-medium text-ink'>Действует до:</span>{' '}
+								<span className='font-medium'>Действует до:</span>{' '}
 								{formatDate(insurance.expiresAt)}
 							</div>
 						)}
 						{insurance.fileName && (
 							<div>
-								<span className='font-medium text-ink'>Документ:</span>{' '}
+								<span className='font-medium'>Документ:</span>{' '}
 								<Link
 									to={`/documents/${insurance.id}`}
 									className='text-accent hover:underline'

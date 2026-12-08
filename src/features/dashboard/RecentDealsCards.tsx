@@ -49,15 +49,13 @@ const DealCard = ({ deal }: { deal: RecentDeal }) => {
 			onClick={() => navigate(routes.deals.details(deal.id))}
 		>
 			<div className='flex items-start justify-between'>
-				<div className='text-sm font-semibold text-ink'>
-					{deal.contractNumber}
-				</div>
+				<div className='text-sm font-semibold'>{deal.contractNumber}</div>
 				<Badge isDot variant='success'>
 					Активна
 				</Badge>
 			</div>
 
-			<div className='mt-2 text-sm font-medium text-ink'>{deal.clientName}</div>
+			<div className='mt-2 text-sm font-medium'>{deal.clientName}</div>
 
 			<div className='mt-1 text-xs text-muted'>
 				{deal.carMake} {deal.carModel}, {deal.carYear}
@@ -66,13 +64,13 @@ const DealCard = ({ deal }: { deal: RecentDeal }) => {
 			<div className='mt-3 pt-3 border-t border-edge flex items-center justify-between'>
 				<div>
 					<div className='text-[11px] text-muted mb-0.5'>Сумма</div>
-					<div className='text-sm font-semibold text-ink'>
+					<div className='text-sm font-semibold'>
 						{formatCurrency(deal.amount)}
 					</div>
 				</div>
 				<div className='text-right'>
 					<div className='text-[11px] text-muted mb-0.5'>Остаток</div>
-					<div className='text-sm font-semibold text-ink'>
+					<div className='text-sm font-semibold'>
 						{formatCurrency(deal.remainder)}
 					</div>
 				</div>

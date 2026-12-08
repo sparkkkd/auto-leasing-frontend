@@ -57,7 +57,7 @@ export const CarDetailsInfo = ({ car }: CarDetailsInfoProps) => {
 							{car.notes.map((note, index) => (
 								<li
 									key={index}
-									className='text-sm text-ink bg-wash/50 p-2 rounded border border-edge'
+									className='text-sm bg-wash/50 p-2 rounded border border-edge'
 								>
 									{note}
 								</li>

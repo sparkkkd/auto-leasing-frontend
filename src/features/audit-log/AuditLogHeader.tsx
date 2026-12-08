@@ -36,7 +36,7 @@ export const AuditLogHeader = ({ className, log }: AuditLogHeaderProps) => {
 			</div>
 			<div className='flex-1 space-y-2'>
 				<div className='flex flex-col sm:flex-row sm:items-center gap-2'>
-					<h1 className='text-xl font-bold text-ink'>
+					<h1 className='text-xl font-bold'>
 						{getActionTitle(log.action, log.entityType, entityTitle)}
 					</h1>
 					<Badge variant='default' className='w-fit'>
@@ -47,21 +47,17 @@ export const AuditLogHeader = ({ className, log }: AuditLogHeaderProps) => {
 				<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm'>
 					<div>
 						<div className='text-muted text-xs mb-1'>Пользователь</div>
-						<div className='font-medium text-ink'>
+						<div className='font-medium'>
 							{log.user.name} ({log.user.role})
 						</div>
 					</div>
 					<div>
 						<div className='text-muted text-xs mb-1'>Дата и время</div>
-						<div className='font-medium text-ink'>
-							{formatDateTime(log.createdAt)}
-						</div>
+						<div className='font-medium'>{formatDateTime(log.createdAt)}</div>
 					</div>
 					<div>
 						<div className='text-muted text-xs mb-1'>IP-адрес</div>
-						<div className='font-medium text-ink'>
-							{log.ipAddress || 'Не указан'}
-						</div>
+						<div className='font-medium'>{log.ipAddress || 'Не указан'}</div>
 					</div>
 					<div>
 						<div className='text-muted text-xs mb-1'>ID сущности</div>

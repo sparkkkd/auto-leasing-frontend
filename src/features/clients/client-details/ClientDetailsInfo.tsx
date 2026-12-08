@@ -17,14 +17,14 @@ export const ClientDetailsInfo = ({ client }: ClientDetailsInfoProps) => {
 					<div className='text-xs font-medium text-muted uppercase tracking-wider mb-1'>
 						Паспортные данные
 					</div>
-					<div className='text-sm text-ink'>{client.passportData}</div>
+					<div className='text-sm'>{client.passportData}</div>
 				</div>
 
 				<div>
 					<div className='text-xs font-medium text-muted uppercase tracking-wider mb-1'>
 						Адрес
 					</div>
-					<div className='text-sm text-ink'>{client.address}</div>
+					<div className='text-sm'>{client.address}</div>
 				</div>
 
 				{client.comments && (
@@ -32,7 +32,7 @@ export const ClientDetailsInfo = ({ client }: ClientDetailsInfoProps) => {
 						<div className='text-xs font-medium text-muted uppercase tracking-wider mb-1'>
 							Комментарий
 						</div>
-						<div className='text-sm text-ink'>{client.comments}</div>
+						<div className='text-sm'>{client.comments}</div>
 					</div>
 				)}
 
@@ -43,10 +43,7 @@ export const ClientDetailsInfo = ({ client }: ClientDetailsInfoProps) => {
 						</div>
 						<ul className='space-y-2'>
 							{client.notes.map((note, index) => (
-								<li
-									key={index}
-									className='text-sm text-ink bg-wash/50 p-2 rounded'
-								>
+								<li key={index} className='text-sm bg-wash/50 p-2 rounded'>
 									{note}
 								</li>
 							))}

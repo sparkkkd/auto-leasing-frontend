@@ -90,16 +90,12 @@ const ClientRow = ({ client, onClick, isFetching }: ClientRow) => {
 			onClick={() => onClick(routes.clients.details(client.id))}
 		>
 			<td className='py-3 px-4'>
-				<div className='text-sm font-medium text-ink'>
+				<div className='text-sm font-medium'>
 					{formatFullName(client.lastName, client.firstName, client.middleName)}
 				</div>
 			</td>
-			<td className='py-3 px-4 text-sm text-ink'>
-				{formatPhone(client.phone)}
-			</td>
-			<td className='py-3 px-4 text-sm text-ink'>
-				{formatCarsSummary(client)}
-			</td>
+			<td className='py-3 px-4 text-sm'>{formatPhone(client.phone)}</td>
+			<td className='py-3 px-4 text-sm'>{formatCarsSummary(client)}</td>
 			<td className='py-3 px-4'>
 				<div className='flex items-center justify-center gap-x-2'>
 					<span className='text-sm'>{client._count.deals}</span>

@@ -112,9 +112,7 @@ export const MobileMenu = ({
 									</span>
 								</div>
 								<div>
-									<div className='text-sm font-semibold text-ink'>
-										{userName}
-									</div>
+									<div className='text-sm font-semibold'>{userName}</div>
 									<div className='text-xs text-muted capitalize'>
 										{USER_ROLE_MAP[userRole].label}
 									</div>

@@ -83,7 +83,7 @@ const LogCard = ({ log, onClick, isFetching }: LogCardProps) => {
 						{ENTITY_ICON_MAP[log.entityType] || <PlusIcon />}
 					</div>
 					<div className='min-w-0'>
-						<div className='text-sm font-semibold text-ink truncate'>
+						<div className='text-sm font-semibold truncate'>
 							{getActionTitle(log.action, log.entityType)}
 						</div>
 						<div className='text-xs text-muted mt-0.5'>
@@ -97,7 +97,7 @@ const LogCard = ({ log, onClick, isFetching }: LogCardProps) => {
 			</div>
 
 			<div className='mt-3 pt-3 border-t border-edge flex items-center justify-between'>
-				<div className='text-sm text-ink truncate'>{entityTitle}</div>
+				<div className='text-sm truncate'>{entityTitle}</div>
 				<svg
 					width='16'
 					height='16'

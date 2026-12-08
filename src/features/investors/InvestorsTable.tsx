@@ -104,7 +104,7 @@ const InvestorRow = ({ investor, onClick, isFetching }: InvestorRowProps) => {
 				{investor.contactPerson && <div>{investor.contactPerson}</div>}
 				{investor.phone && <div>{formatPhone(investor.phone)}</div>}
 			</td>
-			<td className='py-3 px-4 text-sm text-ink'>{investor._count.deals}</td>
+			<td className='py-3 px-4 text-sm'>{investor._count.deals}</td>
 		</tr>
 	)
 }

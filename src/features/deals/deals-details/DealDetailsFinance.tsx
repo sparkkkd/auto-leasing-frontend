@@ -9,9 +9,7 @@ interface DealDetailsFinanceProps {
 export const DealDetailsFinance = ({ deal }: DealDetailsFinanceProps) => {
 	return (
 		<Card className='p-4 md:p-6'>
-			<h2 className='text-lg font-semibold text-ink mb-4'>
-				Финансовые показатели
-			</h2>
+			<h2 className='text-lg font-semibold mb-4'>Финансовые показатели</h2>
 
 			<div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
 				<div className='p-4 bg-wash/30 rounded-lg border border-edge'>
@@ -21,7 +19,7 @@ export const DealDetailsFinance = ({ deal }: DealDetailsFinanceProps) => {
 					<div className='space-y-2'>
 						<div className='flex justify-between'>
 							<span className='text-sm text-muted'>Общая сумма:</span>
-							<span className='text-sm font-medium text-ink'>
+							<span className='text-sm font-medium'>
 								{formatCurrency(deal.clientTotalAmount)}
 							</span>
 						</div>
@@ -32,7 +30,7 @@ export const DealDetailsFinance = ({ deal }: DealDetailsFinanceProps) => {
 							</span>
 						</div>
 						<div className='flex justify-between pt-2 border-t border-edge'>
-							<span className='text-sm font-semibold text-ink'>Остаток:</span>
+							<span className='text-sm font-semibold'>Остаток:</span>
 							<span className='text-sm font-bold text-red-600'>
 								{formatCurrency(deal.clientRemaining)}
 							</span>
@@ -47,7 +45,7 @@ export const DealDetailsFinance = ({ deal }: DealDetailsFinanceProps) => {
 					<div className='space-y-2'>
 						<div className='flex justify-between'>
 							<span className='text-sm text-muted'>Общая сумма:</span>
-							<span className='text-sm font-medium text-ink'>
+							<span className='text-sm font-medium'>
 								{formatCurrency(deal.investorTotalAmount)}
 							</span>
 						</div>
@@ -58,7 +56,7 @@ export const DealDetailsFinance = ({ deal }: DealDetailsFinanceProps) => {
 							</span>
 						</div>
 						<div className='flex justify-between pt-2 border-t border-edge'>
-							<span className='text-sm font-semibold text-ink'>Остаток:</span>
+							<span className='text-sm font-semibold'>Остаток:</span>
 							<span className='text-sm font-bold text-red-600'>
 								{formatCurrency(deal.investorRemaining)}
 							</span>
@@ -70,13 +68,13 @@ export const DealDetailsFinance = ({ deal }: DealDetailsFinanceProps) => {
 			<div className='mt-4 pt-4 border-t border-edge flex gap-2 flex-col text-sm md:flex-row md:gap-4'>
 				<div>
 					<span className='text-muted'>Первоначальный взнос:</span>{' '}
-					<span className='font-medium text-ink'>
+					<span className='font-medium'>
 						{formatCurrency(deal.firstPayment)}
 					</span>
 				</div>
 				<div>
 					<span className='text-muted'>Ежемесячный платеж:</span>{' '}
-					<span className='font-medium text-ink'>
+					<span className='font-medium'>
 						{formatCurrency(deal.monthlyPayment)}
 					</span>
 				</div>

@@ -14,9 +14,7 @@ export const DealDetailsHeader = ({ deal }: DealDetailsHeaderProps) => {
 			<div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4'>
 				<div>
 					<div className='flex items-center gap-3 flex-wrap'>
-						<h1 className='text-2xl font-bold text-ink'>
-							{deal.contractNumber}
-						</h1>
+						<h1 className='text-2xl font-bold'>{deal.contractNumber}</h1>
 						<Badge variant={DEAL_STATUS_MAP[deal.status]?.variant || 'default'}>
 							{DEAL_STATUS_MAP[deal.status]?.label || deal.status}
 						</Badge>

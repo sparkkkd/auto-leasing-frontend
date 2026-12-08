@@ -1,7 +1,8 @@
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 
 import logoIcon from '@/assets/logo.svg'
 
+import { routes } from '@/shared/routes'
 import { cn } from '@/shared/utils'
 import { ADMIN_NAV_ITEMS, MAIN_NAV_ITEMS } from '@/widgets/navigation/constants'
 
@@ -17,10 +18,10 @@ export const Sidebar = ({ className }: SidebarProps) => {
 				className,
 			)}
 		>
-			<div className='mb-4 flex items-center gap-x-1'>
+			<Link to={routes.dashboard} className='mb-4 flex items-center gap-x-1'>
 				<img src={logoIcon} alt='Logo' />
 				<div className='text-[25px] font-bold'>Auto Leasing</div>
-			</div>
+			</Link>
 
 			<div className='flex flex-col gap-y-1'>
 				{MAIN_NAV_ITEMS.map((item) => (

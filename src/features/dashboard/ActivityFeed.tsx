@@ -27,7 +27,7 @@ export const ActivityFeed = ({ className }: ActivityFeedProps) => {
 	return (
 		<Card
 			className={cn(
-				'mt-4 flex flex-col space-y-2 w-full',
+				'mt-4 flex flex-col space-y-2',
 				'md:mb-2',
 				'lg:mb-0',
 				'xl:mt-0',
@@ -53,7 +53,7 @@ export const ActivityFeed = ({ className }: ActivityFeedProps) => {
 				</div>
 				<Link
 					to={routes.auditLogs.list}
-					className='lg:hidden flex items-center gap-x-1.5 mt-1 text-xs font-semibold text-ink hover:text-accent transition-colors'
+					className='lg:hidden flex items-center gap-x-1.5 mt-1 text-xs font-semibold hover:text-accent transition-colors'
 				>
 					Открыть журнал
 					<svg
@@ -102,7 +102,7 @@ export const ActivityFeed = ({ className }: ActivityFeedProps) => {
 
 			<Link
 				to={routes.auditLogs.list}
-				className='hidden lg:flex items-center gap-x-1.5 mt-1 text-sm font-semibold text-ink hover:text-accent transition-colors'
+				className='hidden lg:flex items-center gap-x-1.5 mt-1 text-sm font-semibold hover:text-accent transition-colors'
 			>
 				Открыть журнал
 				<svg

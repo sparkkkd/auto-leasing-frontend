@@ -21,13 +21,11 @@ export const ClientDetailsHeader = ({ client }: ClientDetailsHeaderProps) => {
 					</h1>
 					<div className='mt-2 space-y-1'>
 						<div className='text-sm text-muted'>
-							<span className='font-medium text-ink'>Телефон:</span>{' '}
-							{client.phone}
+							<span className='font-medium'>Телефон:</span> {client.phone}
 						</div>
 						{client.email && (
 							<div className='text-sm text-muted'>
-								<span className='font-medium text-ink'>Email:</span>{' '}
-								{client.email}
+								<span className='font-medium'>Email:</span> {client.email}
 							</div>
 						)}
 					</div>

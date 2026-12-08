@@ -9,9 +9,7 @@ interface InvestorDetailsInfoProps {
 export const InvestorDetailsInfo = ({ investor }: InvestorDetailsInfoProps) => {
 	return (
 		<Card className='p-4 md:p-6'>
-			<h2 className='text-lg font-semibold text-ink mb-4'>
-				Основная информация
-			</h2>
+			<h2 className='text-lg font-semibold mb-4'>Основная информация</h2>
 			<div className='space-y-4'>
 				<div>
 					<div className='text-xs font-medium text-muted uppercase tracking-wider mb-1'>
@@ -36,7 +34,7 @@ export const InvestorDetailsInfo = ({ investor }: InvestorDetailsInfoProps) => {
 						<div className='text-xs font-medium text-muted uppercase tracking-wider mb-1'>
 							Реквизиты
 						</div>
-						<div className='text-sm text-ink whitespace-pre-wrap'>
+						<div className='text-sm whitespace-pre-wrap'>
 							{investor.bankDetails}
 						</div>
 					</div>
@@ -47,7 +45,7 @@ export const InvestorDetailsInfo = ({ investor }: InvestorDetailsInfoProps) => {
 						<div className='text-xs font-medium text-muted uppercase tracking-wider mb-1'>
 							Комментарии
 						</div>
-						<div className='text-sm text-ink'>{investor.comments}</div>
+						<div className='text-sm'>{investor.comments}</div>
 					</div>
 				)}
 
@@ -58,10 +56,7 @@ export const InvestorDetailsInfo = ({ investor }: InvestorDetailsInfoProps) => {
 						</div>
 						<ul className='space-y-2'>
 							{investor.notes.map((note, index) => (
-								<li
-									key={index}
-									className='text-sm text-ink bg-wash/50 p-2 rounded'
-								>
+								<li key={index} className='text-sm bg-wash/50 p-2 rounded'>
 									{note}
 								</li>
 							))}

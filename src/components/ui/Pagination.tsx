@@ -46,14 +46,14 @@ export const Pagination = ({
 					Назад
 				</button>
 
-				<div className='text-sm font-medium text-ink px-2'>
+				<div className='text-sm font-medium px-2'>
 					{currentPage} из {totalPages}
 				</div>
 
 				<button
 					onClick={() => onPageChange(currentPage + 1)}
 					disabled={currentPage === totalPages}
-					className='px-3 py-1.5 text-sm font-medium rounded-lg border border-edge text-ink hover:bg-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed'
+					className='px-3 py-1.5 text-sm font-medium rounded-lg border border-edge hover:bg-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed'
 				>
 					Вперёд
 				</button>

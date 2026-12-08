@@ -24,7 +24,7 @@ export const AuditLogChanges = ({ changedFields }: AuditLogChangesProps) => {
 		return (
 			<Card padding='none' className='overflow-hidden'>
 				<div className='p-4 border-b border-edge bg-wash/50'>
-					<h2 className='text-lg font-semibold text-ink'>История изменений</h2>
+					<h2 className='text-lg font-semibold'>История изменений</h2>
 				</div>
 				<div className='p-8 text-center text-muted'>
 					Нет данных об изменениях для этой записи.
@@ -36,7 +36,7 @@ export const AuditLogChanges = ({ changedFields }: AuditLogChangesProps) => {
 	return (
 		<Card padding='none' className='overflow-hidden'>
 			<div className='p-4  bg-wash/50'>
-				<h2 className='text-lg font-semibold text-ink'>История изменений</h2>
+				<h2 className='text-lg font-semibold'>История изменений</h2>
 			</div>
 
 			<AuditLogChangesTable

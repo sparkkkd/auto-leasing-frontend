@@ -79,7 +79,7 @@ const DealCard = ({ deal, isFetching, onClick }: DealCardProps) => {
 					<div className='text-base font-semibold text-accent truncate'>
 						{deal.contractNumber}
 					</div>
-					<div className='text-sm text-ink mt-1'>
+					<div className='text-sm mt-1'>
 						{deal.client.lastName} {deal.client.firstName}
 					</div>
 					<div className='text-xs text-muted font-mono mt-0.5'>
@@ -95,7 +95,7 @@ const DealCard = ({ deal, isFetching, onClick }: DealCardProps) => {
 				<div className='text-xs text-muted'>
 					Платежей: {deal._count.payments}
 				</div>
-				<div className='text-sm font-medium text-ink'>
+				<div className='text-sm font-medium'>
 					{formatCurrency(deal.clientTotalAmount)}
 				</div>
 			</div>

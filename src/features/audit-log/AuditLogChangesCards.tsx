@@ -17,7 +17,7 @@ export const AuditLogChangesCards = ({
 		<div className={cn('divide-y divide-edge', className)}>
 			{changedFields.map((field) => (
 				<div key={field.name} className='p-4 space-y-3'>
-					<div className='text-sm font-semibold text-ink'>
+					<div className='text-sm font-semibold'>
 						{getFieldLabel(field.name)}
 					</div>
 					<div className='space-y-2'>

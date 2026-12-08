@@ -24,7 +24,10 @@ export const SearchInput = ({
 				value={value}
 				onChange={(e) => onChange(e.target.value)}
 				placeholder={placeholder ? placeholder : 'Поиск...'}
-				className='w-full pl-10 pr-10 py-2.5 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:border-muted/50 transition-all placeholder:text-muted/50'
+				className={cn(
+					'w-full pl-10 pr-10 py-2.5 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:border-muted/50 transition-all placeholder:text-muted/50',
+					value ? 'pr-10' : 'pr-4',
+				)}
 			/>
 			<SearchIcon className='absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none' />
 			{value && (
