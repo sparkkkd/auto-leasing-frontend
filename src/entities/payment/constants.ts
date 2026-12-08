@@ -10,7 +10,7 @@ interface DirectionMeta {
 export const PAYMENT_DIRECTION_MAP: Record<PaymentDirection, DirectionMeta> = {
 	CLIENT_TO_COMPANY: {
 		label: 'От клиента компании',
-		shortLabel: 'Приход',
+		shortLabel: 'Прибыль',
 		variant: 'success',
 	},
 	COMPANY_TO_INVESTOR: {

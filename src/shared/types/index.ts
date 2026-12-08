@@ -26,3 +26,8 @@ export interface OverdueStatusConfigMeta {
 }
 
 export type PaymentStatusVariant = 'success' | 'default' | 'danger'
+
+export interface PaymentDirectionMeta {
+	label: string
+	variant: BadgeVariant
+}

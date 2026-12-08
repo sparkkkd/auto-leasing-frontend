@@ -18,6 +18,8 @@ import { InvestorsPage } from '@/pages/Investors/InvestorsPage'
 import { LoginPage } from '@/pages/Login/LoginPage'
 import { NotFound } from '@/pages/NotFound/NotFound'
 import { OverduePage } from '@/pages/Overdue/OverduePage'
+import { PaymentDetailsPage } from '@/pages/Payments/PaymentDetailsPage'
+import { PaymentsPage } from '@/pages/Payments/PaymentsPage'
 import { MainLayout } from '@/widgets/MainLayout'
 import { Toaster } from 'react-hot-toast'
 
@@ -49,6 +51,9 @@ function App() {
 						<Route path='/deals/:id' element={<DealDetailsPage />} />
 
 						<Route path={routes.overdue} element={<OverduePage />} />
+
+						<Route path={routes.payments.list} element={<PaymentsPage />} />
+						<Route path='/payments/:id' element={<PaymentDetailsPage />} />
 					</Route>
 				</Route>
 

@@ -1,7 +1,9 @@
 import type { PaymentStatus } from '@/entities/client'
+import type { PaymentDirection } from '@/entities/payment'
 import type {
 	OverdueStatusConfigMeta,
 	OverdueVariant,
+	PaymentDirectionMeta,
 	PaymentStatusVariant,
 } from '@/shared/types'
 
@@ -36,4 +38,9 @@ export const SCHEDULE_STATUS_CONFIG: Record<
 	paid: { label: 'Оплачено', variant: 'success' },
 	pending: { label: 'Ожидается', variant: 'default' },
 	overdue: { label: 'Просрочено', variant: 'danger' },
+}
+
+export const DIRECTION_MAP: Record<PaymentDirection, PaymentDirectionMeta> = {
+	CLIENT_TO_COMPANY: { label: 'От клиента', variant: 'success' },
+	COMPANY_TO_INVESTOR: { label: 'Инвестору', variant: 'info' },
 }

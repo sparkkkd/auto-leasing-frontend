@@ -62,24 +62,21 @@ export const StatsGrid = ({ className }: StatsGridProps) => {
 			{statCards.map((stat) => (
 				<Card
 					key={stat.title}
-					className={cn('py-2 px-3', 'lg:py-3 lg:px-4')}
+					className={cn('py-2 px-3', 'lg:py-3 lg:px-2.5', 'xl:px-4')}
 					linkSrc={stat.link}
 				>
 					<div className={cn('flex flex-col gap-y-1', 'lg:gap-y-2')}>
 						<div
 							className={cn(
 								'flex flex-col items-start gap-y-1 ',
-								'lg:flex-row lg:items-center lg:gap-x-2',
+								'xl:flex-row xl:items-center xl:gap-x-2',
 							)}
 						>
 							<div className='p-1 inline-block bg-panel rounded-lg'>
 								<img src={stat.icon} alt='deals' />
 							</div>
 							<div
-								className={cn(
-									'text-sm font-medium text-muted',
-									'lg:text-[17px]',
-								)}
+								className={cn('text-sm font-medium text-muted', 'lg:text-base')}
 							>
 								{stat.title}
 							</div>
@@ -87,7 +84,7 @@ export const StatsGrid = ({ className }: StatsGridProps) => {
 						<div
 							className={cn(
 								'lg:text-lg font-bold leading-none',
-								'lg:text-[38px]',
+								'xl:text-[38px]',
 							)}
 						>
 							{stat.value}

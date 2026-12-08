@@ -1,6 +1,5 @@
 import { forwardRef } from 'react'
 
-import arrowUpIcon from '@/assets/arrow-up.svg'
 import { cn } from '@/shared/utils'
 import { Link } from 'react-router-dom'
 
@@ -34,18 +33,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
 					)}
 					onClick={onClick}
 				>
-					{linkSrc && (
-						<Link to={linkSrc}>
-							<img
-								src={arrowUpIcon}
-								className={cn(
-									'absolute top-1.5 right-1.5',
-									'lg:right-4 lg:top-[19px]',
-								)}
-							/>
-						</Link>
-					)}
-					{children}
+					{linkSrc && <Link to={linkSrc}>{children}</Link>}
 				</div>
 			)
 		}

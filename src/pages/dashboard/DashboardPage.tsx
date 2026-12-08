@@ -22,11 +22,11 @@ export const DashboardPage = ({ className }: DashboardProps) => {
 
 			<div
 				className={cn(
-					'mt-4 flex flex-col items-start',
-					'xl:grid xl:grid-cols-[2fr_1fr] xl:gap-4',
+					'mt-4 flex flex-col items-start gap-y-4',
+					'xl:grid xl:grid-cols-[2fr_1fr] xl:gap-x-4',
 				)}
 			>
-				<div className='flex flex-col gap-y-4'>
+				<div className='flex flex-col gap-y-4 w-full'>
 					<RecentDeals />
 					<OverdueWidget onClick={navigate} />
 				</div>

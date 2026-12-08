@@ -26,13 +26,7 @@ export const ActivityFeed = ({ className }: ActivityFeedProps) => {
 
 	return (
 		<Card
-			className={cn(
-				'mt-4 flex flex-col space-y-2',
-				'md:mb-2',
-				'lg:mb-0',
-				'xl:mt-0',
-				className,
-			)}
+			className={cn('flex flex-col space-y-2', className)}
 			padding={!isMobile ? 'sm' : 'none'}
 			isClean={isMobile}
 		>

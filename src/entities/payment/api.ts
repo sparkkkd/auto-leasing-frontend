@@ -4,13 +4,13 @@ import type { PaginatedResponse } from '@/shared/types'
 import type {
 	CreatePaymentInput,
 	PaymentDetails,
+	PaymentListItem,
 	PaymentQueryParams,
-	PaymentsListItem,
 	UpdatePaymentInput,
 } from './types'
 
 export const getPaymentsApi = (params?: PaymentQueryParams) =>
-	api.get<PaginatedResponse<PaymentsListItem>>('/payments', { params })
+	api.get<PaginatedResponse<PaymentListItem>>('/payments', { params })
 
 export const getPaymentByIdApi = (id: string) =>
 	api.get<PaymentDetails>(`/payments/${id}`)
