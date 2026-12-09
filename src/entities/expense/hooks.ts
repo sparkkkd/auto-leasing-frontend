@@ -1,4 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+	keepPreviousData,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from '@tanstack/react-query'
 
 import {
 	createExpenseApi,
@@ -14,6 +19,7 @@ export const useExpenses = (params?: ExpensesQueryParams) => {
 	return useQuery({
 		queryKey: ['expenses', params],
 		queryFn: () => getExpensesApi(params).then((res) => res.data),
+		placeholderData: keepPreviousData,
 	})
 }
 

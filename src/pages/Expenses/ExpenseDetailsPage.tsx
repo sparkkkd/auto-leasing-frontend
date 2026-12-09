@@ -1,0 +1,147 @@
+import { useNavigate, useParams } from 'react-router-dom'
+
+import { EXPENSE_TYPE_MAP } from '@/entities/expense'
+import { useExpenseById } from '@/entities/expense/hooks'
+import { routes } from '@/shared/routes'
+import { formatCurrency, formatDate } from '@/shared/utils'
+
+import { Badge, Button, Card, Spinner } from '@/components/ui'
+import { BackButton } from '@/components/ui/BackButton'
+
+export const ExpenseDetailsPage = () => {
+	const navigate = useNavigate()
+	const { id } = useParams<{ id: string }>()
+	const { data: expense, isLoading } = useExpenseById(id || '')
+
+	if (isLoading) {
+		return (
+			<div className='flex items-center justify-center min-h-[400px]'>
+				<Spinner />
+			</div>
+		)
+	}
+
+	if (!expense) {
+		return (
+			<div className='flex flex-col items-center justify-center min-h-[400px] gap-4'>
+				<p className='text-lg text-muted'>Расход не найден</p>
+				<BackButton onClick={() => navigate(routes.expenses.list)} />
+			</div>
+		)
+	}
+
+	const typeConfig = EXPENSE_TYPE_MAP[expense.type]
+
+	return (
+		<div className='space-y-6'>
+			<BackButton onClick={() => navigate(routes.expenses.list)} />
+
+			{/* Шапка */}
+			<Card>
+				<div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4'>
+					<div>
+						<div className='flex items-center gap-3 flex-wrap'>
+							<h1 className='text-2xl font-bold'>
+								{formatCurrency(expense.amount)}
+							</h1>
+							<Badge variant={typeConfig.variant}>{typeConfig.label}</Badge>
+						</div>
+						<div className='mt-2 text-sm text-muted'>
+							Создан: {formatDate(expense.createdAt)}
+							&nbsp;·&nbsp; Создал:{' '}
+							<span className='font-medium'>{expense.author.name}</span>
+						</div>
+					</div>
+					<div className='flex gap-2 shrink-0'>
+						<Button variant='outline' size='sm'>
+							Редактировать
+						</Button>
+						<Button variant='danger' size='sm'>
+							Удалить
+						</Button>
+					</div>
+				</div>
+			</Card>
+
+			{/* Информация */}
+			<Card>
+				<h2 className='text-lg font-semibold mb-4'>Информация</h2>
+				<div className='space-y-4'>
+					<div>
+						<div className='text-xs font-medium text-muted uppercase tracking-wider mb-1'>
+							Тип расхода
+						</div>
+						<div className='text-sm'>{typeConfig.label}</div>
+					</div>
+
+					<div>
+						<div className='text-xs font-medium text-muted uppercase tracking-wider mb-1'>
+							Сумма
+						</div>
+						<div className='text-sm font-medium'>
+							{formatCurrency(expense.amount)}
+						</div>
+					</div>
+
+					{expense.comments && (
+						<div>
+							<div className='text-xs font-medium text-muted uppercase tracking-wider mb-1'>
+								Комментарий
+							</div>
+							<div className='text-sm whitespace-pre-wrap'>
+								{expense.comments}
+							</div>
+						</div>
+					)}
+
+					{expense.notes.length > 0 && (
+						<div>
+							<div className='text-xs font-medium text-muted uppercase tracking-wider mb-2'>
+								Заметки
+							</div>
+							<ul className='space-y-2'>
+								{expense.notes.map((note, index) => (
+									<li
+										key={index}
+										className='text-sm bg-wash/50 p-2 rounded border border-edge'
+									>
+										{note}
+									</li>
+								))}
+							</ul>
+						</div>
+					)}
+
+					{expense.comments === null && expense.notes.length === 0 && (
+						<div className='text-sm text-muted'>
+							Комментарии и заметки не добавлены
+						</div>
+					)}
+				</div>
+			</Card>
+
+			{/* Машина */}
+			{expense.car && (
+				<Card>
+					<h2 className='text-lg font-semibold mb-4'>Машина</h2>
+					<button
+						onClick={() => navigate(routes.cars.details(expense.car!.id))}
+						className='w-full p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors text-left group cursor-pointer'
+					>
+						<div className='text-sm font-semibold text-accent group-hover:underline'>
+							{expense.car.make} {expense.car.model} {expense.car.year}
+						</div>
+						<div className='text-xs text-muted mt-1 font-mono'>
+							{expense.car.licensePlate || 'Без номера'} ·{' '}
+							{expense.car.vin || 'Без VIN'} ·{' '}
+							{expense.car.color || 'Цвет не указан'}
+						</div>
+						<div className='text-xs text-muted mt-2'>
+							Открыть карточку машины →
+						</div>
+					</button>
+				</Card>
+			)}
+		</div>
+	)
+}

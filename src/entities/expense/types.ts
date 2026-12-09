@@ -1,34 +1,32 @@
-import type { CarStatus } from '@/entities/car/types'
-import type { UserRole } from '@/entities/user/types'
-
 export type ExpenseType = 'CAR' | 'RENT' | 'OTHER'
+
+export interface ExpenseCar {
+	id: string
+	make: string
+	model: string
+	year: number
+	vin: string | null
+	licensePlate: string | null
+	color: string | null
+	status: string
+}
+
+export interface ExpenseAuthor {
+	id: string
+	name: string
+	role: string
+}
 
 export interface ExpenseListItem {
 	id: string
 	type: ExpenseType
-	amount: string
+	amount: string | number
 	comments: string | null
 	notes: string[]
-
-	car: {
-		id: string
-		make: string
-		model: string
-		year: number
-		vin: string | null
-		licensePlate: string | null
-		color: string | null
-		status: CarStatus
-	} | null
-
-	author: {
-		id: string
-		name: string
-		role: UserRole
-	}
-
-	createdAt: Date
-	updatedAt: Date
+	createdAt: string
+	updatedAt: string
+	car: ExpenseCar | null
+	author: ExpenseAuthor
 }
 
 export type ExpenseDetails = ExpenseListItem

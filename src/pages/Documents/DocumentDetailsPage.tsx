@@ -116,7 +116,7 @@ export const DocumentDetailsPage = () => {
 									: '📎'}
 						</div>
 						<div>
-							<h1 className='text-xl font-bold text-ink break-all'>
+							<h1 className='text-xl font-bold break-all'>
 								{document.originalName}
 							</h1>
 							<div className='mt-2 flex items-center gap-2 flex-wrap'>

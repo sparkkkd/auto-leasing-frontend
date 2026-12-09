@@ -1,0 +1,109 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+
+import { useExpenses } from '@/entities/expense/hooks'
+import { useMediaQuery } from '@/shared/hooks'
+import { cn } from '@/shared/utils'
+
+import { Badge, Card, Pagination } from '@/components/ui'
+import { ExpensesCards } from '@/features/expenses/ExpensesCards'
+import { ExpensesFilters } from '@/features/expenses/ExpensesFilters'
+import { ExpensesTable } from '@/features/expenses/ExpensesTable'
+
+import type { ExpenseType } from '@/entities/expense'
+
+const LIMIT = 15
+
+export const ExpensesPage = () => {
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
+	const navigate = useNavigate()
+	const [currentPage, setCurrentPage] = useState(1)
+
+	const [selectedType, setSelectedType] = useState<ExpenseType | undefined>()
+	const [selectedCarId, setSelectedCarId] = useState<string | undefined>()
+
+	const { data, isLoading, isFetching } = useExpenses({
+		page: currentPage,
+		limit: LIMIT,
+		type: selectedType,
+		carId: selectedCarId,
+	})
+
+	const expenses = data?.data ?? []
+	const totalItems = data?.total ?? 0
+	const totalPages = data?.totalPages ?? 1
+
+	const handleTypeChange = (value: ExpenseType | undefined) => {
+		setSelectedType(value)
+		setCurrentPage(1)
+	}
+
+	const handleCarChange = (value: string | undefined) => {
+		setSelectedCarId(value)
+		setCurrentPage(1)
+	}
+
+	const handleReset = () => {
+		setSelectedType(undefined)
+		setSelectedCarId(undefined)
+		setCurrentPage(1)
+	}
+
+	const handlePageChange = (page: number) => {
+		setCurrentPage(page)
+		window.scrollTo({ top: 0, behavior: 'smooth' })
+	}
+
+	return (
+		<div>
+			<div className={cn('flex items-center gap-x-2', 'lg:justify-between')}>
+				<h1 className='ml-1 text-2xl font-semibold'>Расходы</h1>
+				<Badge
+					variant='default'
+					className={cn(
+						'px-2 py-0.5 border border-edge translate-y-[3px]',
+						'lg:translate-y-[3.4px]',
+					)}
+				>
+					{totalItems}
+				</Badge>
+			</div>
+
+			<ExpensesFilters
+				className='mt-4'
+				type={selectedType}
+				carId={selectedCarId}
+				onTypeChange={handleTypeChange}
+				onCarChange={handleCarChange}
+				onReset={handleReset}
+			/>
+
+			<Card padding='none' className='mt-4' isClean={isMobile}>
+				<ExpensesTable
+					className='hidden md:table'
+					expenses={expenses}
+					isLoading={isLoading}
+					isFetching={isFetching}
+					onClick={navigate}
+				/>
+
+				<ExpensesCards
+					className='md:hidden'
+					expenses={expenses}
+					isLoading={isLoading}
+					isFetching={isFetching}
+					onClick={navigate}
+				/>
+			</Card>
+
+			<Pagination
+				currentPage={currentPage}
+				totalPages={totalPages}
+				totalItems={totalItems}
+				limit={LIMIT}
+				onPageChange={handlePageChange}
+			/>
+		</div>
+	)
+}

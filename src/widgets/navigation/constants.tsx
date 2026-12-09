@@ -25,6 +25,7 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
 	{ label: 'Сделки', path: routes.deals.list, icon: <DealsIcon /> },
 	{ label: 'Просрочки', path: routes.overdue, icon: <PaymentsIcon /> },
 	{ label: 'Платежи', path: routes.payments.list, icon: <PaymentsIcon /> },
+	{ label: 'Расходы', path: routes.expenses.list, icon: <PaymentsIcon /> },
 	{ label: 'Документы', path: routes.documents.list, icon: <DocumentsIcon /> },
 	{ label: 'Журнал', path: routes.auditLogs.list, icon: <AuditIcon /> },
 ]

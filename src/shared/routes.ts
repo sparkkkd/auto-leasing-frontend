@@ -38,6 +38,11 @@ export const routes = {
 		details: (id: string) => `/audit-logs/${id}`,
 	},
 
+	expenses: {
+		list: '/expenses',
+		details: (id: string) => `/expenses/${id}`,
+	},
+
 	overdue: '/overdue',
 
 	users: '/users',

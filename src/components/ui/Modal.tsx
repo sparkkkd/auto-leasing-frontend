@@ -52,7 +52,7 @@ export const Modal = ({
 				className={clsx(
 					'relative w-full',
 					sizeStyles[size],
-					'bg-white text-dark',
+					'bg-white',
 					'rounded-xl shadow-2xl',
 					'max-h-[90vh] overflow-y-auto',
 				)}

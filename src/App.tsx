@@ -18,6 +18,8 @@ import { DealDetailsPage } from '@/pages/Deals/DealDetailsPage'
 import { DealsPage } from '@/pages/Deals/DealsPage'
 import { DocumentDetailsPage } from '@/pages/Documents/DocumentDetailsPage'
 import { DocumentsPage } from '@/pages/Documents/DocumentsPage'
+import { ExpenseDetailsPage } from '@/pages/Expenses/ExpenseDetailsPage'
+import { ExpensesPage } from '@/pages/Expenses/ExpensesPage'
 import { InvestorDetailsPage } from '@/pages/Investors/InvestorDetailsPage'
 import { InvestorsPage } from '@/pages/Investors/InvestorsPage'
 import { LoginPage } from '@/pages/Login/LoginPage'
@@ -60,6 +62,9 @@ function App() {
 
 						<Route path={routes.documents.list} element={<DocumentsPage />} />
 						<Route path='/documents/:id' element={<DocumentDetailsPage />} />
+
+						<Route path={routes.expenses.list} element={<ExpensesPage />} />
+						<Route path='/expenses/:id' element={<ExpenseDetailsPage />} />
 					</Route>
 				</Route>
 
