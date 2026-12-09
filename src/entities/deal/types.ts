@@ -1,3 +1,4 @@
+import type { DocumentInfo } from '@/entities/document'
 import type { PaymentDirection } from '@/entities/payment'
 
 export type DealStatus =
@@ -55,6 +56,7 @@ export interface DealPayment {
 	amount: string | number
 	paymentDate: string
 	comments: string | null
+	documents: Omit<DocumentInfo, 'expiresAt'>[]
 }
 
 export interface DealDetails extends Omit<
@@ -90,6 +92,9 @@ export interface DealDetails extends Omit<
 	}
 
 	payments: DealPayment[]
+	documents: DocumentInfo[]
+	contractScan: Omit<DocumentInfo, 'type' | 'expiresAt' | 'comments'>
+	investorContractScan: Omit<DocumentInfo, 'type' | 'expiresAt' | 'comments'>
 
 	clientRemaining: number
 	investorRemaining: number

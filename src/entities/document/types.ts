@@ -10,30 +10,61 @@ export type DocumentType =
 	| 'DCP'
 	| 'OTHER'
 
-export interface DocumentListItem {
+export interface DocumentInfo {
 	id: string
-	fileName: string
 	originalName: string
+	type?: DocumentType
 	mimeType: string
 	size: number
+	createdAt: string
+	expiresAt?: string | null
+	comments?: string | null
+}
+
+export type DocumentsList = DocumentInfo[]
+
+export interface DocumentListItem extends DocumentInfo {
 	storagePath: string
-	type: DocumentType
-	expiresAt: string | null
-	comments: string | null
-	notes: string[]
-	carId: string | null
+	fileName: string
 	clientId: string | null
 	investorId: string | null
 	dealId: string | null
 	paymentId: string | null
-	createdAt: string
-	updatedAt: string
+	carId: string | null
+
+	car: {
+		id: string
+		make: string
+		model: string
+		licensePlate: string | null
+		vin: string | null
+	} | null
+
+	payment: {
+		id: string
+		deal: { contractNumber: string }
+	} | null
+
+	deal: {
+		id: string
+		contractNumber: string
+	} | null
 }
 
-export type DocumentDetails = DocumentListItem
+export type InsuranceExpiryStatus = 'expired' | 'critical' | 'expiring'
+
+export interface ExpiringInsurance {
+	carId: string
+	carName: string
+	licensePlate?: string
+	insuranceId: string
+	expiresAt: string
+	daysUntilExpiry: number
+	status: InsuranceExpiryStatus
+}
 
 export type CreateDocumentInput = Omit<
-	DocumentDetails,
+	DocumentListItem,
 	'id' | 'createdAt' | 'updatedAt'
 >
 export type UpdateDocumentInput = Partial<CreateDocumentInput>
@@ -47,14 +78,4 @@ export interface DocumentQueryParams {
 	dealId?: string
 	paymentId?: string
 	carId?: string
-}
-
-export interface ExpiringInsurance {
-	carId: string
-	carName: string
-	licensePlate?: string
-	insuranceId: string
-	expiresAt: string
-	daysUntilExpiry: number
-	status: 'critical' | 'expiring' | 'expired'
 }

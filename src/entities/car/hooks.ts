@@ -9,7 +9,6 @@ import {
 	createCarApi,
 	deleteCarApi,
 	getCarByIdApi,
-	getCarInsuranceApi,
 	getCarsApi,
 	updateCarApi,
 } from './api'
@@ -64,13 +63,5 @@ export const useDeleteCar = () => {
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ['cars'] })
 		},
-	})
-}
-
-export const useCarInsurance = (carId: string) => {
-	return useQuery({
-		queryKey: ['car-insurance', carId],
-		queryFn: () => getCarInsuranceApi(carId).then((res) => res.data),
-		enabled: !!carId,
 	})
 }

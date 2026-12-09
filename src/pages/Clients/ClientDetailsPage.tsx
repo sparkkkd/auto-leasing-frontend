@@ -1,17 +1,19 @@
 import { useNavigate, useParams } from 'react-router-dom'
 
-import { Spinner } from '@/components/ui'
-import { BackButton } from '@/components/ui/BackButton'
 import {
 	useClientById,
 	useClientPaymentSchedule,
 } from '@/entities/client/hooks'
+import { routes } from '@/shared/routes'
+
+import { Spinner } from '@/components/ui'
+import { BackButton } from '@/components/ui/BackButton'
 import { ClientDetailsCars } from '@/features/clients/client-details/ClientDetailsCars'
 import { ClientDetailsDeals } from '@/features/clients/client-details/ClientDetailsDeals'
 import { ClientDetailsHeader } from '@/features/clients/client-details/ClientDetailsHeader'
 import { ClientDetailsInfo } from '@/features/clients/client-details/ClientDetailsInfo'
 import { ClientDetailsPaymentSchedule } from '@/features/clients/client-details/ClientDetailsPaymentSchedule'
-import { routes } from '@/shared/routes'
+import { DocumentsSection } from '@/features/documents/DocumentsSection'
 
 export const ClientDetailsPage = () => {
 	const navigate = useNavigate()
@@ -37,6 +39,13 @@ export const ClientDetailsPage = () => {
 			<ClientDetailsHeader client={client} />
 
 			<ClientDetailsInfo client={client} />
+
+			{client.documents && (
+				<DocumentsSection
+					documents={client.documents}
+					title='Документы клиента'
+				/>
+			)}
 
 			{client.deals.length > 0 && <ClientDetailsDeals deals={client.deals} />}
 

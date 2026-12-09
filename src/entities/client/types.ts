@@ -1,4 +1,5 @@
 import type { DealStatus } from '@/entities/deal/types'
+import type { DocumentInfo } from '@/entities/document'
 
 export interface ClientCar {
 	id: string
@@ -30,6 +31,7 @@ export interface ClientListItem {
 	phone: string
 	cars: ClientCar[]
 	deals: Pick<ClientDeal, 'id' | 'contractNumber' | 'status'>[]
+	documents: DocumentInfo[]
 	_count: {
 		cars: number
 		deals: number

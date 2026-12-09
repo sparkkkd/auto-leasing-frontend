@@ -3,7 +3,6 @@ import api from '@/shared/api/axios'
 import type { PaginatedResponse } from '@/shared/types'
 import type {
 	CarDetails,
-	CarInsurance,
 	CarListItem,
 	CarQueryParams,
 	CreateCarInput,
@@ -22,6 +21,3 @@ export const updateCarApi = (id: string, data: UpdateCarInput) =>
 	api.patch<CarDetails>(`/cars/${id}`, data)
 
 export const deleteCarApi = (id: string) => api.delete(`/cars/${id}`)
-
-export const getCarInsuranceApi = (carId: string) =>
-	api.get<CarInsurance[]>(`/cars/${carId}/insurance`)

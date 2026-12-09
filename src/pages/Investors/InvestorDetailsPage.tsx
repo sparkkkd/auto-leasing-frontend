@@ -1,12 +1,14 @@
 import { useNavigate, useParams } from 'react-router-dom'
 
+import { useInvestorById } from '@/entities/investor/hooks'
+import { routes } from '@/shared/routes'
+
 import { Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
-import { useInvestorById } from '@/entities/investor/hooks'
+import { DocumentsSection } from '@/features/documents/DocumentsSection'
 import { InvestorDetailsDeals } from '@/features/investors/investor-details/InvestorDetailsDeals'
 import { InvestorDetailsHeader } from '@/features/investors/investor-details/InvestorDetailsHeader'
 import { InvestorDetailsInfo } from '@/features/investors/investor-details/InvestorDetailsInfo'
-import { routes } from '@/shared/routes'
 
 export const InvestorDetailsPage = () => {
 	const navigate = useNavigate()
@@ -28,6 +30,14 @@ export const InvestorDetailsPage = () => {
 
 			<InvestorDetailsHeader investor={investor} />
 			<InvestorDetailsInfo investor={investor} />
+
+			{investor.documents && (
+				<DocumentsSection
+					documents={investor.documents}
+					title='Документы инвестора'
+				/>
+			)}
+
 			{investor.deals.length > 0 && (
 				<InvestorDetailsDeals deals={investor.deals} />
 			)}

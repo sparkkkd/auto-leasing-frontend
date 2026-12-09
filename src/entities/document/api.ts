@@ -2,9 +2,9 @@ import api from '@/shared/api/axios'
 
 import type { PaginatedResponse } from '@/shared/types'
 import type {
-	DocumentDetails,
 	DocumentListItem,
 	DocumentQueryParams,
+	DocumentsList,
 	ExpiringInsurance,
 	UpdateDocumentInput,
 } from './types'
@@ -13,15 +13,15 @@ export const getDocumentsApi = (params?: DocumentQueryParams) =>
 	api.get<PaginatedResponse<DocumentListItem>>('/documents', { params })
 
 export const getDocumentByIdApi = (id: string) =>
-	api.get<DocumentDetails>(`/documents/${id}`)
+	api.get<DocumentsList>(`/documents/${id}`)
 
 export const uploadDocumentApi = (data: FormData) =>
-	api.post<DocumentDetails>('/documents/upload', data, {
+	api.post<DocumentListItem>('/documents/upload', data, {
 		headers: { 'Content-Type': 'multipart/form-data' },
 	})
 
 export const updateDocumentApi = (id: string, data: UpdateDocumentInput) =>
-	api.patch<DocumentDetails>(`/documents/${id}`, data)
+	api.patch<DocumentListItem>(`/documents/${id}`, data)
 
 export const deleteDocumentApi = (id: string) => api.delete(`/documents/${id}`)
 

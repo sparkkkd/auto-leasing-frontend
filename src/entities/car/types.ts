@@ -1,5 +1,6 @@
 import type { CAR_STATUS_VALUES } from '@/entities/car/constants'
 import type { DealStatus } from '@/entities/deal'
+import type { DocumentInfo } from '@/entities/document'
 
 export type CarStatus = (typeof CAR_STATUS_VALUES)[number]
 
@@ -30,6 +31,7 @@ export interface CarListItem {
 	createdAt: string
 	client: CarClient | null
 	deals: CarDealListItem[]
+	documents: DocumentInfo[]
 }
 
 export interface CarDealDetails extends CarDealListItem {
@@ -84,19 +86,4 @@ export interface CarQueryParams {
 	limit?: number
 	search?: string
 	status?: CarStatus
-}
-
-export interface CarInsurance {
-	id: string
-	fileName: string
-	originalName: string
-	mimeType: string
-	size: number
-	storagePath: string
-	type: string
-	expiresAt: string | null
-	comments: string | null
-	notes: string[]
-	isExpired: boolean
-	isExpiringSoon: boolean
 }

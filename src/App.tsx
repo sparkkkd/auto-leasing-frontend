@@ -1,8 +1,11 @@
+import { Toaster } from 'react-hot-toast'
 import { Navigate, Route, Routes } from 'react-router-dom'
 
 import { routes } from '@/shared/routes'
 
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute'
+
+import { MainLayout } from '@/widgets/MainLayout'
 
 import { AuditLogDetailsPage } from '@/pages/AuditLogs/AuditLogDetailsPage'
 import { AuditLogsPage } from '@/pages/AuditLogs/AuditLogsPage'
@@ -20,8 +23,6 @@ import { NotFound } from '@/pages/NotFound/NotFound'
 import { OverduePage } from '@/pages/Overdue/OverduePage'
 import { PaymentDetailsPage } from '@/pages/Payments/PaymentDetailsPage'
 import { PaymentsPage } from '@/pages/Payments/PaymentsPage'
-import { MainLayout } from '@/widgets/MainLayout'
-import { Toaster } from 'react-hot-toast'
 
 function App() {
 	return (

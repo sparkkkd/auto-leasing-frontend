@@ -1,4 +1,5 @@
 import type { DealStatus } from '@/entities/deal/types'
+import type { DocumentInfo } from '@/entities/document'
 
 export type InvestorType = 'INDIVIDUAL' | 'COMPANY' | 'BANK'
 
@@ -16,6 +17,7 @@ export interface InvestorListItem {
 	phone: string | null
 	bankDetails: string | null
 	comments: string | null
+	documents: DocumentInfo[]
 	createdAt: string
 	_count: {
 		deals: number

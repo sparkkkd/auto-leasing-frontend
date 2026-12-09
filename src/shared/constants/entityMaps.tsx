@@ -8,6 +8,7 @@ import {
 	PlusIcon,
 } from '@/shared/icons'
 
+import type { BadgeVariant } from '@/components/ui'
 import type { AuditAction, EntityType } from '@/entities/audit-log'
 import type { ActionType } from '@/shared/types'
 
@@ -76,4 +77,20 @@ export const getActionTitle = (
 	}
 
 	return `${actionText}: ${ENTITY_MAP[entityType]}`
+}
+
+export const DOCUMENT_TYPE_MAP: Record<
+	string,
+	{ label: string; variant: BadgeVariant }
+> = {
+	CLIENT_DOCUMENT: { label: 'Документ клиента', variant: 'default' },
+	INVESTOR_DOCUMENT: { label: 'Документ инвестора', variant: 'default' },
+	CONTRACT_SCAN: { label: 'Скан договора', variant: 'info' },
+	PAYMENT_RECEIPT: { label: 'Квитанция', variant: 'success' },
+	PTS: { label: 'ПТС', variant: 'info' },
+	STS: { label: 'СТС', variant: 'info' },
+	INSURANCE: { label: 'Страховка', variant: 'warning' },
+	INVESTMENT_CONTRACT: { label: 'Инвест. договор', variant: 'info' },
+	DCP: { label: 'ДКП', variant: 'info' },
+	OTHER: { label: 'Другое', variant: 'default' },
 }

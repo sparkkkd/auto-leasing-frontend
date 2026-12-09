@@ -1,21 +1,21 @@
 import { useNavigate, useParams } from 'react-router-dom'
 
+import { useCarById } from '@/entities/car/hooks'
+import { routes } from '@/shared/routes'
+
 import { Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
-import { useCarById, useCarInsurance } from '@/entities/car/hooks'
 import { CarDetailsClient } from '@/features/cars/car-details/CarDetailsClient'
 import { CarDetailsDeals } from '@/features/cars/car-details/CarDetailsDeals'
 import { CarDetailsHeader } from '@/features/cars/car-details/CarDetailsHeader'
 import { CarDetailsInfo } from '@/features/cars/car-details/CarDetailsInfo'
-import { CarDetailsInsurance } from '@/features/cars/car-details/CarDetailsInsurance'
-import { routes } from '@/shared/routes'
+import { DocumentsSection } from '@/features/documents/DocumentsSection'
 
 export const CarDetailsPage = () => {
 	const navigate = useNavigate()
 
 	const { id } = useParams<{ id: string }>()
 	const { data: car, isLoading } = useCarById(id || '')
-	const { data: insurance } = useCarInsurance(id || '')
 
 	if (isLoading || !car) {
 		return (
@@ -32,11 +32,17 @@ export const CarDetailsPage = () => {
 			<CarDetailsHeader car={car} />
 			<CarDetailsInfo car={car} />
 
+			{car.documents && (
+				<DocumentsSection
+					documents={car.documents}
+					title='Документы автомобиля'
+					showExpiryStatus={true}
+				/>
+			)}
+
 			{car.clientId && car.client && <CarDetailsClient client={car.client} />}
 
 			{car.deals.length > 0 && <CarDetailsDeals deals={car.deals} />}
-
-			<CarDetailsInsurance insurance={insurance} carId={id || ''} />
 		</div>
 	)
 }

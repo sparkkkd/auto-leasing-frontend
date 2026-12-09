@@ -1,8 +1,14 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+	keepPreviousData,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from '@tanstack/react-query'
 
 import {
 	deleteDocumentApi,
 	downloadDocumentApi,
+	getDocumentByIdApi,
 	getDocumentsApi,
 	getExpiringInsuranceApi,
 	updateDocumentApi,
@@ -15,8 +21,16 @@ export const useDocuments = (params?: DocumentQueryParams) => {
 	return useQuery({
 		queryKey: ['documents', params],
 		queryFn: () => getDocumentsApi(params).then((res) => res.data),
+		placeholderData: keepPreviousData,
 	})
 }
+
+export const useDocumentById = (id: string) =>
+	useQuery({
+		queryKey: ['document', id],
+		queryFn: () => getDocumentByIdApi(id).then((res) => res.data),
+		enabled: !!id,
+	})
 
 export const useUploadDocument = () => {
 	const queryClient = useQueryClient()
@@ -59,10 +73,8 @@ export const useDownloadDocument = () => {
 	})
 }
 
-export const useExpiringInsurance = (days?: number) => {
-	return useQuery({
+export const useExpiringInsurance = (days?: number) =>
+	useQuery({
 		queryKey: ['expiring-insurance', days],
 		queryFn: () => getExpiringInsuranceApi(days).then((res) => res.data),
-		refetchInterval: 60 * 60 * 1000,
 	})
-}

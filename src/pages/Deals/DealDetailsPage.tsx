@@ -4,11 +4,13 @@ import { Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
 import { useClientPaymentSchedule } from '@/entities/client'
 import { useDealById } from '@/entities/deal/hooks'
+import { DealDetailsContractScans } from '@/features/deals/deals-details/DealDetailsContractScans'
 import { DealDetailsFinance } from '@/features/deals/deals-details/DealDetailsFinance'
 import { DealDetailsHeader } from '@/features/deals/deals-details/DealDetailsHeader'
 import { DealDetailsParties } from '@/features/deals/deals-details/DealDetailsParties'
 import { DealDetailsPayments } from '@/features/deals/deals-details/DealDetailsPayments'
 import { DealDetailsPaymentSchedule } from '@/features/deals/deals-details/DealDetailsPaymentSchedule'
+import { DocumentsSection } from '@/features/documents/DocumentsSection'
 import { routes } from '@/shared/routes'
 
 export const DealDetailsPage = () => {
@@ -38,6 +40,16 @@ export const DealDetailsPage = () => {
 			<DealDetailsHeader deal={deal} />
 			<DealDetailsFinance deal={deal} />
 			<DealDetailsParties deal={deal} />
+
+			<DealDetailsContractScans deal={deal} />
+
+			{deal.documents && deal.documents.length > 0 && (
+				<DocumentsSection
+					documents={deal.documents}
+					title='Дополнительные документы'
+				/>
+			)}
+
 			<DealDetailsPayments payments={deal.payments} />
 
 			{dealSchedule && (

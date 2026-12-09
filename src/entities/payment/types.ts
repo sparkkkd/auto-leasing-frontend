@@ -1,3 +1,5 @@
+import type { DocumentInfo } from '@/entities/document'
+
 export type PaymentDirection = 'CLIENT_TO_COMPANY' | 'COMPANY_TO_INVESTOR'
 
 export interface PaymentDealClient {
@@ -60,6 +62,7 @@ export interface PaymentDetails extends PaymentListItem {
 	notes: string[]
 	updatedAt: string
 	deal: PaymentDealDetails
+	documents: Omit<DocumentInfo, 'expiresAt'>[]
 }
 
 export type CreatePaymentInput = Omit<
