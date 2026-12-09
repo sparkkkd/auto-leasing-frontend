@@ -75,10 +75,8 @@ const DocumentInfo = ({
 			key={doc.id}
 			className='p-4 flex items-start gap-4 hover:bg-wash/50 transition-colors relative'
 		>
-			{/* Иконка файла */}
 			<div className='text-2xl shrink-0'>{getFileIcon(doc.mimeType)}</div>
 
-			{/* Инфо */}
 			<div className='flex-1 min-w-0'>
 				<div className='flex items-center gap-2 flex-wrap'>
 					<span className='text-sm font-medium truncate'>
@@ -105,7 +103,6 @@ const DocumentInfo = ({
 				</div>
 			</div>
 
-			{/* Скачать */}
 			<a
 				href={downloadUrl(doc.id)}
 				download={doc.originalName}

@@ -4,6 +4,7 @@ import {
 	StatsGrid,
 	WelcomeBanner,
 } from '@/features/dashboard'
+import { InsuranceExpiryWidget } from '@/features/dashboard/InsuranceExpiryWidget'
 import { OverdueWidget } from '@/features/dashboard/OverdueWidget'
 import { cn } from '@/shared/utils'
 import { useNavigate } from 'react-router-dom'
@@ -30,7 +31,10 @@ export const DashboardPage = ({ className }: DashboardProps) => {
 					<RecentDeals />
 					<OverdueWidget onClick={navigate} />
 				</div>
-				<ActivityFeed className='w-full' />
+				<div className='w-full flex flex-col gap-y-4'>
+					<InsuranceExpiryWidget onClick={navigate} />
+					<ActivityFeed />
+				</div>
 			</div>
 		</div>
 	)

@@ -21,16 +21,13 @@ export interface DocumentInfo {
 	comments?: string | null
 }
 
-export type DocumentsList = DocumentInfo[]
-
-export interface DocumentListItem extends DocumentInfo {
-	storagePath: string
-	fileName: string
-	clientId: string | null
-	investorId: string | null
-	dealId: string | null
-	paymentId: string | null
-	carId: string | null
+export interface DocumentEntities {
+	client: {
+		id: string
+		lastName: string
+		firstName: string
+		middleName: string
+	} | null
 
 	car: {
 		id: string
@@ -38,6 +35,11 @@ export interface DocumentListItem extends DocumentInfo {
 		model: string
 		licensePlate: string | null
 		vin: string | null
+	} | null
+
+	investor: {
+		id: string
+		name: string
 	} | null
 
 	payment: {
@@ -49,6 +51,18 @@ export interface DocumentListItem extends DocumentInfo {
 		id: string
 		contractNumber: string
 	} | null
+}
+
+export type DocumentsList = (DocumentInfo & DocumentEntities)[]
+
+export interface DocumentListItem extends DocumentInfo, DocumentEntities {
+	storagePath: string
+	fileName: string
+	clientId: string | null
+	investorId: string | null
+	dealId: string | null
+	paymentId: string | null
+	carId: string | null
 }
 
 export type InsuranceExpiryStatus = 'expired' | 'critical' | 'expiring'

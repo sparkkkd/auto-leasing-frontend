@@ -3,7 +3,7 @@ import type {
 	DealPaymentSchedule,
 	PaymentScheduleItem,
 } from '@/entities/client/types'
-import { SCHEDULE_STATUS_CONFIG } from '@/shared/constants/finance-configs'
+import { SCHEDULE_STATUS_CONFIG } from '@/shared/constants/configs'
 import { formatCurrency, formatDate } from '@/shared/utils'
 
 interface DealDetailsPaymentScheduleProps {

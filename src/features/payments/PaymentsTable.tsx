@@ -4,7 +4,7 @@ import { cn, formatCurrency, formatDate } from '@/shared/utils'
 import { Badge, BaseSkeleton } from '@/components/ui'
 
 import type { PaymentListItem } from '@/entities/payment/types'
-import { DIRECTION_MAP } from '@/shared/constants/finance-configs'
+import { DIRECTION_MAP } from '@/shared/constants/configs'
 
 interface PaymentsTableProps {
 	className?: string

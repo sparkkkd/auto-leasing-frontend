@@ -16,6 +16,8 @@ import { ClientsPage } from '@/pages/Clients/ClientsPage'
 import { DashboardPage } from '@/pages/Dashboard/DashboardPage'
 import { DealDetailsPage } from '@/pages/Deals/DealDetailsPage'
 import { DealsPage } from '@/pages/Deals/DealsPage'
+import { DocumentDetailsPage } from '@/pages/Documents/DocumentDetailsPage'
+import { DocumentsPage } from '@/pages/Documents/DocumentsPage'
 import { InvestorDetailsPage } from '@/pages/Investors/InvestorDetailsPage'
 import { InvestorsPage } from '@/pages/Investors/InvestorsPage'
 import { LoginPage } from '@/pages/Login/LoginPage'
@@ -55,6 +57,9 @@ function App() {
 
 						<Route path={routes.payments.list} element={<PaymentsPage />} />
 						<Route path='/payments/:id' element={<PaymentDetailsPage />} />
+
+						<Route path={routes.documents.list} element={<DocumentsPage />} />
+						<Route path='/documents/:id' element={<DocumentDetailsPage />} />
 					</Route>
 				</Route>
 

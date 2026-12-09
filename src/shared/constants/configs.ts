@@ -1,9 +1,10 @@
 import type { PaymentStatus } from '@/entities/client'
+import type { InsuranceExpiryStatus } from '@/entities/document'
 import type { PaymentDirection } from '@/entities/payment'
 import type {
+	Meta,
 	OverdueStatusConfigMeta,
 	OverdueVariant,
-	PaymentDirectionMeta,
 	PaymentStatusVariant,
 } from '@/shared/types'
 
@@ -40,7 +41,13 @@ export const SCHEDULE_STATUS_CONFIG: Record<
 	overdue: { label: 'Просрочено', variant: 'danger' },
 }
 
-export const DIRECTION_MAP: Record<PaymentDirection, PaymentDirectionMeta> = {
+export const DIRECTION_MAP: Record<PaymentDirection, Meta> = {
 	CLIENT_TO_COMPANY: { label: 'От клиента', variant: 'success' },
 	COMPANY_TO_INVESTOR: { label: 'Инвестору', variant: 'info' },
+}
+
+export const INSURANCE_STATUS_CONFIG: Record<InsuranceExpiryStatus, Meta> = {
+	expired: { label: 'Истекла', variant: 'danger' },
+	critical: { label: 'Критично', variant: 'danger' },
+	expiring: { label: 'Истекает', variant: 'warning' },
 }

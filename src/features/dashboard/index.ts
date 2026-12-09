@@ -1,4 +1,6 @@
 export * from './ActivityFeed'
+export * from './InsuranceExpiryWidget'
+export * from './OverdueWidget'
 export * from './RecentDeals'
 export * from './StatsGrid'
 export * from './WelcomeBanner'

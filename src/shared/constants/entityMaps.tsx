@@ -10,6 +10,7 @@ import {
 
 import type { BadgeVariant } from '@/components/ui'
 import type { AuditAction, EntityType } from '@/entities/audit-log'
+import type { DocumentType } from '@/entities/document'
 import type { ActionType } from '@/shared/types'
 
 export const ENTITY_ICON_MAP: Record<EntityType, React.ReactNode> = {
@@ -80,7 +81,7 @@ export const getActionTitle = (
 }
 
 export const DOCUMENT_TYPE_MAP: Record<
-	string,
+	DocumentType,
 	{ label: string; variant: BadgeVariant }
 > = {
 	CLIENT_DOCUMENT: { label: 'Документ клиента', variant: 'default' },
@@ -89,7 +90,7 @@ export const DOCUMENT_TYPE_MAP: Record<
 	PAYMENT_RECEIPT: { label: 'Квитанция', variant: 'success' },
 	PTS: { label: 'ПТС', variant: 'info' },
 	STS: { label: 'СТС', variant: 'info' },
-	INSURANCE: { label: 'Страховка', variant: 'warning' },
+	INSURANCE: { label: 'Страховка', variant: 'info' },
 	INVESTMENT_CONTRACT: { label: 'Инвест. договор', variant: 'info' },
 	DCP: { label: 'ДКП', variant: 'info' },
 	OTHER: { label: 'Другое', variant: 'default' },

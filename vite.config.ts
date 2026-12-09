@@ -26,4 +26,14 @@ export default defineConfig({
 			'@/widgets': path.resolve(__dirname, './src/widgets'),
 		},
 	},
+
+	server: {
+		proxy: {
+			'/uploads': {
+				target: 'http://localhost:3000',
+				changeOrigin: true,
+				secure: false,
+			},
+		},
+	},
 })

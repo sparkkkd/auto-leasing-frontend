@@ -10,10 +10,10 @@ import type {
 } from './types'
 
 export const getDocumentsApi = (params?: DocumentQueryParams) =>
-	api.get<PaginatedResponse<DocumentListItem>>('/documents', { params })
+	api.get<PaginatedResponse<DocumentsList>>('/documents', { params })
 
 export const getDocumentByIdApi = (id: string) =>
-	api.get<DocumentsList>(`/documents/${id}`)
+	api.get<DocumentListItem>(`/documents/${id}`)
 
 export const uploadDocumentApi = (data: FormData) =>
 	api.post<DocumentListItem>('/documents/upload', data, {

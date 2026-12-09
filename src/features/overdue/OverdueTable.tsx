@@ -1,4 +1,4 @@
-import { OVERDUE_STATUS_CONFIG } from '@/shared/constants/finance-configs'
+import { OVERDUE_STATUS_CONFIG } from '@/shared/constants/configs'
 import { cn, formatCurrency, formatDate, formatPhone } from '@/shared/utils'
 
 import { Badge } from '@/components/ui'
