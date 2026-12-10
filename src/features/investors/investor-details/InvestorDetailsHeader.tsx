@@ -1,17 +1,43 @@
-import { Button, Card } from '@/components/ui'
-import type { InvestorDetails } from '@/entities/investor/types'
-import { InvestorFormModal } from '@/features/investors/modal/InvestorFormModal'
-import { formatPhone } from '@/shared/utils'
 import { useState } from 'react'
+import toast from 'react-hot-toast'
+
+import { useDeleteInvestor } from '@/entities/investor'
+import { getApiErrorMessage } from '@/shared/api/api-error'
+import { useConfirmDialog } from '@/shared/hooks'
+import { formatPhone } from '@/shared/utils'
+
+import { Button, Card, ConfirmDialog } from '@/components/ui'
+import { InvestorFormModal } from '@/features/investors/modal/InvestorFormModal'
+
+import type { InvestorDetails } from '@/entities/investor/types'
 
 interface InvestorDetailsHeaderProps {
 	investor: InvestorDetails
+	navigate: () => void
 }
 
 export const InvestorDetailsHeader = ({
 	investor,
+	navigate,
 }: InvestorDetailsHeaderProps) => {
 	const [isEditOpen, setIsEditOpen] = useState(false)
+
+	const deleteMutation = useDeleteInvestor()
+
+	const confirmDialog = useConfirmDialog()
+
+	const handleDelete = () => {
+		confirmDialog.open(async () => {
+			try {
+				await deleteMutation.mutateAsync(investor.id)
+				toast.success('Инвестор удален')
+				navigate()
+			} catch (error) {
+				toast.error(getApiErrorMessage(error) || 'Ошибка удаления')
+				throw error
+			}
+		})
+	}
 
 	return (
 		<Card className='p-4 md:p-6'>
@@ -40,7 +66,12 @@ export const InvestorDetailsHeader = ({
 					>
 						Редактировать
 					</Button>
-					<Button variant='danger' size='sm'>
+					<Button
+						variant='danger'
+						size='sm'
+						onClick={handleDelete}
+						disabled={deleteMutation.isPending}
+					>
 						Удалить
 					</Button>
 				</div>
@@ -50,6 +81,17 @@ export const InvestorDetailsHeader = ({
 				isOpen={isEditOpen}
 				onClose={() => setIsEditOpen(false)}
 				investor={investor}
+			/>
+
+			<ConfirmDialog
+				isOpen={confirmDialog.isOpen}
+				onClose={confirmDialog.close}
+				onConfirm={confirmDialog.handleConfirm}
+				title='Удалить инвестора?'
+				message={`Инвестор «${investor.name}»  будет удален. Это действие нельзя отменить.`}
+				confirmText='Удалить'
+				variant='danger'
+				isLoading={confirmDialog.isLoading}
 			/>
 		</Card>
 	)

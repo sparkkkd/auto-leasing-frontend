@@ -27,7 +27,10 @@ export const PaymentDetailsPage = () => {
 		<div className='space-y-6'>
 			<BackButton onClick={() => navigate(routes.payments.list)} />
 
-			<PaymentDetailsHeader payment={payment} />
+			<PaymentDetailsHeader
+				payment={payment}
+				navigate={() => navigate(routes.payments.list)}
+			/>
 			<PaymentDetailsDeal payment={payment} />
 			<PaymentDetailsInfo payment={payment} />
 

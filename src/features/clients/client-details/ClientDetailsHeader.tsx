@@ -1,16 +1,43 @@
-import { Button, Card } from '@/components/ui'
+import { useState } from 'react'
+import toast from 'react-hot-toast'
+
+import { useDeleteClient } from '@/entities/client'
+import { getApiErrorMessage } from '@/shared/api/api-error'
+import { useConfirmDialog } from '@/shared/hooks'
 import { formatFullName, formatPhone } from '@/shared/utils'
 
-import type { ClientDetails } from '@/entities/client/types'
+import { Button, Card, ConfirmDialog } from '@/components/ui'
 import { ClientFormModal } from '@/features/clients/modal/ClientFormModal'
-import { useState } from 'react'
+
+import type { ClientDetails } from '@/entities/client/types'
 
 interface ClientDetailsHeaderProps {
 	client: ClientDetails
+	navigate: () => void
 }
 
-export const ClientDetailsHeader = ({ client }: ClientDetailsHeaderProps) => {
+export const ClientDetailsHeader = ({
+	client,
+	navigate,
+}: ClientDetailsHeaderProps) => {
 	const [isEditOpen, setIsEditOpen] = useState(false)
+
+	const deleteMutation = useDeleteClient()
+
+	const confirmDialog = useConfirmDialog()
+
+	const handleDelete = () => {
+		confirmDialog.open(async () => {
+			try {
+				await deleteMutation.mutateAsync(client.id)
+				toast.success('Клиент удален')
+				navigate()
+			} catch (error) {
+				toast.error(getApiErrorMessage(error) || 'Ошибка удаления')
+				throw error
+			}
+		})
+	}
 
 	return (
 		<Card className='p-4 md:p-6'>
@@ -44,7 +71,12 @@ export const ClientDetailsHeader = ({ client }: ClientDetailsHeaderProps) => {
 					>
 						Редактировать
 					</Button>
-					<Button variant='danger' size='sm'>
+					<Button
+						variant='danger'
+						size='sm'
+						onClick={handleDelete}
+						disabled={deleteMutation.isPending}
+					>
 						Удалить
 					</Button>
 				</div>
@@ -54,6 +86,17 @@ export const ClientDetailsHeader = ({ client }: ClientDetailsHeaderProps) => {
 				isOpen={isEditOpen}
 				onClose={() => setIsEditOpen(false)}
 				client={client}
+			/>
+
+			<ConfirmDialog
+				isOpen={confirmDialog.isOpen}
+				onClose={confirmDialog.close}
+				onConfirm={confirmDialog.handleConfirm}
+				title='Удалить клиента?'
+				message={`Клиент «${formatFullName(client.lastName, client.firstName, client.middleName)}» будет удален. Это действие нельзя отменить.`}
+				confirmText='Удалить'
+				variant='danger'
+				isLoading={confirmDialog.isLoading}
 			/>
 		</Card>
 	)

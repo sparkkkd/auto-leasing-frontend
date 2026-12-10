@@ -1,4 +1,5 @@
 export * from './useClipboard'
+export * from './useConfirmDialog'
 export * from './useDebounce'
 export * from './useKeyboard'
 export * from './useLocalStorage'

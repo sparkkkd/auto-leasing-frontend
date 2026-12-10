@@ -1,14 +1,25 @@
 import { useState } from 'react'
+import toast from 'react-hot-toast'
 import { useNavigate, useParams } from 'react-router-dom'
 
-import { useDocumentById } from '@/entities/document/hooks'
+import { useDeleteDocument, useDocumentById } from '@/entities/document/hooks'
 import { DOCUMENT_TYPE_MAP } from '@/shared/constants'
 import { routes } from '@/shared/routes'
 import { formatDate, formatFileSize, formatFullName } from '@/shared/utils'
 
-import { BackButton, Badge, Button, Card, Spinner } from '@/components/ui'
+import { getApiErrorMessage } from '@/shared/api/api-error'
+import { useConfirmDialog } from '@/shared/hooks'
 
+import {
+	BackButton,
+	Badge,
+	Button,
+	Card,
+	ConfirmDialog,
+	Spinner,
+} from '@/components/ui'
 import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
+
 import type { Meta } from '@/shared/types'
 
 export const DocumentDetailsPage = () => {
@@ -18,6 +29,10 @@ export const DocumentDetailsPage = () => {
 
 	const { id } = useParams<{ id: string }>()
 	const { data: document, isLoading } = useDocumentById(id || '')
+
+	const deleteMutation = useDeleteDocument()
+
+	const confirmDialog = useConfirmDialog()
 
 	if (isLoading) {
 		return (
@@ -34,6 +49,19 @@ export const DocumentDetailsPage = () => {
 				<BackButton onClick={() => navigate(routes.documents.list)} />
 			</div>
 		)
+	}
+
+	const handleDelete = () => {
+		confirmDialog.open(async () => {
+			try {
+				await deleteMutation.mutateAsync(document.id)
+				toast.success('Документ удален')
+				navigate(routes.documents.list)
+			} catch (error) {
+				toast.error(getApiErrorMessage(error) || 'Ошибка удаления')
+				throw error
+			}
+		})
 	}
 
 	const typeConfig = DOCUMENT_TYPE_MAP[document.type || 'OTHER']
@@ -156,7 +184,12 @@ export const DocumentDetailsPage = () => {
 						>
 							Редактировать
 						</Button>
-						<Button variant='danger' size='sm'>
+						<Button
+							variant='danger'
+							size='sm'
+							onClick={handleDelete}
+							disabled={deleteMutation.isPending}
+						>
 							Удалить
 						</Button>
 					</div>
@@ -258,6 +291,17 @@ export const DocumentDetailsPage = () => {
 				document={document}
 				isOpen={isEditOpen}
 				onClose={() => setIsEditOpen(false)}
+			/>
+
+			<ConfirmDialog
+				isOpen={confirmDialog.isOpen}
+				onClose={confirmDialog.close}
+				onConfirm={confirmDialog.handleConfirm}
+				title='Удалить документ?'
+				message={`Документ ${typeConfig.label} «${document.originalName}» будет удален. Это действие нельзя отменить.`}
+				confirmText='Удалить'
+				variant='danger'
+				isLoading={confirmDialog.isLoading}
 			/>
 		</div>
 	)

@@ -36,7 +36,10 @@ export const ClientDetailsPage = () => {
 		<div className='space-y-6'>
 			<BackButton onClick={() => navigate(routes.clients.list)} />
 
-			<ClientDetailsHeader client={client} />
+			<ClientDetailsHeader
+				client={client}
+				navigate={() => navigate(routes.clients.list)}
+			/>
 
 			<ClientDetailsInfo client={client} />
 

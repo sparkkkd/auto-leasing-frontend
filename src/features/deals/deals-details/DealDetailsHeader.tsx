@@ -1,17 +1,43 @@
-import { Badge, Button, Card } from '@/components/ui'
 import { formatDate } from '@/shared/utils'
-
-import { DEAL_STATUS_MAP } from '@/entities/deal'
-import type { DealDetails } from '@/entities/deal/types'
-import { DealFormModal } from '@/features/deals/modal/DealFormModal'
 import { useState } from 'react'
+import toast from 'react-hot-toast'
+
+import { DEAL_STATUS_MAP, useDeleteDeal } from '@/entities/deal'
+import { getApiErrorMessage } from '@/shared/api/api-error'
+import { useConfirmDialog } from '@/shared/hooks'
+
+import { Badge, Button, Card, ConfirmDialog } from '@/components/ui'
+import { DealFormModal } from '@/features/deals/modal/DealFormModal'
+
+import type { DealDetails } from '@/entities/deal/types'
 
 interface DealDetailsHeaderProps {
 	deal: DealDetails
+	navigate: () => void
 }
 
-export const DealDetailsHeader = ({ deal }: DealDetailsHeaderProps) => {
+export const DealDetailsHeader = ({
+	deal,
+	navigate,
+}: DealDetailsHeaderProps) => {
 	const [isEditOpen, setIsEditOpen] = useState(false)
+
+	const deleteMutation = useDeleteDeal()
+
+	const confirmDialog = useConfirmDialog()
+
+	const handleDelete = () => {
+		confirmDialog.open(async () => {
+			try {
+				await deleteMutation.mutateAsync(deal.id)
+				toast.success('Сделка удалена')
+				navigate()
+			} catch (error) {
+				toast.error(getApiErrorMessage(error) || 'Ошибка удаления')
+				throw error
+			}
+		})
+	}
 
 	return (
 		<Card className='p-4 md:p-6'>
@@ -36,7 +62,12 @@ export const DealDetailsHeader = ({ deal }: DealDetailsHeaderProps) => {
 					>
 						Редактировать
 					</Button>
-					<Button variant='danger' size='sm'>
+					<Button
+						variant='danger'
+						size='sm'
+						onClick={handleDelete}
+						disabled={deleteMutation.isPending}
+					>
 						Удалить
 					</Button>
 				</div>
@@ -46,6 +77,17 @@ export const DealDetailsHeader = ({ deal }: DealDetailsHeaderProps) => {
 				isOpen={isEditOpen}
 				onClose={() => setIsEditOpen(false)}
 				deal={deal}
+			/>
+
+			<ConfirmDialog
+				isOpen={confirmDialog.isOpen}
+				onClose={confirmDialog.close}
+				onConfirm={confirmDialog.handleConfirm}
+				title='Удалить сделку?'
+				message={`Сделка «${deal.contractNumber}» будет удалена. Это действие нельзя отменить.`}
+				confirmText='Удалить'
+				variant='danger'
+				isLoading={confirmDialog.isLoading}
 			/>
 		</Card>
 	)

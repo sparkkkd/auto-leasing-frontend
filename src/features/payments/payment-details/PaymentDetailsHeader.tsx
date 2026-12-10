@@ -1,26 +1,48 @@
-import { Badge, Button, Card } from '@/components/ui'
-import type { PaymentDetails } from '@/entities/payment/types'
-import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
+import { useState } from 'react'
+import toast from 'react-hot-toast'
+import { Link } from 'react-router-dom'
+
+import { useDeletePayment } from '@/entities/payment'
+import { getApiErrorMessage } from '@/shared/api/api-error'
+import { useConfirmDialog } from '@/shared/hooks'
 import { routes } from '@/shared/routes'
 import { formatCurrency, formatDate } from '@/shared/utils'
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+
+import { Badge, Button, Card, ConfirmDialog } from '@/components/ui'
+import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
+
+import type { PaymentDetails } from '@/entities/payment/types'
+import { DIRECTION_MAP } from '@/shared/constants/configs'
 
 interface PaymentDetailsHeaderProps {
 	payment: PaymentDetails
-}
-
-const DIRECTION_MAP = {
-	CLIENT_TO_COMPANY: { label: 'От клиента', variant: 'success' as const },
-	COMPANY_TO_INVESTOR: { label: 'Инвестору', variant: 'info' as const },
+	navigate: () => void
 }
 
 export const PaymentDetailsHeader = ({
 	payment,
+	navigate,
 }: PaymentDetailsHeaderProps) => {
 	const [isEditOpen, setIsEditOpen] = useState(false)
 
 	const dirConfig = DIRECTION_MAP[payment.direction]
+
+	const deleteMutation = useDeletePayment()
+
+	const confirmDialog = useConfirmDialog()
+
+	const handleDelete = () => {
+		confirmDialog.open(async () => {
+			try {
+				await deleteMutation.mutateAsync(payment.id)
+				toast.success('Платеж удален')
+				navigate()
+			} catch (error) {
+				toast.error(getApiErrorMessage(error) || 'Ошибка удаления')
+				throw error
+			}
+		})
+	}
 
 	return (
 		<Card>
@@ -51,7 +73,12 @@ export const PaymentDetailsHeader = ({
 					>
 						Редактировать
 					</Button>
-					<Button variant='danger' size='sm'>
+					<Button
+						variant='danger'
+						size='sm'
+						onClick={handleDelete}
+						disabled={deleteMutation.isPending}
+					>
 						Удалить
 					</Button>
 				</div>
@@ -61,6 +88,17 @@ export const PaymentDetailsHeader = ({
 				isOpen={isEditOpen}
 				onClose={() => setIsEditOpen(false)}
 				payment={payment}
+			/>
+
+			<ConfirmDialog
+				isOpen={confirmDialog.isOpen}
+				onClose={confirmDialog.close}
+				onConfirm={confirmDialog.handleConfirm}
+				title='Удалить платеж?'
+				message={`Платеж ${DIRECTION_MAP[payment.direction].label.toLowerCase()} «${formatCurrency(payment.amount)}» будет удален. Это действие нельзя отменить.`}
+				confirmText='Удалить'
+				variant='danger'
+				isLoading={confirmDialog.isLoading}
 			/>
 		</Card>
 	)

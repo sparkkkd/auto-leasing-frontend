@@ -1,9 +1,11 @@
 import { useNavigate, useParams } from 'react-router-dom'
 
-import { Spinner } from '@/components/ui'
-import { BackButton } from '@/components/ui/BackButton'
 import { useClientPaymentSchedule } from '@/entities/client'
 import { useDealById } from '@/entities/deal/hooks'
+import { routes } from '@/shared/routes'
+
+import { Spinner } from '@/components/ui'
+import { BackButton } from '@/components/ui/BackButton'
 import { DealDetailsContractScans } from '@/features/deals/deals-details/DealDetailsContractScans'
 import { DealDetailsFinance } from '@/features/deals/deals-details/DealDetailsFinance'
 import { DealDetailsHeader } from '@/features/deals/deals-details/DealDetailsHeader'
@@ -11,7 +13,6 @@ import { DealDetailsParties } from '@/features/deals/deals-details/DealDetailsPa
 import { DealDetailsPayments } from '@/features/deals/deals-details/DealDetailsPayments'
 import { DealDetailsPaymentSchedule } from '@/features/deals/deals-details/DealDetailsPaymentSchedule'
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
-import { routes } from '@/shared/routes'
 
 export const DealDetailsPage = () => {
 	const navigate = useNavigate()
@@ -37,7 +38,10 @@ export const DealDetailsPage = () => {
 	return (
 		<div className='space-y-6'>
 			<BackButton onClick={() => navigate(routes.deals.list)} />
-			<DealDetailsHeader deal={deal} />
+			<DealDetailsHeader
+				deal={deal}
+				navigate={() => navigate(routes.deals.list)}
+			/>
 			<DealDetailsFinance deal={deal} />
 			<DealDetailsParties deal={deal} />
 

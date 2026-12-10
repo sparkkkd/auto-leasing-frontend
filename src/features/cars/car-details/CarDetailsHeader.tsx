@@ -1,15 +1,39 @@
-import { Badge, Button, Card } from '@/components/ui'
-import { CAR_STATUS_MAP } from '@/entities/car'
-import type { CarDetails } from '@/entities/car/types'
-import { CarFormModal } from '@/features/cars/modal/CarFormModal'
 import { useState } from 'react'
+import toast from 'react-hot-toast'
+
+import { CAR_STATUS_MAP, useDeleteCar } from '@/entities/car'
+import { getApiErrorMessage } from '@/shared/api/api-error'
+import { useConfirmDialog } from '@/shared/hooks'
+
+import { Badge, Button, Card, ConfirmDialog } from '@/components/ui'
+import { CarFormModal } from '@/features/cars/modal/CarFormModal'
+
+import type { CarDetails } from '@/entities/car/types'
 
 interface CarDetailsHeaderProps {
 	car: CarDetails
+	navigate: () => void
 }
 
-export const CarDetailsHeader = ({ car }: CarDetailsHeaderProps) => {
+export const CarDetailsHeader = ({ car, navigate }: CarDetailsHeaderProps) => {
 	const [isEditOpen, setIsEditOpen] = useState(false)
+
+	const deleteMutation = useDeleteCar()
+
+	const confirmDialog = useConfirmDialog()
+
+	const handleDelete = () => {
+		confirmDialog.open(async () => {
+			try {
+				await deleteMutation.mutateAsync(car.id)
+				toast.success('Машина удалена')
+				navigate()
+			} catch (error) {
+				toast.error(getApiErrorMessage(error) || 'Ошибка удаления')
+				throw error
+			}
+		})
+	}
 
 	return (
 		<Card className='p-4 md:p-6'>
@@ -59,7 +83,12 @@ export const CarDetailsHeader = ({ car }: CarDetailsHeaderProps) => {
 					>
 						Редактировать
 					</Button>
-					<Button variant='danger' size='sm'>
+					<Button
+						variant='danger'
+						size='sm'
+						onClick={handleDelete}
+						disabled={deleteMutation.isPending}
+					>
 						Удалить
 					</Button>
 				</div>
@@ -69,6 +98,17 @@ export const CarDetailsHeader = ({ car }: CarDetailsHeaderProps) => {
 				isOpen={isEditOpen}
 				onClose={() => setIsEditOpen(false)}
 				car={car}
+			/>
+
+			<ConfirmDialog
+				isOpen={confirmDialog.isOpen}
+				onClose={confirmDialog.close}
+				onConfirm={confirmDialog.handleConfirm}
+				title='Удалить машину?'
+				message={`Машина «${car.make} ${car.model} ${car.year}» будет удалена. Это действие нельзя отменить.`}
+				confirmText='Удалить'
+				variant='danger'
+				isLoading={confirmDialog.isLoading}
 			/>
 		</Card>
 	)

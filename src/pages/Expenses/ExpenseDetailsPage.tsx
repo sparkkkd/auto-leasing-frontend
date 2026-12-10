@@ -1,14 +1,18 @@
+import { useState } from 'react'
+import toast from 'react-hot-toast'
 import { useNavigate, useParams } from 'react-router-dom'
 
 import { EXPENSE_TYPE_MAP } from '@/entities/expense'
-import { useExpenseById } from '@/entities/expense/hooks'
+import { useDeleteExpense, useExpenseById } from '@/entities/expense/hooks'
 import { routes } from '@/shared/routes'
 import { formatCurrency, formatDate } from '@/shared/utils'
 
-import { Badge, Button, Card, Spinner } from '@/components/ui'
+import { getApiErrorMessage } from '@/shared/api/api-error'
+import { useConfirmDialog } from '@/shared/hooks'
+
+import { Badge, Button, Card, ConfirmDialog, Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
 import { ExpenseFormModal } from '@/features/expenses/modal/ExpenseFormModal'
-import { useState } from 'react'
 
 export const ExpenseDetailsPage = () => {
 	const navigate = useNavigate()
@@ -17,6 +21,10 @@ export const ExpenseDetailsPage = () => {
 
 	const { id } = useParams<{ id: string }>()
 	const { data: expense, isLoading } = useExpenseById(id || '')
+
+	const deleteMutation = useDeleteExpense()
+
+	const confirmDialog = useConfirmDialog()
 
 	if (isLoading) {
 		return (
@@ -36,6 +44,19 @@ export const ExpenseDetailsPage = () => {
 	}
 
 	const typeConfig = EXPENSE_TYPE_MAP[expense.type]
+
+	const handleDelete = () => {
+		confirmDialog.open(async () => {
+			try {
+				await deleteMutation.mutateAsync(expense.id)
+				toast.success('Расход удален')
+				navigate(routes.expenses.list)
+			} catch (error) {
+				toast.error(getApiErrorMessage(error) || 'Ошибка удаления')
+				throw error
+			}
+		})
+	}
 
 	return (
 		<div className='space-y-6'>
@@ -64,7 +85,12 @@ export const ExpenseDetailsPage = () => {
 						>
 							Редактировать
 						</Button>
-						<Button variant='danger' size='sm'>
+						<Button
+							variant='danger'
+							size='sm'
+							onClick={handleDelete}
+							disabled={deleteMutation.isPending}
+						>
 							Удалить
 						</Button>
 					</div>
@@ -153,6 +179,17 @@ export const ExpenseDetailsPage = () => {
 				expense={expense}
 				isOpen={isEditOpen}
 				onClose={() => setIsEditOpen(false)}
+			/>
+
+			<ConfirmDialog
+				isOpen={confirmDialog.isOpen}
+				onClose={confirmDialog.close}
+				onConfirm={confirmDialog.handleConfirm}
+				title='Удалить расход?'
+				message={`Расход «${formatCurrency(expense.amount)}» будет удален. Это действие нельзя отменить.`}
+				confirmText='Удалить'
+				variant='danger'
+				isLoading={confirmDialog.isLoading}
 			/>
 		</div>
 	)

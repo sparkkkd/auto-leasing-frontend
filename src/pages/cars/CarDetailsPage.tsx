@@ -29,7 +29,7 @@ export const CarDetailsPage = () => {
 		<div className='space-y-6'>
 			<BackButton onClick={() => navigate(routes.cars.list)} />
 
-			<CarDetailsHeader car={car} />
+			<CarDetailsHeader car={car} navigate={() => navigate(routes.cars.list)} />
 			<CarDetailsInfo car={car} />
 
 			{car.documents && (

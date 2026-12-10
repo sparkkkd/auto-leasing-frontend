@@ -28,7 +28,10 @@ export const InvestorDetailsPage = () => {
 		<div className='space-y-6'>
 			<BackButton onClick={() => navigate(routes.investors.list)} />
 
-			<InvestorDetailsHeader investor={investor} />
+			<InvestorDetailsHeader
+				investor={investor}
+				navigate={() => navigate(routes.investors.list)}
+			/>
 			<InvestorDetailsInfo investor={investor} />
 
 			{investor.documents && (
