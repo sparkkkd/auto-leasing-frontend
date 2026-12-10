@@ -116,6 +116,9 @@ const DealRow = ({ deal, isFetching, onClick }: DealRowProps) => {
 				<div className='text-xs text-muted font-mono'>
 					{deal.car.licensePlate || 'Без номера'}
 				</div>
+				<div className='text-xs text-muted font-mono'>
+					{deal.car.vin || 'Без VIN'}
+				</div>
 			</td>
 			<td className='py-3 px-4 text-sm font-medium'>
 				{formatCurrency(deal.clientTotalAmount)}

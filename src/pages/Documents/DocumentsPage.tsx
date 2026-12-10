@@ -4,12 +4,13 @@ import { useNavigate } from 'react-router-dom'
 import { useDocuments } from '@/entities/document/hooks'
 import { cn } from '@/shared/utils'
 
-import { Badge, Card, Pagination } from '@/components/ui'
+import { Badge, Button, Card, Pagination } from '@/components/ui'
 import { DocumentsCards } from '@/features/documents/DocumentsCards'
 import { DocumentsFilters } from '@/features/documents/DocumentsFilters'
 import { DocumentsTable } from '@/features/documents/DocumentsTable'
 
 import type { DocumentType } from '@/entities/document'
+import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
 import { useMediaQuery } from '@/shared/hooks'
 
 const LIMIT = 15
@@ -20,6 +21,8 @@ export const DocumentsPage = () => {
 	const navigate = useNavigate()
 
 	const [currentPage, setCurrentPage] = useState(1)
+
+	const [isFormOpen, setIsFormOpen] = useState(false)
 
 	const [selectedType, setSelectedType] = useState<DocumentType | undefined>()
 	const [selectedCarId, setSelectedCarId] = useState<string | undefined>()
@@ -90,6 +93,13 @@ export const DocumentsPage = () => {
 				onReset={handleReset}
 			/>
 
+			<Button
+				className='mt-4 text-white text-sm'
+				onClick={() => setIsFormOpen(true)}
+			>
+				Новый документ
+			</Button>
+
 			<Card padding='none' className='mt-4' isClean={isMobile}>
 				<DocumentsTable
 					className='hidden md:table'
@@ -114,6 +124,11 @@ export const DocumentsPage = () => {
 				totalItems={totalItems}
 				limit={LIMIT}
 				onPageChange={handlePageChange}
+			/>
+
+			<DocumentFormModal
+				isOpen={isFormOpen}
+				onClose={() => setIsFormOpen(false)}
 			/>
 		</div>
 	)

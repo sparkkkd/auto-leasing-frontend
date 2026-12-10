@@ -1,15 +1,21 @@
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
-import { Badge, Button, Card, Spinner } from '@/components/ui'
-import { BackButton } from '@/components/ui/BackButton'
 import { useDocumentById } from '@/entities/document/hooks'
 import { DOCUMENT_TYPE_MAP } from '@/shared/constants'
 import { routes } from '@/shared/routes'
-import type { Meta } from '@/shared/types'
 import { formatDate, formatFileSize, formatFullName } from '@/shared/utils'
+
+import { BackButton, Badge, Button, Card, Spinner } from '@/components/ui'
+
+import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
+import type { Meta } from '@/shared/types'
 
 export const DocumentDetailsPage = () => {
 	const navigate = useNavigate()
+
+	const [isEditOpen, setIsEditOpen] = useState(false)
+
 	const { id } = useParams<{ id: string }>()
 	const { data: document, isLoading } = useDocumentById(id || '')
 
@@ -36,24 +42,28 @@ export const DocumentDetailsPage = () => {
 	const linkedEntity = document.car
 		? {
 				label: 'машине',
+				labelInCard: 'машину',
 				name: `${document.car.make} ${document.car.model} ${document.car.licensePlate || ''}`,
 				route: routes.cars.details(document.car.id),
 			}
 		: document.deal
 			? {
 					label: 'сделке',
+					labelInCard: 'сделку',
 					name: document.deal.contractNumber,
 					route: routes.deals.details(document.deal.id),
 				}
 			: document.payment
 				? {
 						label: 'платежу',
+						labelInCard: 'платёж',
 						name: `Платёж по ${document.payment.deal.contractNumber}`,
 						route: routes.payments.details(document.payment.id),
 					}
 				: document.client
 					? {
 							label: 'клиенту',
+							labelInCard: 'клиента',
 							name: formatFullName(
 								document.client.lastName,
 								document.client.firstName,
@@ -64,12 +74,11 @@ export const DocumentDetailsPage = () => {
 					: document.investor
 						? {
 								label: 'инвестору',
+								labelInCard: 'инвестора',
 								name: document.investor.name,
 								route: routes.clients.details(document.investor.id),
 							}
 						: null
-
-	console.log(linkedEntity)
 
 	const getExpiryStatus = (): Meta | null => {
 		if (!document.expiresAt) return null
@@ -140,6 +149,13 @@ export const DocumentDetailsPage = () => {
 						<Button variant='outline' size='sm'>
 							Скачать
 						</Button>
+						<Button
+							variant='outline'
+							size='sm'
+							onClick={() => setIsEditOpen(true)}
+						>
+							Редактировать
+						</Button>
 						<Button variant='danger' size='sm'>
 							Удалить
 						</Button>
@@ -198,6 +214,24 @@ export const DocumentDetailsPage = () => {
 							</div>
 						</div>
 					)}
+
+					{document.notes.length > 0 && (
+						<div>
+							<div className='text-xs font-medium text-muted uppercase tracking-wider mb-2'>
+								Заметки
+							</div>
+							<ul className='space-y-2'>
+								{document.notes.map((note, index) => (
+									<li
+										key={index}
+										className='text-sm bg-wash/50 p-2 rounded border border-edge'
+									>
+										{note}
+									</li>
+								))}
+							</ul>
+						</div>
+					)}
 				</div>
 			</Card>
 
@@ -214,11 +248,17 @@ export const DocumentDetailsPage = () => {
 							{linkedEntity.name}
 						</div>
 						<div className='text-xs text-muted mt-1'>
-							Открыть {linkedEntity.label.toLowerCase()} →
+							Открыть {linkedEntity.labelInCard.toLowerCase()} →
 						</div>
 					</button>
 				</Card>
 			)}
+
+			<DocumentFormModal
+				document={document}
+				isOpen={isEditOpen}
+				onClose={() => setIsEditOpen(false)}
+			/>
 		</div>
 	)
 }

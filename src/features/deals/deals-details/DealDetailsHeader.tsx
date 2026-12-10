@@ -3,12 +3,16 @@ import { formatDate } from '@/shared/utils'
 
 import { DEAL_STATUS_MAP } from '@/entities/deal'
 import type { DealDetails } from '@/entities/deal/types'
+import { DealFormModal } from '@/features/deals/modal/DealFormModal'
+import { useState } from 'react'
 
 interface DealDetailsHeaderProps {
 	deal: DealDetails
 }
 
 export const DealDetailsHeader = ({ deal }: DealDetailsHeaderProps) => {
+	const [isEditOpen, setIsEditOpen] = useState(false)
+
 	return (
 		<Card className='p-4 md:p-6'>
 			<div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4'>
@@ -25,7 +29,11 @@ export const DealDetailsHeader = ({ deal }: DealDetailsHeaderProps) => {
 					</div>
 				</div>
 				<div className='flex gap-2 shrink-0'>
-					<Button variant='outline' size='sm'>
+					<Button
+						variant='outline'
+						size='sm'
+						onClick={() => setIsEditOpen(true)}
+					>
 						Редактировать
 					</Button>
 					<Button variant='danger' size='sm'>
@@ -33,6 +41,12 @@ export const DealDetailsHeader = ({ deal }: DealDetailsHeaderProps) => {
 					</Button>
 				</div>
 			</div>
+
+			<DealFormModal
+				isOpen={isEditOpen}
+				onClose={() => setIsEditOpen(false)}
+				deal={deal}
+			/>
 		</Card>
 	)
 }

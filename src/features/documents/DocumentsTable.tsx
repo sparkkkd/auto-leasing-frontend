@@ -4,11 +4,11 @@ import { DOCUMENT_TYPE_MAP } from '@/shared/constants'
 import { routes } from '@/shared/routes'
 import { cn, formatDate, formatFileSize, formatFullName } from '@/shared/utils'
 
-import type { DocumentListItem } from '@/entities/document/types'
+import type { DocumentsList } from '@/entities/document/types'
 
 interface DocumentsTableProps {
 	className?: string
-	documents: DocumentListItem[]
+	documents: DocumentsList[]
 	isLoading: boolean
 	isFetching: boolean
 	onClick: (id: string) => void
@@ -85,7 +85,7 @@ export const DocumentsTable = ({
 }
 
 interface DocumentRowProps {
-	doc: DocumentListItem
+	doc: DocumentsList
 	onClick: (id: string) => void
 	isFetching: boolean
 }

@@ -177,17 +177,17 @@ export const getFieldLabel = (key: string): string => {
 		role: 'Роль',
 		isActive: 'Статус аккаунта',
 		type: 'Тип',
-		carId: 'ID машины',
+		carId: 'Машина',
 		term: 'Кол-во месяцев',
 		endDate: 'Дата конца',
-		clientId: 'ID клиента',
+		clientId: 'Клиент',
 		startDate: 'Дата начала',
-		investorId: 'ID инвестора',
+		investorId: 'Инвестор',
 		firstPayment: 'Первоначальный платеж',
 		finalCarPrice: 'Итоговая сумма сделки',
 		monthlyPayment: 'Ежемесячный платеж',
 		clientTotalAmount: 'Итоговая сумма клиента',
-		investorTotalAmount: 'Итоговая сумма клиента',
+		investorTotalAmount: 'Итоговая сумма инвестору',
 		vin: 'VIN номер',
 		color: 'Цвет',
 		showroom: 'Автосалон',
@@ -198,11 +198,24 @@ export const getFieldLabel = (key: string): string => {
 		phone: 'Номер телефона',
 		address: 'Адрес',
 		passportData: 'Серия, номер паспорта',
-		dealId: 'ID сделки',
+		dealId: 'Сделка',
 		direction: 'Направление (клиентом компании/компанией инвестору)',
 		paymentDate: 'Дата платежа',
 		bankDetails: 'Банковские данные',
 		contactPerson: 'Контактное лицо',
 	}
 	return labels[key] || key
+}
+
+export const formatInputDate = (isoDate: string | null | undefined): string => {
+	if (!isoDate) return ''
+	const date = new Date(isoDate)
+	if (isNaN(date.getTime())) return ''
+	return date.toISOString().split('T')[0]
+}
+
+export const formatDateForApi = (date: string | null | undefined): string => {
+	if (!date) return ''
+	if (date.includes('T')) return date
+	return `${date}T00:00:00.000Z`
 }

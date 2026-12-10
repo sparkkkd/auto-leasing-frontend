@@ -53,9 +53,9 @@ export interface DocumentEntities {
 	} | null
 }
 
-export type DocumentsList = (DocumentInfo & DocumentEntities)[]
+export type DocumentsList = DocumentInfo & DocumentEntities
 
-export interface DocumentListItem extends DocumentInfo, DocumentEntities {
+export interface DocumentListItem extends DocumentsList {
 	storagePath: string
 	fileName: string
 	clientId: string | null
@@ -63,6 +63,8 @@ export interface DocumentListItem extends DocumentInfo, DocumentEntities {
 	dealId: string | null
 	paymentId: string | null
 	carId: string | null
+	notes: string[]
+	comments?: string
 }
 
 export type InsuranceExpiryStatus = 'expired' | 'critical' | 'expiring'
@@ -77,12 +79,19 @@ export interface ExpiringInsurance {
 	status: InsuranceExpiryStatus
 }
 
-export type CreateDocumentInput = Omit<
-	DocumentListItem,
-	'id' | 'createdAt' | 'updatedAt'
->
-export type UpdateDocumentInput = Partial<CreateDocumentInput>
+export type CreateDocumentInput = {
+	type: string
+	clientId?: string
+	investorId?: string
+	dealId?: string
+	paymentId?: string
+	carId?: string
+	expiresAt?: string
+	comments?: string
+	notes: string[]
+}
 
+export type UpdateDocumentInput = Partial<CreateDocumentInput>
 export interface DocumentQueryParams {
 	page?: number
 	limit?: number

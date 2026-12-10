@@ -1,4 +1,5 @@
 import type { DocumentInfo } from '@/entities/document'
+import type { InvestorType } from '@/entities/investor'
 import type { PaymentDirection } from '@/entities/payment'
 
 export type DealStatus =
@@ -18,7 +19,7 @@ export interface DealClient {
 export interface DealInvestor {
 	id: string
 	name: string
-	type: string
+	type: InvestorType
 }
 
 export interface DealCar {
@@ -115,22 +116,27 @@ export interface OverduePayment {
 	currentMonth: number
 }
 
-export type CreateDealInput = Omit<
-	DealDetails,
-	| 'id'
-	| 'createdAt'
-	| 'updatedAt'
-	| 'client'
-	| 'car'
-	| 'investor'
-	| 'payments'
-	| 'clientRemaining'
-	| 'investorRemaining'
-	| 'clientPaid'
-	| 'investorPaid'
->
+export type CreateDealInput = {
+	contractNumber: string
+	startDate: string
+	endDate: string
+	term: number
+	firstPayment: number
+	monthlyPayment: number
+	finalCarPrice: number
+	clientTotalAmount: number
+	investorTotalAmount: number
+	status?: 'DRAFT' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' | 'TERMINATED'
+	clientId: string
+	investorId: string
+	carId: string
+	contractScanId?: string
+	investorContractScanId?: string
+	comments?: string
+	notes?: string[]
+}
 
-export type UpdateDealInput = Partial<CreateDealInput>
+export type UpdateDealInput = Omit<CreateDealInput, 'clientId' | 'carId'>
 
 export interface DealQueryParams {
 	page?: number

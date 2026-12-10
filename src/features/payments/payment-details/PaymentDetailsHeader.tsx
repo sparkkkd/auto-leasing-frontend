@@ -1,7 +1,9 @@
 import { Badge, Button, Card } from '@/components/ui'
 import type { PaymentDetails } from '@/entities/payment/types'
+import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
 import { routes } from '@/shared/routes'
 import { formatCurrency, formatDate } from '@/shared/utils'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 interface PaymentDetailsHeaderProps {
@@ -16,6 +18,8 @@ const DIRECTION_MAP = {
 export const PaymentDetailsHeader = ({
 	payment,
 }: PaymentDetailsHeaderProps) => {
+	const [isEditOpen, setIsEditOpen] = useState(false)
+
 	const dirConfig = DIRECTION_MAP[payment.direction]
 
 	return (
@@ -40,7 +44,11 @@ export const PaymentDetailsHeader = ({
 					</div>
 				</div>
 				<div className='flex gap-2 shrink-0'>
-					<Button variant='outline' size='sm'>
+					<Button
+						variant='outline'
+						size='sm'
+						onClick={() => setIsEditOpen(true)}
+					>
 						Редактировать
 					</Button>
 					<Button variant='danger' size='sm'>
@@ -48,6 +56,12 @@ export const PaymentDetailsHeader = ({
 					</Button>
 				</div>
 			</div>
+
+			<PaymentFormModal
+				isOpen={isEditOpen}
+				onClose={() => setIsEditOpen(false)}
+				payment={payment}
+			/>
 		</Card>
 	)
 }

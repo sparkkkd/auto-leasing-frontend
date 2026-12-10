@@ -5,6 +5,7 @@ import {
 	useQueryClient,
 } from '@tanstack/react-query'
 
+import { cleanEmptyStrings, normalizeNotes } from '@/shared/utils'
 import {
 	createExpenseApi,
 	deleteExpenseApi,
@@ -13,7 +14,17 @@ import {
 	updateExpenseApi,
 } from './api'
 
-import type { ExpensesQueryParams, UpdateExpenseInput } from './types'
+import type { ExpenseFormValues } from '@/entities/expense/schemas'
+import type { CreateExpenseInput, ExpensesQueryParams } from './types'
+
+const formValuesToPayload = (values: ExpenseFormValues): CreateExpenseInput => {
+	const cleaned = cleanEmptyStrings(values, ['comments', 'notes', 'carId'])
+	return {
+		...cleaned,
+		amount: Number(values.amount),
+		notes: normalizeNotes(values.notes),
+	} as CreateExpenseInput
+}
 
 export const useExpenses = (params?: ExpensesQueryParams) => {
 	return useQuery({
@@ -33,9 +44,9 @@ export const useExpenseById = (id: string) => {
 
 export const useCreateExpense = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: createExpenseApi,
+		mutationFn: (values: ExpenseFormValues) =>
+			createExpenseApi(formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ['expenses'] })
 		},
@@ -44,10 +55,9 @@ export const useCreateExpense = () => {
 
 export const useUpdateExpense = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: ({ id, data }: { id: string; data: UpdateExpenseInput }) =>
-			updateExpenseApi(id, data),
+		mutationFn: ({ id, values }: { id: string; values: ExpenseFormValues }) =>
+			updateExpenseApi(id, formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: (_, { id }) => {
 			queryClient.invalidateQueries({ queryKey: ['expenses'] })
 			queryClient.invalidateQueries({ queryKey: ['expense', id] })
@@ -57,9 +67,8 @@ export const useUpdateExpense = () => {
 
 export const useDeleteExpense = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: deleteExpenseApi,
+		mutationFn: (id: string) => deleteExpenseApi(id).then((res) => res.data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ['expenses'] })
 		},

@@ -7,9 +7,14 @@ import { formatCurrency, formatDate } from '@/shared/utils'
 
 import { Badge, Button, Card, Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
+import { ExpenseFormModal } from '@/features/expenses/modal/ExpenseFormModal'
+import { useState } from 'react'
 
 export const ExpenseDetailsPage = () => {
 	const navigate = useNavigate()
+
+	const [isEditOpen, setIsEditOpen] = useState(false)
+
 	const { id } = useParams<{ id: string }>()
 	const { data: expense, isLoading } = useExpenseById(id || '')
 
@@ -36,7 +41,6 @@ export const ExpenseDetailsPage = () => {
 		<div className='space-y-6'>
 			<BackButton onClick={() => navigate(routes.expenses.list)} />
 
-			{/* Шапка */}
 			<Card>
 				<div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4'>
 					<div>
@@ -53,7 +57,11 @@ export const ExpenseDetailsPage = () => {
 						</div>
 					</div>
 					<div className='flex gap-2 shrink-0'>
-						<Button variant='outline' size='sm'>
+						<Button
+							variant='outline'
+							size='sm'
+							onClick={() => setIsEditOpen(true)}
+						>
 							Редактировать
 						</Button>
 						<Button variant='danger' size='sm'>
@@ -63,7 +71,6 @@ export const ExpenseDetailsPage = () => {
 				</div>
 			</Card>
 
-			{/* Информация */}
 			<Card>
 				<h2 className='text-lg font-semibold mb-4'>Информация</h2>
 				<div className='space-y-4'>
@@ -120,7 +127,6 @@ export const ExpenseDetailsPage = () => {
 				</div>
 			</Card>
 
-			{/* Машина */}
 			{expense.car && (
 				<Card>
 					<h2 className='text-lg font-semibold mb-4'>Машина</h2>
@@ -142,6 +148,12 @@ export const ExpenseDetailsPage = () => {
 					</button>
 				</Card>
 			)}
+
+			<ExpenseFormModal
+				expense={expense}
+				isOpen={isEditOpen}
+				onClose={() => setIsEditOpen(false)}
+			/>
 		</div>
 	)
 }

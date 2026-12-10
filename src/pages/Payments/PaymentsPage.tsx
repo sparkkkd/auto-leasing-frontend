@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { Badge, Card, Pagination } from '@/components/ui'
-import type { PaymentDirection } from '@/entities/payment'
 import { usePayments } from '@/entities/payment/hooks'
+import { useMediaQuery } from '@/shared/hooks'
+import { cn } from '@/shared/utils'
+
 import { PaymentsCards } from '@/features/payments/PaymentsCards'
 import { PaymentsFilters } from '@/features/payments/PaymentsFilters'
 import { PaymentsTable } from '@/features/payments/PaymentsTable'
-import { useMediaQuery } from '@/shared/hooks'
-import { cn } from '@/shared/utils'
+
+import { Badge, Button, Card, Pagination } from '@/components/ui'
+import type { PaymentDirection } from '@/entities/payment'
+import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
 
 const LIMIT = 15
 
@@ -17,6 +20,8 @@ export const PaymentsPage = () => {
 
 	const navigate = useNavigate()
 	const [currentPage, setCurrentPage] = useState(1)
+
+	const [isFormOpen, setIsFormOpen] = useState(false)
 
 	const [selectedDirection, setSelectedDirection] = useState<PaymentDirection>()
 	const [selectedDealId, setSelectedDealId] = useState<string | undefined>()
@@ -96,6 +101,13 @@ export const PaymentsPage = () => {
 				onReset={handleReset}
 			/>
 
+			<Button
+				className='mb-4 text-white text-sm'
+				onClick={() => setIsFormOpen(true)}
+			>
+				Новый платеж
+			</Button>
+
 			<Card padding='none' isClean={isMobile}>
 				<PaymentsTable
 					className='hidden md:table'
@@ -122,6 +134,11 @@ export const PaymentsPage = () => {
 				totalItems={totalItems}
 				limit={LIMIT}
 				onPageChange={handlePageChange}
+			/>
+
+			<PaymentFormModal
+				isOpen={isFormOpen}
+				onClose={() => setIsFormOpen(false)}
 			/>
 		</div>
 	)

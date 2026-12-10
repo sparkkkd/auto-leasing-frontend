@@ -5,11 +5,12 @@ import { useDeals } from '@/entities/deal/hooks'
 import { useDebounce, useMediaQuery } from '@/shared/hooks'
 import { cn } from '@/shared/utils'
 
-import { Badge, Card, Pagination, SearchInput } from '@/components/ui'
+import { Badge, Button, Card, Pagination, SearchInput } from '@/components/ui'
 import type { DealStatus } from '@/entities/deal'
 import { DealsCards } from '@/features/deals/DealsCards'
 import { DealsFilters } from '@/features/deals/DealsFilters'
 import { DealsTable } from '@/features/deals/DealsTable'
+import { DealFormModal } from '@/features/deals/modal/DealFormModal'
 
 const LIMIT = 15
 
@@ -17,6 +18,8 @@ export const DealsPage = () => {
 	const navigate = useNavigate()
 
 	const isMobile = useMediaQuery('(max-width: 767px)')
+
+	const [isFormOpen, setIsFormOpen] = useState(false)
 
 	const [selectedStatus, setSelectedStatus] = useState<DealStatus | undefined>()
 	const [selectedClientId, setSelectedClientId] = useState<string | undefined>()
@@ -104,6 +107,13 @@ export const DealsPage = () => {
 				onInvestorChange={handleInvestorChange}
 			/>
 
+			<Button
+				className='mb-4 text-white text-sm'
+				onClick={() => setIsFormOpen(true)}
+			>
+				Новая сделка
+			</Button>
+
 			<Card padding='none' isClean={isMobile}>
 				<DealsTable
 					className='hidden md:table'
@@ -129,6 +139,8 @@ export const DealsPage = () => {
 				limit={LIMIT}
 				onPageChange={handlePageChange}
 			/>
+
+			<DealFormModal isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
 		</div>
 	)
 }

@@ -56,27 +56,21 @@ export interface CarDetails extends CarListItem {
 	deals: CarDealDetails[]
 }
 
-type CarBaseFields = Omit<
-	CarDetails,
-	| 'id'
-	| 'createdAt'
-	| 'updatedAt'
-	| 'client'
-	| 'clientId'
-	| 'deals'
-	| 'purchasePrice'
-	| 'sellingPrice'
->
-
-export type CreateCarInput = CarBaseFields & {
+export type CreateCarInput = {
+	make: string
+	model: string
+	year: number
 	purchasePrice: number
 	sellingPrice: number
-	vin: string | null
-	licensePlate: string | null
-	color: string | null
-	equipment: string | null
-	showroom: string | null
-	comments: string | null
+	notes?: string[]
+	vin?: string | null
+	licensePlate?: string
+	color?: string
+	equipment?: string
+	showroom?: string
+	comments?: string
+	clientId?: string
+	status?: CarStatus
 }
 
 export type UpdateCarInput = Partial<CreateCarInput>

@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { Badge, Card, Pagination, SearchInput } from '@/components/ui'
+import { Badge, Button, Card, Pagination, SearchInput } from '@/components/ui'
 import type { CarStatus } from '@/entities/car'
 import { useCars } from '@/entities/car/hooks'
 import { CarsCards } from '@/features/cars/CarsCards'
 import { CarsFilters } from '@/features/cars/CarsFilters'
 import { CarsTable } from '@/features/cars/CarsTable'
+import { CarFormModal } from '@/features/cars/modal/CarFormModal'
 import { useDebounce, useMediaQuery } from '@/shared/hooks'
 import { cn } from '@/shared/utils'
 
@@ -16,6 +17,8 @@ export const CarsPage = () => {
 	const isMobile = useMediaQuery('(max-width: 768px)')
 
 	const navigate = useNavigate()
+
+	const [isFormOpen, setIsFormOpen] = useState(false)
 
 	const [selectedStatus, setSelectedStatus] = useState<CarStatus | undefined>()
 	const [currentPage, setCurrentPage] = useState(1)
@@ -83,6 +86,13 @@ export const CarsPage = () => {
 				onStatusChange={handleStatusChange}
 			/>
 
+			<Button
+				className='mt-4 text-white text-sm'
+				onClick={() => setIsFormOpen(true)}
+			>
+				Новая машина
+			</Button>
+
 			<Card padding='none' className='mt-4' isClean={isMobile}>
 				<CarsTable
 					className='hidden md:table'
@@ -108,6 +118,8 @@ export const CarsPage = () => {
 				limit={LIMIT}
 				onPageChange={handlePageChange}
 			/>
+
+			<CarFormModal isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
 		</div>
 	)
 }

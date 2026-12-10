@@ -13,7 +13,31 @@ import {
 	updateCarApi,
 } from './api'
 
-import type { CarQueryParams, UpdateCarInput } from './types'
+import { cleanEmptyStrings, normalizeNotes } from '@/shared/utils'
+
+import type { CarFormValues } from '@/entities/car/schemas'
+import type { CarQueryParams, CreateCarInput } from './types'
+
+const formValuesToPayload = (values: CarFormValues): CreateCarInput => {
+	const cleaned = cleanEmptyStrings(values, [
+		'vin',
+		'licensePlate',
+		'color',
+		'equipment',
+		'showroom',
+		'comments',
+		'notes',
+		'clientId',
+		'status',
+	])
+	return {
+		...cleaned,
+		notes: normalizeNotes(values.notes),
+		year: Number(values.year),
+		purchasePrice: Number(values.purchasePrice),
+		sellingPrice: Number(values.sellingPrice),
+	} as CreateCarInput
+}
 
 export const useCars = (params?: CarQueryParams) => {
 	return useQuery({
@@ -33,9 +57,9 @@ export const useCarById = (id: string) => {
 
 export const useCreateCar = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: createCarApi,
+		mutationFn: (values: CarFormValues) =>
+			createCarApi(formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ['cars'] })
 		},
@@ -44,10 +68,9 @@ export const useCreateCar = () => {
 
 export const useUpdateCar = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: ({ id, data }: { id: string; data: UpdateCarInput }) =>
-			updateCarApi(id, data),
+		mutationFn: ({ id, values }: { id: string; values: CarFormValues }) =>
+			updateCarApi(id, formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: (_, { id }) => {
 			queryClient.invalidateQueries({ queryKey: ['cars'] })
 			queryClient.invalidateQueries({ queryKey: ['car', id] })
@@ -57,9 +80,8 @@ export const useUpdateCar = () => {
 
 export const useDeleteCar = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: deleteCarApi,
+		mutationFn: (id: string) => deleteCarApi(id).then((res) => res.data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ['cars'] })
 		},

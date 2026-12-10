@@ -31,7 +31,6 @@ export const ExpensesFilters = ({
 				className,
 			)}
 		>
-			{/* Тип расхода */}
 			<div className='flex items-center gap-2'>
 				<span className='text-sm font-medium text-muted'>Тип:</span>
 				<select
@@ -51,7 +50,6 @@ export const ExpensesFilters = ({
 				</select>
 			</div>
 
-			{/* Машина (только для типа CAR) */}
 			<div className='flex items-center gap-2'>
 				<span className='text-sm font-medium text-muted'>Машина:</span>
 				<select

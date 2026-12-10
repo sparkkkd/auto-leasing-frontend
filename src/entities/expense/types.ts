@@ -31,10 +31,13 @@ export interface ExpenseListItem {
 
 export type ExpenseDetails = ExpenseListItem
 
-export type CreateExpenseInput = Omit<
-	ExpenseDetails,
-	'id' | 'createdAt' | 'updatedAt' | 'car' | 'author'
->
+export type CreateExpenseInput = {
+	type: 'CAR' | 'RENT' | 'OTHER'
+	amount: number
+	comments?: string
+	notes?: string[]
+	carId?: string
+}
 
 export type UpdateExpenseInput = Partial<CreateExpenseInput>
 

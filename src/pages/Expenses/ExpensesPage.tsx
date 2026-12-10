@@ -5,12 +5,13 @@ import { useExpenses } from '@/entities/expense/hooks'
 import { useMediaQuery } from '@/shared/hooks'
 import { cn } from '@/shared/utils'
 
-import { Badge, Card, Pagination } from '@/components/ui'
+import { Badge, Button, Card, Pagination } from '@/components/ui'
 import { ExpensesCards } from '@/features/expenses/ExpensesCards'
 import { ExpensesFilters } from '@/features/expenses/ExpensesFilters'
 import { ExpensesTable } from '@/features/expenses/ExpensesTable'
 
 import type { ExpenseType } from '@/entities/expense'
+import { ExpenseFormModal } from '@/features/expenses/modal/ExpenseFormModal'
 
 const LIMIT = 15
 
@@ -18,6 +19,9 @@ export const ExpensesPage = () => {
 	const isMobile = useMediaQuery('(max-width: 768px)')
 
 	const navigate = useNavigate()
+
+	const [isFormOpen, setIsFormOpen] = useState(false)
+
 	const [currentPage, setCurrentPage] = useState(1)
 
 	const [selectedType, setSelectedType] = useState<ExpenseType | undefined>()
@@ -79,6 +83,13 @@ export const ExpensesPage = () => {
 				onReset={handleReset}
 			/>
 
+			<Button
+				className='mt-4 text-white text-sm'
+				onClick={() => setIsFormOpen(true)}
+			>
+				Новый расход
+			</Button>
+
 			<Card padding='none' className='mt-4' isClean={isMobile}>
 				<ExpensesTable
 					className='hidden md:table'
@@ -103,6 +114,11 @@ export const ExpensesPage = () => {
 				totalItems={totalItems}
 				limit={LIMIT}
 				onPageChange={handlePageChange}
+			/>
+
+			<ExpenseFormModal
+				isOpen={isFormOpen}
+				onClose={() => setIsFormOpen(false)}
 			/>
 		</div>
 	)

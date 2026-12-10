@@ -1,4 +1,5 @@
 import type { DocumentInfo } from '@/entities/document'
+import type { InvestorType } from '@/entities/investor'
 
 export type PaymentDirection = 'CLIENT_TO_COMPANY' | 'COMPANY_TO_INVESTOR'
 
@@ -12,7 +13,7 @@ export interface PaymentDealClient {
 export interface PaymentDealInvestor {
 	id: string
 	name: string
-	type: string
+	type: InvestorType
 }
 
 export interface PaymentDealCar {
@@ -65,10 +66,14 @@ export interface PaymentDetails extends PaymentListItem {
 	documents: Omit<DocumentInfo, 'expiresAt'>[]
 }
 
-export type CreatePaymentInput = Omit<
-	PaymentDetails,
-	'id' | 'createdAt' | 'updatedAt' | 'deal'
->
+export type CreatePaymentInput = {
+	direction: 'CLIENT_TO_COMPANY' | 'COMPANY_TO_INVESTOR'
+	amount: number
+	paymentDate: string
+	dealId: string
+	comments?: string
+	notes?: string[]
+}
 
 export type UpdatePaymentInput = Partial<CreatePaymentInput>
 

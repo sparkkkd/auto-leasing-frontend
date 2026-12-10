@@ -1,6 +1,8 @@
 import { Card } from '@/components/ui'
 import type { DealDetails } from '@/entities/deal/types'
+import { INVESTOR_TYPE_MAP } from '@/entities/investor'
 import { routes } from '@/shared/routes'
+import { formatPhone } from '@/shared/utils'
 import { Link } from 'react-router-dom'
 
 interface DealDetailsPartiesProps {
@@ -24,7 +26,9 @@ export const DealDetailsParties = ({ deal }: DealDetailsPartiesProps) => {
 					<div className='text-sm font-semibold text-accent group-hover:underline'>
 						{clientName}
 					</div>
-					<div className='text-xs text-muted mt-1'>{deal.client.phone}</div>
+					<div className='text-xs text-muted mt-1'>
+						{formatPhone(deal.client.phone)}
+					</div>
 				</Link>
 
 				<Link
@@ -37,9 +41,10 @@ export const DealDetailsParties = ({ deal }: DealDetailsPartiesProps) => {
 					<div className='text-sm font-semibold text-accent group-hover:underline'>
 						{deal.investor.name}
 					</div>
-					<div className='text-xs text-muted mt-1'>{deal.investor.type}</div>
+					<div className='text-xs text-muted mt-1'>
+						{INVESTOR_TYPE_MAP[deal.investor.type].label}
+					</div>
 				</Link>
-
 				<Link
 					to={routes.cars.details(deal.car.id)}
 					className='p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors group'

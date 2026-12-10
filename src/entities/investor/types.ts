@@ -1,5 +1,6 @@
 import type { DealStatus } from '@/entities/deal/types'
 import type { DocumentInfo } from '@/entities/document'
+import type { InvestorFormValues } from '@/entities/investor/schemas'
 
 export type InvestorType = 'INDIVIDUAL' | 'COMPANY' | 'BANK'
 
@@ -32,9 +33,16 @@ export interface InvestorDetails extends InvestorListItem {
 }
 
 export type CreateInvestorInput = Omit<
-	InvestorDetails,
-	'id' | 'createdAt' | 'updatedAt' | 'deals' | '_count'
->
+	InvestorFormValues,
+	'notes' | 'phone' | 'email' | 'contactPerson' | 'bankDetails' | 'comments'
+> & {
+	notes?: string[]
+	phone?: string
+	email?: string
+	contactPerson?: string
+	bankDetails?: string
+	comments?: string
+}
 
 export type UpdateInvestorInput = Partial<CreateInvestorInput>
 

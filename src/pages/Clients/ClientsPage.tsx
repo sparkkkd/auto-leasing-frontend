@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { Badge, Card, Pagination } from '@/components/ui'
+import { Badge, Button, Card, Pagination } from '@/components/ui'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { useClients } from '@/entities/client/hooks'
 import { ClientsCards } from '@/features/clients/ClientsCards'
 import { ClientsTable } from '@/features/clients/ClientsTable'
+import { ClientFormModal } from '@/features/clients/modal/ClientFormModal'
 import { useDebounce } from '@/shared/hooks'
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { cn } from '@/shared/utils'
@@ -14,8 +15,12 @@ const LIMIT = 15
 
 export const ClientsPage = () => {
 	const navigate = useNavigate()
+
+	const [isFormOpen, setIsFormOpen] = useState(false)
+
 	const [currentPage, setCurrentPage] = useState(1)
 	const [searchInput, setSearchInput] = useState('')
+
 	const isMobile = useMediaQuery('(max-width: 768px)')
 
 	const debouncedSearch = useDebounce(searchInput, 400)
@@ -68,6 +73,13 @@ export const ClientsPage = () => {
 				placeholder='Поиск по ФИО или телефону'
 			/>
 
+			<Button
+				className='mt-4 text-white text-sm'
+				onClick={() => setIsFormOpen(true)}
+			>
+				Новый клиент
+			</Button>
+
 			<Card padding='none' isClean={isMobile} className='mt-4'>
 				<ClientsTable
 					className='hidden md:table'
@@ -92,6 +104,11 @@ export const ClientsPage = () => {
 				totalItems={totalItems}
 				limit={LIMIT}
 				onPageChange={handlePageChange}
+			/>
+
+			<ClientFormModal
+				isOpen={isFormOpen}
+				onClose={() => setIsFormOpen(false)}
 			/>
 		</div>
 	)

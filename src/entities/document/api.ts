@@ -6,7 +6,6 @@ import type {
 	DocumentQueryParams,
 	DocumentsList,
 	ExpiringInsurance,
-	UpdateDocumentInput,
 } from './types'
 
 export const getDocumentsApi = (params?: DocumentQueryParams) =>
@@ -15,13 +14,15 @@ export const getDocumentsApi = (params?: DocumentQueryParams) =>
 export const getDocumentByIdApi = (id: string) =>
 	api.get<DocumentListItem>(`/documents/${id}`)
 
-export const uploadDocumentApi = (data: FormData) =>
-	api.post<DocumentListItem>('/documents/upload', data, {
+export const uploadDocumentApi = (formData: FormData) =>
+	api.post<DocumentListItem>('/documents/upload', formData, {
 		headers: { 'Content-Type': 'multipart/form-data' },
 	})
 
-export const updateDocumentApi = (id: string, data: UpdateDocumentInput) =>
-	api.patch<DocumentListItem>(`/documents/${id}`, data)
+export const updateDocumentApi = (id: string, formData: FormData) =>
+	api.patch<DocumentListItem>(`/documents/${id}`, formData, {
+		headers: { 'Content-Type': 'multipart/form-data' },
+	})
 
 export const deleteDocumentApi = (id: string) => api.delete(`/documents/${id}`)
 

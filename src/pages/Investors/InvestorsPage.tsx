@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { Badge, Card, Pagination, SearchInput } from '@/components/ui'
+import { Badge, Button, Card, Pagination, SearchInput } from '@/components/ui'
 import { useInvestors } from '@/entities/investor/hooks'
 
 import { useDebounce } from '@/shared/hooks'
@@ -11,11 +11,14 @@ import type { InvestorType } from '@/entities/investor'
 import { InvestorsCards } from '@/features/investors/InvestorsCards'
 import { InvestorsFilters } from '@/features/investors/InvestorsFilters'
 import { InvestorsTable } from '@/features/investors/InvestorsTable'
+import { InvestorFormModal } from '@/features/investors/modal/InvestorFormModal'
 
 const LIMIT = 15
 
 export const InvestorsPage = () => {
 	const navigate = useNavigate()
+
+	const [isFormOpen, setIsFormOpen] = useState(false)
 
 	const [selectedType, setSelectedType] = useState<InvestorType | undefined>()
 	const [currentPage, setCurrentPage] = useState(1)
@@ -83,6 +86,13 @@ export const InvestorsPage = () => {
 				onTypeChange={handleTypeChange}
 			/>
 
+			<Button
+				className='mt-4 text-white text-sm'
+				onClick={() => setIsFormOpen(true)}
+			>
+				Новый инвестор
+			</Button>
+
 			<Card padding='none' className='mt-4'>
 				<InvestorsTable
 					className='hidden md:table'
@@ -107,6 +117,11 @@ export const InvestorsPage = () => {
 				totalItems={totalItems}
 				limit={LIMIT}
 				onPageChange={handlePageChange}
+			/>
+
+			<InvestorFormModal
+				isOpen={isFormOpen}
+				onClose={() => setIsFormOpen(false)}
 			/>
 		</div>
 	)

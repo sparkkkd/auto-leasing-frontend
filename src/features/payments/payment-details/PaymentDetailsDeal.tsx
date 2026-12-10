@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 
 import { Card } from '@/components/ui'
+import { INVESTOR_TYPE_MAP } from '@/entities/investor'
 import type { PaymentDetails } from '@/entities/payment/types'
 import { routes } from '@/shared/routes'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatPhone } from '@/shared/utils'
 
 interface PaymentDetailsDealProps {
 	payment: PaymentDetails
@@ -34,7 +35,9 @@ export const PaymentDetailsDeal = ({ payment }: PaymentDetailsDealProps) => {
 					<div className='text-sm font-semibold text-accent group-hover:underline'>
 						{clientName}
 					</div>
-					<div className='text-xs text-muted mt-1'>{deal.client.phone}</div>
+					<div className='text-xs text-muted mt-1'>
+						{formatPhone(deal.client.phone)}
+					</div>
 				</Link>
 
 				<Link
@@ -47,7 +50,9 @@ export const PaymentDetailsDeal = ({ payment }: PaymentDetailsDealProps) => {
 					<div className='text-sm font-semibold text-accent group-hover:underline'>
 						{deal.investor.name}
 					</div>
-					<div className='text-xs text-muted mt-1'>{deal.investor.type}</div>
+					<div className='text-xs text-muted mt-1'>
+						{INVESTOR_TYPE_MAP[deal.investor.type].label}
+					</div>
 				</Link>
 
 				<Link

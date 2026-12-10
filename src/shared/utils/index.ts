@@ -1,3 +1,6 @@
 export * from './cn'
 export * from './format'
+export * from './formInputClass'
+export * from './inputMasks'
 export * from './isIsoDateString'
+export * from './normalizeNotes'

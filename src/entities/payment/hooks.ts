@@ -5,6 +5,7 @@ import {
 	useQueryClient,
 } from '@tanstack/react-query'
 
+import { cleanEmptyStrings, normalizeNotes } from '@/shared/utils'
 import {
 	createPaymentApi,
 	deletePaymentApi,
@@ -13,11 +14,17 @@ import {
 	updatePaymentApi,
 } from './api'
 
-import type {
-	CreatePaymentInput,
-	PaymentQueryParams,
-	UpdatePaymentInput,
-} from './types'
+import type { PaymentFormValues } from '@/entities/payment/schemas'
+import type { CreatePaymentInput, PaymentQueryParams } from './types'
+
+const formValuesToPayload = (values: PaymentFormValues): CreatePaymentInput => {
+	const cleaned = cleanEmptyStrings(values, ['comments', 'notes'])
+	return {
+		...cleaned,
+		amount: Number(values.amount),
+		notes: normalizeNotes(values.notes),
+	} as CreatePaymentInput
+}
 
 export const usePayments = (params?: PaymentQueryParams) => {
 	return useQuery({
@@ -37,38 +44,33 @@ export const usePaymentById = (id: string) => {
 
 export const useCreatePayment = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: (data: CreatePaymentInput) => createPaymentApi(data),
+		mutationFn: (values: PaymentFormValues) =>
+			createPaymentApi(formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ['payments'] })
-			queryClient.invalidateQueries({ queryKey: ['deals'] })
 		},
 	})
 }
 
 export const useUpdatePayment = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: ({ id, data }: { id: string; data: UpdatePaymentInput }) =>
-			updatePaymentApi(id, data),
+		mutationFn: ({ id, values }: { id: string; values: PaymentFormValues }) =>
+			updatePaymentApi(id, formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: (_, { id }) => {
 			queryClient.invalidateQueries({ queryKey: ['payments'] })
 			queryClient.invalidateQueries({ queryKey: ['payment', id] })
-			queryClient.invalidateQueries({ queryKey: ['deals'] })
 		},
 	})
 }
 
 export const useDeletePayment = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: deletePaymentApi,
+		mutationFn: (id: string) => deletePaymentApi(id).then((res) => res.data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ['payments'] })
-			queryClient.invalidateQueries({ queryKey: ['deals'] })
 		},
 	})
 }

@@ -1,3 +1,4 @@
+import type { ClientFormValues } from '@/entities/client/schemas'
 import type { DealStatus } from '@/entities/deal/types'
 import type { DocumentInfo } from '@/entities/document'
 
@@ -51,11 +52,16 @@ export interface ClientDetails extends ClientListItem {
 }
 
 export type CreateClientInput = Omit<
-	ClientDetails,
-	'id' | 'createdAt' | 'updatedAt' | 'deals' | 'cars' | '_count'
->
+	ClientFormValues,
+	'notes' | 'middleName' | 'email' | 'comments'
+> & {
+	notes: string[]
+	middleName?: string
+	email?: string
+	comments?: string
+}
 
-export type UpdateClientInput = Partial<CreateClientInput>
+export type UpdateClientInput = CreateClientInput
 
 export type PaymentStatus = 'paid' | 'pending' | 'overdue'
 

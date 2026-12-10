@@ -6,6 +6,11 @@ import {
 } from '@tanstack/react-query'
 
 import {
+	cleanEmptyStrings,
+	formatDateForApi,
+	normalizeNotes,
+} from '@/shared/utils'
+import {
 	createDealApi,
 	deleteDealApi,
 	getDealByIdApi,
@@ -14,7 +19,58 @@ import {
 	updateDealApi,
 } from './api'
 
-import type { DealQueryParams, UpdateDealInput } from './types'
+import type { DealFormValues } from '@/entities/deal/schemas'
+import type { CreateDealInput, DealQueryParams, UpdateDealInput } from './types'
+
+const formValuesToCreatePayload = (values: DealFormValues): CreateDealInput => {
+	const cleaned = cleanEmptyStrings(values, [
+		'contractScanId',
+		'investorContractScanId',
+		'comments',
+		'notes',
+		'status',
+	])
+
+	return {
+		...cleaned,
+		startDate: formatDateForApi(values.startDate),
+		endDate: formatDateForApi(values.endDate),
+		term: Number(values.term),
+		firstPayment: Number(values.firstPayment),
+		monthlyPayment: Number(values.monthlyPayment),
+		finalCarPrice: Number(values.finalCarPrice),
+		clientTotalAmount: Number(values.clientTotalAmount),
+		investorTotalAmount: Number(values.investorTotalAmount),
+		notes: normalizeNotes(values.notes),
+	} as CreateDealInput
+}
+
+const formValuesToUpdatePayload = (values: DealFormValues): UpdateDealInput => {
+	const cleaned = cleanEmptyStrings(values, [
+		'contractScanId',
+		'investorContractScanId',
+		'comments',
+		'notes',
+		'status',
+	])
+
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	const { clientId, carId, investorId, ...rest } = cleaned
+
+	return {
+		...rest,
+		contractNumber: values.contractNumber,
+		startDate: formatDateForApi(values.startDate),
+		endDate: formatDateForApi(values.endDate),
+		term: Number(values.term),
+		firstPayment: Number(values.firstPayment),
+		monthlyPayment: Number(values.monthlyPayment),
+		finalCarPrice: Number(values.finalCarPrice),
+		clientTotalAmount: Number(values.clientTotalAmount),
+		investorTotalAmount: Number(values.investorTotalAmount),
+		notes: normalizeNotes(values.notes),
+	} as UpdateDealInput
+}
 
 export const useDeals = (params?: DealQueryParams) => {
 	return useQuery({
@@ -34,41 +90,35 @@ export const useDealById = (id: string) => {
 
 export const useCreateDeal = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: createDealApi,
+		mutationFn: (values: DealFormValues) =>
+			createDealApi(formValuesToCreatePayload(values)).then((res) => res.data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ['deals'] })
-			queryClient.invalidateQueries({ queryKey: ['cars'] })
-			queryClient.invalidateQueries({ queryKey: ['clients'] })
 		},
 	})
 }
 
 export const useUpdateDeal = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: ({ id, data }: { id: string; data: UpdateDealInput }) =>
-			updateDealApi(id, data),
+		mutationFn: ({ id, values }: { id: string; values: DealFormValues }) =>
+			updateDealApi(id, formValuesToUpdatePayload(values)).then(
+				(res) => res.data,
+			),
 		onSuccess: (_, { id }) => {
 			queryClient.invalidateQueries({ queryKey: ['deals'] })
 			queryClient.invalidateQueries({ queryKey: ['deal', id] })
-			queryClient.invalidateQueries({ queryKey: ['cars'] })
-			queryClient.invalidateQueries({ queryKey: ['clients'] })
 		},
 	})
 }
 
 export const useDeleteDeal = () => {
 	const queryClient = useQueryClient()
-
 	return useMutation({
-		mutationFn: deleteDealApi,
+		mutationFn: (id: string) => deleteDealApi(id).then((res) => res.data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ['deals'] })
-			queryClient.invalidateQueries({ queryKey: ['cars'] })
-			queryClient.invalidateQueries({ queryKey: ['client'] })
 		},
 	})
 }

@@ -1,0 +1,213 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useEffect } from 'react'
+import { useForm, useWatch } from 'react-hook-form'
+import toast from 'react-hot-toast'
+
+import { useCars } from '@/entities/car/hooks'
+import { useCreateExpense, useUpdateExpense } from '@/entities/expense/hooks'
+import {
+	expenseFormSchema,
+	type ExpenseFormValues,
+} from '@/entities/expense/schemas'
+import { cn, formInputClass } from '@/shared/utils'
+
+import { Button, FormField, Modal } from '@/components/ui'
+import { EXPENSE_TYPE_OPTIONS } from '@/entities/expense'
+import type { ExpenseDetails } from '@/entities/expense/types'
+import { getApiErrorMessage } from '@/shared/api/api-error'
+
+interface ExpenseFormModalProps {
+	isOpen: boolean
+	onClose: () => void
+	expense?: ExpenseDetails | null
+}
+
+export const ExpenseFormModal = ({
+	isOpen,
+	onClose,
+	expense,
+}: ExpenseFormModalProps) => {
+	const isEdit = !!expense
+	const title = isEdit ? 'Редактировать расход' : 'Новый расход'
+
+	const createMutation = useCreateExpense()
+	const updateMutation = useUpdateExpense()
+
+	const { data: carsData } = useCars({ limit: 1000 })
+	const cars = carsData?.data ?? []
+
+	const form = useForm<ExpenseFormValues>({
+		resolver: zodResolver(expenseFormSchema),
+		defaultValues: {
+			type: 'OTHER',
+			amount: '',
+			carId: '',
+			comments: '',
+			notes: '',
+		},
+	})
+
+	const typeValue = useWatch({ control: form.control, name: 'type' })
+
+	useEffect(() => {
+		if (!isOpen) return
+
+		if (expense) {
+			form.reset({
+				type: expense.type,
+				amount: String(expense.amount),
+				carId: expense.car?.id || '',
+				comments: expense.comments || '',
+				notes: (expense.notes || []).join('\n'),
+			})
+		} else {
+			form.reset({
+				type: 'OTHER',
+				amount: '',
+				carId: '',
+				comments: '',
+				notes: '',
+			})
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isOpen, expense])
+
+	const isSubmitting = createMutation.isPending || updateMutation.isPending
+
+	const onSubmit = async (values: ExpenseFormValues) => {
+		const promise =
+			isEdit && expense
+				? updateMutation.mutateAsync({ id: expense.id, values })
+				: createMutation.mutateAsync(values)
+
+		toast.promise(
+			promise,
+			{
+				loading: 'Сохранение...',
+				success: isEdit ? 'Расход обновлён' : 'Расход создан',
+				error: (err) => getApiErrorMessage(err) || 'Ошибка сохранения',
+			},
+			{ position: 'top-center' },
+		)
+
+		promise.then(() => onClose()).catch(() => {})
+	}
+
+	return (
+		<Modal isOpen={isOpen} onClose={onClose} title={title} size='2xl'>
+			<form
+				onSubmit={form.handleSubmit(onSubmit)}
+				noValidate
+				className='space-y-4'
+			>
+				<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+					<FormField
+						label='Тип расхода'
+						required
+						error={form.formState.errors.type?.message}
+					>
+						<select
+							{...form.register('type')}
+							className={formInputClass(!!form.formState.errors.type)}
+						>
+							{EXPENSE_TYPE_OPTIONS.map(({ label, value }) => (
+								<option key={value} value={value}>
+									{label}
+								</option>
+							))}
+						</select>
+					</FormField>
+
+					<FormField
+						label='Сумма'
+						required
+						error={form.formState.errors.amount?.message}
+					>
+						<input
+							type='number'
+							{...form.register('amount')}
+							className={formInputClass(!!form.formState.errors.amount)}
+							placeholder='50000'
+							min={0.01}
+							step={0.01}
+						/>
+					</FormField>
+				</div>
+
+				{typeValue === 'CAR' && (
+					<FormField
+						label='Машина'
+						required
+						error={form.formState.errors.carId?.message}
+					>
+						<select
+							{...form.register('carId')}
+							className={formInputClass(!!form.formState.errors.carId)}
+						>
+							<option value=''>Выберите машину</option>
+							{cars.map((car) => (
+								<option key={car.id} value={car.id}>
+									{car.make} {car.model} {car.licensePlate || ''}
+								</option>
+							))}
+						</select>
+					</FormField>
+				)}
+
+				<FormField
+					label='Комментарий'
+					error={form.formState.errors.comments?.message}
+				>
+					<textarea
+						{...form.register('comments')}
+						rows={3}
+						className={cn(
+							formInputClass(!!form.formState.errors.comments),
+							'resize-none',
+						)}
+						placeholder='Дополнительная информация'
+					/>
+				</FormField>
+
+				<FormField
+					label='Заметки'
+					hint='Каждая строка — отдельная заметка'
+					error={form.formState.errors.notes?.message}
+				>
+					<textarea
+						{...form.register('notes')}
+						rows={4}
+						className={cn(
+							formInputClass(!!form.formState.errors.notes),
+							'resize-none font-mono text-sm',
+						)}
+						placeholder='Заметка 1&#10;Заметка 2'
+					/>
+				</FormField>
+
+				<div className='flex items-center justify-end gap-2 pt-4 border-t border-edge'>
+					<Button
+						className='text-sm'
+						type='button'
+						variant='outline'
+						onClick={onClose}
+						disabled={isSubmitting}
+					>
+						Отмена
+					</Button>
+					<Button
+						className='text-sm text-wash'
+						type='submit'
+						disabled={isSubmitting}
+					>
+						{isSubmitting
+							? 'Сохранение...'
+							: isEdit
+								? 'Сохранить изменения'
+								: 'Создать расход'}
+					</Button>
+				</div>
+			</form>
+		</Modal>
+	)
+}

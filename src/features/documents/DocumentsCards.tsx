@@ -5,11 +5,11 @@ import { cn, formatDate, formatFileSize, formatFullName } from '@/shared/utils'
 
 import { Badge, BaseSkeleton, Card } from '@/components/ui'
 
-import type { DocumentListItem } from '@/entities/document/types'
+import type { DocumentsList } from '@/entities/document/types'
 
 interface DocumentsCardsProps {
 	className?: string
-	documents: DocumentListItem[]
+	documents: DocumentsList[]
 	isLoading: boolean
 	isFetching: boolean
 	onClick: (id: string) => void
@@ -56,7 +56,7 @@ export const DocumentsCards = ({
 }
 
 interface DocumentCardProps {
-	doc: DocumentListItem
+	doc: DocumentsList
 	onClick: (id: string) => void
 	isFetching: boolean
 }
