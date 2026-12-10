@@ -1,10 +1,12 @@
 interface EditIconProps {
 	color?: string
+	className?: string
 }
 
-export const EditIcon = ({ color = '#375F83' }: EditIconProps) => {
+export const EditIcon = ({ color, className }: EditIconProps) => {
 	return (
 		<svg
+			className={className}
 			width='16'
 			height='16'
 			viewBox='0 0 16 16'
@@ -16,14 +18,14 @@ export const EditIcon = ({ color = '#375F83' }: EditIconProps) => {
 				strokeWidth='1.13333'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M10 3.33334L12.6667 6.00001'
 				strokeWidth='1.13333'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color}
+				stroke={color || 'currentColor'}
 			/>
 		</svg>
 	)

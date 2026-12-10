@@ -12,7 +12,7 @@ export const WelcomeBanner = ({ className }: WelcomeBannerProps) => {
 	return (
 		<div
 			className={cn(
-				'py-4 px-3 relative w-full flex flex-col gap-y-1 bg-panel text-white overflow-hidden rounded-lg',
+				'py-4 px-3 relative w-full flex flex-col gap-y-1 bg-white overflow-hidden rounded-lg shadow-soft',
 				'lg:py-8 lg:px-7 lg:gap-y-1.5 lg:rounded-xl',
 				className,
 			)}

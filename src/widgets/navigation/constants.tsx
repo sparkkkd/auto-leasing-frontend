@@ -31,5 +31,5 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
 ]
 
 export const ADMIN_NAV_ITEMS: NavItem[] = [
-	{ label: 'Сотрудники', path: routes.users, icon: <UsersIcon /> },
+	{ label: 'Сотрудники', path: routes.employees, icon: <UsersIcon /> },
 ]

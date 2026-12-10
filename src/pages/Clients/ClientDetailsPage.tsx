@@ -14,6 +14,7 @@ import { ClientDetailsHeader } from '@/features/clients/client-details/ClientDet
 import { ClientDetailsInfo } from '@/features/clients/client-details/ClientDetailsInfo'
 import { ClientDetailsPaymentSchedule } from '@/features/clients/client-details/ClientDetailsPaymentSchedule'
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
+import { useBreadcrumbs } from '@/shared/hooks'
 
 export const ClientDetailsPage = () => {
 	const navigate = useNavigate()
@@ -23,6 +24,12 @@ export const ClientDetailsPage = () => {
 	const { data: client, isLoading: isLoadingClient } = useClientById(id || '')
 	const { data: scheduleData, isLoading: isLoadingSchedule } =
 		useClientPaymentSchedule(id || '')
+
+	useBreadcrumbs([
+		'Рабочее пространство',
+		'Клиенты',
+		client ? `${client.lastName} ${client.firstName}` : '',
+	])
 
 	if (isLoadingClient || !client) {
 		return (

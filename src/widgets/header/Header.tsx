@@ -1,14 +1,16 @@
+import { useState } from 'react'
+
+import { USER_ROLE_MAP, type UserRole } from '@/entities/user'
+import { useAuth } from '@/features/auth/useAuth'
+import { cn } from '@/shared/utils'
+
 import arrowDown from '@/assets/arrow-down.svg'
 import calendarIcon from '@/assets/calendar.svg'
 import nextIcon from '@/assets/nexti-icon.svg'
-import { Badge } from '@/components/ui'
-import { BurgerButton } from '@/components/ui/BurgerButton'
-import { USER_ROLE_MAP, type UserRole } from '@/entities/user'
-import { useAuth } from '@/features/auth/useAuth'
-
-import { cn } from '@/shared/utils'
+import { Badge, BurgerButton } from '@/components/ui'
+import { useBreadcrumbsStore } from '@/store/breadcrumbsStore'
 import { MobileMenu } from '@/widgets/navigation'
-import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 interface headerProps {
 	className?: string
@@ -17,10 +19,21 @@ interface headerProps {
 export const Header = ({ className }: headerProps) => {
 	const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
 
+	const { breadcrumbs } = useBreadcrumbsStore()
+
 	const { user } = useAuth()
 
 	const userName = user?.name || 'Пользователь'
 	const userRole = user?.role || (USER_ROLE_MAP.VIEWER.label as UserRole)
+
+	const formattedDate = new Intl.DateTimeFormat('ru-RU', {
+		weekday: 'long',
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+	})
+		.format(new Date())
+		.replace(/^./, (str) => str.toUpperCase())
 
 	return (
 		<header className={cn('lg:pl-[206px]')}>
@@ -42,18 +55,40 @@ export const Header = ({ className }: headerProps) => {
 					className,
 				)}
 			>
-				<div className='flex gap-x-2 items-center'>
-					<span>Рабочее пространство</span>
-					<img src={nextIcon} alt='>' />
-					<span>Дашборд</span>
-				</div>
+				{/* Breadcrumbs */}
+				<nav className='flex gap-x-2 items-center text-sm'>
+					{breadcrumbs.map((crumb, index) => {
+						const isLast = index === breadcrumbs.length - 1
+
+						return (
+							<span key={index} className='flex items-center gap-x-2'>
+								{index > 0 && (
+									<img src={nextIcon} alt='>' className='w-4 h-4 opacity-60' />
+								)}
+
+								{!isLast && crumb.path ? (
+									<Link
+										to={crumb.path}
+										className='text-muted hover:text-ink transition-colors'
+									>
+										{crumb.label}
+									</Link>
+								) : (
+									<span className='text-ink font-medium'>{crumb.label}</span>
+								)}
+							</span>
+						)
+					})}
+				</nav>
+
 				<div className='ml-auto flex items-center gap-x-5 relative'>
+					{/* Calendar */}
 					<div className='flex items-center gap-x-2'>
 						<div>
 							<img src={calendarIcon} alt='calendar' />
 						</div>
 						<div className='text-muted text-xs font-medium'>
-							Суббота, 28 ноября 2026
+							{formattedDate}
 						</div>
 					</div>
 

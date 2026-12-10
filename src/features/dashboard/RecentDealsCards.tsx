@@ -45,7 +45,7 @@ const DealCard = ({ deal }: { deal: RecentDeal }) => {
 
 	return (
 		<Card
-			className='p-4 border-b border-edge last:border-b-0 hover:bg-wash/50 active:bg-wash transition-colors cursor-pointer'
+			className='p-4 hover:bg-wash/50 active:bg-wash transition-colors cursor-pointer'
 			onClick={() => navigate(routes.deals.details(deal.id))}
 		>
 			<div className='flex items-start justify-between'>

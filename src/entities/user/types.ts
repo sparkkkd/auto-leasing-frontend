@@ -10,11 +10,6 @@ export interface User {
 	updatedAt: string
 }
 
-export interface UsersListResponse {
-	users: User[]
-	total: number
-}
-
 export type CreateUserInput = {
 	email: string
 	password: string
@@ -27,7 +22,6 @@ export type UpdateUserInput = {
 	password?: string
 	name?: string
 	role?: UserRole
-	isActive?: boolean
 }
 
 export interface AuthResponse {
@@ -38,4 +32,17 @@ export interface AuthResponse {
 export interface LoginRequest {
 	email: string
 	password: string
+}
+
+export type UserFormValues = {
+	email: string
+	password: string
+	name: string
+	role: UserRole
+}
+
+export interface UserQueryParams {
+	page?: number
+	limit?: number
+	search?: string
 }

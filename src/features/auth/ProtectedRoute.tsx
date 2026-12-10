@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Navigate, Outlet } from 'react-router-dom'
 
-import { Spinner } from '@/components/ui'
 import { refreshApi } from '@/entities/user/api'
 import { useAuth } from '@/features/auth/useAuth'
+import { routes } from '@/shared/routes'
+
+import { Spinner } from '@/components/ui'
 
 export const ProtectedRoute = () => {
 	const { isAuthenticated, setAuth, logout } = useAuth()
-	const [isLoading, setIsLoading] = useState<boolean>(!isAuthenticated)
+
+	const [isCheckingAuth, setIsCheckingAuth] = useState(!isAuthenticated)
 
 	useEffect(() => {
 		if (isAuthenticated) {
@@ -21,14 +24,14 @@ export const ProtectedRoute = () => {
 			} catch {
 				logout()
 			} finally {
-				setIsLoading(false)
+				setIsCheckingAuth(false)
 			}
 		}
 
 		restoreSession()
 	}, [isAuthenticated, setAuth, logout])
 
-	if (isLoading) {
+	if (isCheckingAuth) {
 		return (
 			<div className='min-h-screen flex items-center justify-center'>
 				<Spinner size='lg' />
@@ -37,7 +40,7 @@ export const ProtectedRoute = () => {
 	}
 
 	if (!isAuthenticated) {
-		return <Navigate to='/login' replace />
+		return <Navigate to={routes.login} replace />
 	}
 
 	return <Outlet />

@@ -1,3 +1,4 @@
+export * from './useBreadcrumbs'
 export * from './useClipboard'
 export * from './useConfirmDialog'
 export * from './useDebounce'

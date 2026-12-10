@@ -8,7 +8,7 @@ import { routes } from '@/shared/routes'
 import { formatDate, formatFileSize, formatFullName } from '@/shared/utils'
 
 import { getApiErrorMessage } from '@/shared/api/api-error'
-import { useConfirmDialog } from '@/shared/hooks'
+import { useBreadcrumbs, useConfirmDialog } from '@/shared/hooks'
 
 import {
 	BackButton,
@@ -33,6 +33,12 @@ export const DocumentDetailsPage = () => {
 	const deleteMutation = useDeleteDocument()
 
 	const confirmDialog = useConfirmDialog()
+
+	useBreadcrumbs([
+		'Рабочее пространство',
+		'Документы',
+		document ? `${document.originalName}` : '',
+	])
 
 	if (isLoading) {
 		return (

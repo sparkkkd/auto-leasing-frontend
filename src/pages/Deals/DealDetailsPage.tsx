@@ -13,6 +13,7 @@ import { DealDetailsParties } from '@/features/deals/deals-details/DealDetailsPa
 import { DealDetailsPayments } from '@/features/deals/deals-details/DealDetailsPayments'
 import { DealDetailsPaymentSchedule } from '@/features/deals/deals-details/DealDetailsPaymentSchedule'
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
+import { useBreadcrumbs } from '@/shared/hooks'
 
 export const DealDetailsPage = () => {
 	const navigate = useNavigate()
@@ -26,6 +27,12 @@ export const DealDetailsPage = () => {
 	const dealSchedule = scheduleData?.schedules.find(
 		(s) => s.dealId === deal!.id,
 	)
+
+	useBreadcrumbs([
+		'Рабочее пространство',
+		'Сделки',
+		deal ? `${deal.contractNumber}` : '',
+	])
 
 	if (isLoading || !deal) {
 		return (

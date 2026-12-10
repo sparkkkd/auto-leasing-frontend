@@ -1,6 +1,7 @@
 import { cn } from '@/shared/utils'
 import { Outlet } from 'react-router-dom'
 
+import { useBreadcrumbs } from '@/shared/hooks'
 import { BottomNav, Sidebar } from '@/widgets/navigation'
 import { Header } from './header'
 
@@ -9,6 +10,8 @@ interface MainLayoutProps {
 }
 
 export const MainLayout = ({ className }: MainLayoutProps) => {
+	useBreadcrumbs()
+
 	return (
 		<div className={cn('flex min-h-screen', className)}>
 			<Sidebar className='hidden lg:flex fixed top-0 left-0' />

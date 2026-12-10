@@ -45,5 +45,5 @@ export const routes = {
 
 	overdue: '/overdue',
 
-	users: '/users',
+	employees: '/employees',
 } as const

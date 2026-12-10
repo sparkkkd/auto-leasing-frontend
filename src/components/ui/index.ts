@@ -1,6 +1,7 @@
 export { BackButton } from './BackButton'
 export { Badge, type BadgeVariant } from './Badge'
 export { BaseSkeleton } from './BaseSkeleton'
+export { BurgerButton } from './BurgerButton'
 export { Button } from './Button'
 export { Card } from './Card'
 export { ConfirmDialog } from './ConfirmDialog'

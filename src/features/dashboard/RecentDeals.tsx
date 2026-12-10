@@ -1,14 +1,15 @@
+import { Link } from 'react-router-dom'
+
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
+import { routes } from '@/shared/routes'
+import { cn } from '@/shared/utils'
+
 import { Badge, Card } from '@/components/ui'
 import { BaseSkeleton } from '@/components/ui/BaseSkeleton'
 import { useRecentDeals } from '@/entities/dashboard'
 import { RecentDealsCards } from '@/features/dashboard/RecentDealsCards'
 import { RecentDealsTable } from '@/features/dashboard/RecentDealsTable'
-import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { ArrowIcon } from '@/shared/icons/ArrowIcon'
-import { routes } from '@/shared/routes'
-import { cn } from '@/shared/utils'
-import { Link } from 'react-router-dom'
-
 interface RecentDealsTableProps {
 	className?: string
 }

@@ -1,19 +1,23 @@
 import { useNavigate, useParams } from 'react-router-dom'
 
-import { BackButton } from '@/components/ui/BackButton'
-import { BaseSkeleton } from '@/components/ui/BaseSkeleton'
 import { useAuditLogById } from '@/entities/audit-log/hooks'
 import { getChangedFields } from '@/entities/audit-log/lib/getChangeFields'
-import { AuditLogChanges } from '@/features/audit-log/AuditLogChanges'
-import { AuditLogHeader } from '@/features/audit-log/AuditLogHeader'
+import { useBreadcrumbs } from '@/shared/hooks'
 import { routes } from '@/shared/routes'
 import { cn } from '@/shared/utils'
+
+import { BackButton } from '@/components/ui/BackButton'
+import { BaseSkeleton } from '@/components/ui/BaseSkeleton'
+import { AuditLogChanges } from '@/features/audit-log/AuditLogChanges'
+import { AuditLogHeader } from '@/features/audit-log/AuditLogHeader'
 
 export const AuditLogDetailsPage = () => {
 	const { id } = useParams<{ id: string }>()
 	const navigate = useNavigate()
 
 	const { data: log, isLoading, isError } = useAuditLogById(id || '')
+
+	useBreadcrumbs(['Рабочее пространство', 'Журнал', 'Детали журнала'])
 
 	if (isLoading) {
 		return (

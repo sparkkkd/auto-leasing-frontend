@@ -65,7 +65,7 @@ const DealRow = ({ deal }: DealRowProps) => {
 
 	return (
 		<tr
-			className='border-b border-edge last:border-b-0 hover:bg-wash/50 transition-colors cursor-pointer'
+			className='border-b border-edge/50 last:border-b-0 hover:bg-wash/50 transition-colors cursor-pointer'
 			onClick={() => navigate(routes.deals.details(deal.id))}
 		>
 			<td className='py-3 px-4'>

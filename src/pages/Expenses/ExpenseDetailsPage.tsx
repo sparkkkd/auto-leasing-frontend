@@ -8,7 +8,7 @@ import { routes } from '@/shared/routes'
 import { formatCurrency, formatDate } from '@/shared/utils'
 
 import { getApiErrorMessage } from '@/shared/api/api-error'
-import { useConfirmDialog } from '@/shared/hooks'
+import { useBreadcrumbs, useConfirmDialog } from '@/shared/hooks'
 
 import { Badge, Button, Card, ConfirmDialog, Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
@@ -25,6 +25,8 @@ export const ExpenseDetailsPage = () => {
 	const deleteMutation = useDeleteExpense()
 
 	const confirmDialog = useConfirmDialog()
+
+	useBreadcrumbs(['Рабочее пространство', 'Расходы', 'Детали расхода'])
 
 	if (isLoading) {
 		return (

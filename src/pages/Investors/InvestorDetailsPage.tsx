@@ -9,12 +9,19 @@ import { DocumentsSection } from '@/features/documents/DocumentsSection'
 import { InvestorDetailsDeals } from '@/features/investors/investor-details/InvestorDetailsDeals'
 import { InvestorDetailsHeader } from '@/features/investors/investor-details/InvestorDetailsHeader'
 import { InvestorDetailsInfo } from '@/features/investors/investor-details/InvestorDetailsInfo'
+import { useBreadcrumbs } from '@/shared/hooks'
 
 export const InvestorDetailsPage = () => {
 	const navigate = useNavigate()
 
 	const { id } = useParams<{ id: string }>()
 	const { data: investor, isLoading } = useInvestorById(id || '')
+
+	useBreadcrumbs([
+		'Рабочее пространство',
+		'Инвесторы',
+		investor ? `${investor.name}` : '',
+	])
 
 	if (isLoading || !investor) {
 		return (

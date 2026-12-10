@@ -10,8 +10,8 @@ export const DEAL_STATUS_MAP: Record<DealStatus, StatusMeta> = {
 	DRAFT: { label: 'Черновик', variant: 'default' },
 	ACTIVE: { label: 'Активна', variant: 'success' },
 	COMPLETED: { label: 'Завершена', variant: 'info' },
-	CANCELLED: { label: 'Отменена', variant: 'danger' },
-	TERMINATED: { label: 'Расторгнута', variant: 'warning' },
+	CANCELLED: { label: 'Отменена', variant: 'warning' },
+	TERMINATED: { label: 'Расторгнута', variant: 'danger' },
 }
 
 /** Select options */

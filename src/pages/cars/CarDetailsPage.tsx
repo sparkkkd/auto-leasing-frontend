@@ -10,12 +10,19 @@ import { CarDetailsDeals } from '@/features/cars/car-details/CarDetailsDeals'
 import { CarDetailsHeader } from '@/features/cars/car-details/CarDetailsHeader'
 import { CarDetailsInfo } from '@/features/cars/car-details/CarDetailsInfo'
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
+import { useBreadcrumbs } from '@/shared/hooks'
 
 export const CarDetailsPage = () => {
 	const navigate = useNavigate()
 
 	const { id } = useParams<{ id: string }>()
 	const { data: car, isLoading } = useCarById(id || '')
+
+	useBreadcrumbs([
+		'Рабочее пространство',
+		'Автомобили',
+		car ? `${car.make} ${car.model} ${car.year}` : '',
+	])
 
 	if (isLoading || !car) {
 		return (

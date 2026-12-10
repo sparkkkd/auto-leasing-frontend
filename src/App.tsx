@@ -18,6 +18,7 @@ import { DealDetailsPage } from '@/pages/Deals/DealDetailsPage'
 import { DealsPage } from '@/pages/Deals/DealsPage'
 import { DocumentDetailsPage } from '@/pages/Documents/DocumentDetailsPage'
 import { DocumentsPage } from '@/pages/Documents/DocumentsPage'
+import { EmployeesPage } from '@/pages/Employees/EmployeesPage'
 import { ExpenseDetailsPage } from '@/pages/Expenses/ExpenseDetailsPage'
 import { ExpensesPage } from '@/pages/Expenses/ExpensesPage'
 import { InvestorDetailsPage } from '@/pages/Investors/InvestorDetailsPage'
@@ -65,6 +66,8 @@ function App() {
 
 						<Route path={routes.expenses.list} element={<ExpensesPage />} />
 						<Route path='/expenses/:id' element={<ExpenseDetailsPage />} />
+
+						<Route path={routes.employees} element={<EmployeesPage />} />
 					</Route>
 				</Route>
 
@@ -76,7 +79,7 @@ function App() {
 			</Routes>
 
 			<Toaster
-				position='bottom-right'
+				position='top-center'
 				toastOptions={{
 					duration: 3000,
 					style: {

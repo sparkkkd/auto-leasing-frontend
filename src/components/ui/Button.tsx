@@ -3,7 +3,15 @@ import { type ButtonHTMLAttributes, forwardRef } from 'react'
 
 import { Spinner } from '@/components/ui/Spinner'
 
-type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'outline'
+type ButtonVariant =
+	| 'primary'
+	| 'secondary'
+	| 'warning'
+	| 'danger'
+	| 'ghost'
+	| 'outline'
+	| 'success'
+
 type ButtonSize = 'sm' | 'md' | 'lg'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -15,11 +23,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-	primary: 'bg-accent text-dark hover:opacity-90',
-	secondary: 'bg-white text-dark hover:bg-gray-200',
+	primary: 'bg-accent text-white hover:opacity-90',
+	secondary: 'bg-white text-ink hover:bg-gray-200',
 	danger: 'bg-red text-red-bg hover:opacity-90',
+	warning: 'bg-red-100 text-red hover:bg-red-200',
 	ghost: 'bg-transparent text-white hover:bg-white/10',
 	outline: 'bg-transparent border border-edge hover:bg-edge',
+	success: 'bg-green-bg text-green hover:bg-green-200',
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -51,6 +61,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 					'inline-flex items-center justify-center gap-2',
 					'font-semibold rounded-lg cursor-pointer',
 					'transition duration-200',
+					'hover:scale-[99.5%]',
 					'disabled:opacity-50 disabled:cursor-not-allowed',
 					variantStyles[variant],
 					sizeStyles[size],

@@ -7,6 +7,7 @@ import { DocumentsSection } from '@/features/documents/DocumentsSection'
 import { PaymentDetailsDeal } from '@/features/payments/payment-details/PaymentDetailsDeal'
 import { PaymentDetailsHeader } from '@/features/payments/payment-details/PaymentDetailsHeader'
 import { PaymentDetailsInfo } from '@/features/payments/payment-details/PaymentDetailsInfo'
+import { useBreadcrumbs } from '@/shared/hooks'
 import { routes } from '@/shared/routes'
 
 export const PaymentDetailsPage = () => {
@@ -14,6 +15,8 @@ export const PaymentDetailsPage = () => {
 
 	const { id } = useParams<{ id: string }>()
 	const { data: payment, isLoading } = usePaymentById(id || '')
+
+	useBreadcrumbs(['Рабочее пространство', 'Платежи', `Детали платежа`])
 
 	if (isLoading || !payment) {
 		return (
