@@ -5,6 +5,7 @@ import {
 	useQueryClient,
 } from '@tanstack/react-query'
 
+import { queryKeys } from '@/shared/lib/queryKeys'
 import { cleanEmptyStrings, normalizeNotes } from '@/shared/utils'
 import {
 	createPaymentApi,
@@ -28,7 +29,7 @@ const formValuesToPayload = (values: PaymentFormValues): CreatePaymentInput => {
 
 export const usePayments = (params?: PaymentQueryParams) => {
 	return useQuery({
-		queryKey: ['payments', params],
+		queryKey: queryKeys.payments.list(params),
 		queryFn: () => getPaymentsApi(params).then((res) => res.data),
 		placeholderData: keepPreviousData,
 	})
@@ -36,7 +37,7 @@ export const usePayments = (params?: PaymentQueryParams) => {
 
 export const usePaymentById = (id: string) => {
 	return useQuery({
-		queryKey: ['payment', id],
+		queryKey: queryKeys.payments.detail(id),
 		queryFn: () => getPaymentByIdApi(id).then((res) => res.data),
 		enabled: !!id,
 	})
@@ -48,7 +49,8 @@ export const useCreatePayment = () => {
 		mutationFn: (values: PaymentFormValues) =>
 			createPaymentApi(formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['payments'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.payments.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -59,8 +61,9 @@ export const useUpdatePayment = () => {
 		mutationFn: ({ id, values }: { id: string; values: PaymentFormValues }) =>
 			updatePaymentApi(id, formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: (_, { id }) => {
-			queryClient.invalidateQueries({ queryKey: ['payments'] })
-			queryClient.invalidateQueries({ queryKey: ['payment', id] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.payments.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.payments.detail(id) })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -70,7 +73,8 @@ export const useDeletePayment = () => {
 	return useMutation({
 		mutationFn: (id: string) => deletePaymentApi(id).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['payments'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.payments.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }

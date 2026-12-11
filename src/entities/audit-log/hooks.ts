@@ -7,21 +7,15 @@ import {
 } from './api'
 import { auditLogQueryKeys } from './lib/queryKeys'
 
-import type { AuditAction, EntityType } from './types'
+import type { AuditLogQueryParams } from './types'
 
-export const useAuditLogs = (params?: {
-	page?: number
-	limit?: number
-	userId?: string
-	entityType?: EntityType
-	action?: AuditAction
-	dateFrom?: string
-	dateTo?: string
-}) => {
+export const useAuditLogs = (params?: AuditLogQueryParams) => {
 	return useQuery({
 		queryKey: auditLogQueryKeys.list(params),
 		queryFn: () => getAuditLogsApi(params).then((res) => res.data),
 		placeholderData: keepPreviousData,
+		refetchInterval: 30 * 1000,
+		refetchIntervalInBackground: false,
 	})
 }
 

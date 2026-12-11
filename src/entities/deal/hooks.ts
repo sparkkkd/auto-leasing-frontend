@@ -5,11 +5,13 @@ import {
 	useQueryClient,
 } from '@tanstack/react-query'
 
+import { queryKeys } from '@/shared/lib/queryKeys'
 import {
 	cleanEmptyStrings,
 	formatDateForApi,
 	normalizeNotes,
 } from '@/shared/utils'
+
 import {
 	createDealApi,
 	deleteDealApi,
@@ -74,7 +76,7 @@ const formValuesToUpdatePayload = (values: DealFormValues): UpdateDealInput => {
 
 export const useDeals = (params?: DealQueryParams) => {
 	return useQuery({
-		queryKey: ['deals', params],
+		queryKey: queryKeys.deals.list(params),
 		queryFn: () => getDealsApi(params).then((res) => res.data),
 		placeholderData: keepPreviousData,
 	})
@@ -82,7 +84,7 @@ export const useDeals = (params?: DealQueryParams) => {
 
 export const useDealById = (id: string) => {
 	return useQuery({
-		queryKey: ['deal', id],
+		queryKey: queryKeys.deals.detail(id),
 		queryFn: () => getDealByIdApi(id).then((res) => res.data),
 		enabled: !!id,
 	})
@@ -94,7 +96,8 @@ export const useCreateDeal = () => {
 		mutationFn: (values: DealFormValues) =>
 			createDealApi(formValuesToCreatePayload(values)).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['deals'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.deals.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -107,8 +110,10 @@ export const useUpdateDeal = () => {
 				(res) => res.data,
 			),
 		onSuccess: (_, { id }) => {
-			queryClient.invalidateQueries({ queryKey: ['deals'] })
-			queryClient.invalidateQueries({ queryKey: ['deal', id] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.deals.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.deals.detail(id) })
+			queryClient.invalidateQueries({ queryKey: queryKeys.cars.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -118,14 +123,15 @@ export const useDeleteDeal = () => {
 	return useMutation({
 		mutationFn: (id: string) => deleteDealApi(id).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['deals'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.deals.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
 
 export const useOverduePayments = () => {
 	return useQuery({
-		queryKey: ['overdue-payments'],
+		queryKey: queryKeys.overduePayments.all,
 		queryFn: () => getOverduePaymentsApi().then((res) => res.data),
 		refetchInterval: 10 * 60 * 1000,
 	})

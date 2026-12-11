@@ -4,7 +4,10 @@ import {
 	useQuery,
 	useQueryClient,
 } from '@tanstack/react-query'
+import toast from 'react-hot-toast'
 
+import { getApiErrorMessage } from '@/shared/api/api-error'
+import { queryKeys } from '@/shared/lib/queryKeys'
 import {
 	deleteDocumentApi,
 	downloadDocumentApi,
@@ -15,13 +18,11 @@ import {
 	uploadDocumentApi,
 } from './api'
 
-import { getApiErrorMessage } from '@/shared/api/api-error'
-import toast from 'react-hot-toast'
 import type { DocumentQueryParams } from './types'
 
 export const useDocuments = (params?: DocumentQueryParams) => {
 	return useQuery({
-		queryKey: ['documents', params],
+		queryKey: queryKeys.documents.list(params),
 		queryFn: () => getDocumentsApi(params).then((res) => res.data),
 		placeholderData: keepPreviousData,
 	})
@@ -29,7 +30,7 @@ export const useDocuments = (params?: DocumentQueryParams) => {
 
 export const useDocumentById = (id: string) =>
 	useQuery({
-		queryKey: ['document', id],
+		queryKey: queryKeys.documents.detail(id),
 		queryFn: () => getDocumentByIdApi(id).then((res) => res.data),
 		enabled: !!id,
 	})
@@ -40,7 +41,8 @@ export const useUploadDocument = () => {
 		mutationFn: ({ formData }: { formData: FormData }) =>
 			uploadDocumentApi(formData).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['documents'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.documents.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -51,8 +53,11 @@ export const useUpdateDocument = () => {
 		mutationFn: ({ id, formData }: { id: string; formData: FormData }) =>
 			updateDocumentApi(id, formData).then((res) => res.data),
 		onSuccess: (_, { id }) => {
-			queryClient.invalidateQueries({ queryKey: ['documents'] })
-			queryClient.invalidateQueries({ queryKey: ['document', id] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.documents.lists() })
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.documents.detail(id),
+			})
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -62,7 +67,8 @@ export const useDeleteDocument = () => {
 	return useMutation({
 		mutationFn: (id: string) => deleteDocumentApi(id).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['documents'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.documents.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -114,6 +120,6 @@ export const useDownloadDocument = () => {
 
 export const useExpiringInsurance = (days?: number) =>
 	useQuery({
-		queryKey: ['expiring-insurance', days],
+		queryKey: queryKeys.documents.expiringInsurance(days),
 		queryFn: () => getExpiringInsuranceApi(days).then((res) => res.data),
 	})

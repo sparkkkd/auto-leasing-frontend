@@ -172,6 +172,7 @@ const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
 	contractDate: (v) => formatDateTime(v as string | Date | null | undefined),
 	createdAt: (v) => formatDateTime(v as string | Date | null | undefined),
 	updatedAt: (v) => formatDateTime(v as string | Date | null | undefined),
+	paymentDate: (v) => formatDateTime(v as string | Date | null | undefined),
 
 	isActive: (v) => (v === true || v === 'true' ? 'Активен' : 'Неактивен'),
 

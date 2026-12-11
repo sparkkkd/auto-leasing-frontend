@@ -5,6 +5,7 @@ import {
 	useQueryClient,
 } from '@tanstack/react-query'
 
+import { queryKeys } from '@/shared/lib/queryKeys'
 import { cleanEmptyStrings, normalizeNotes } from '@/shared/utils'
 import {
 	createExpenseApi,
@@ -28,7 +29,7 @@ const formValuesToPayload = (values: ExpenseFormValues): CreateExpenseInput => {
 
 export const useExpenses = (params?: ExpensesQueryParams) => {
 	return useQuery({
-		queryKey: ['expenses', params],
+		queryKey: queryKeys.expenses.list(params),
 		queryFn: () => getExpensesApi(params).then((res) => res.data),
 		placeholderData: keepPreviousData,
 	})
@@ -36,7 +37,7 @@ export const useExpenses = (params?: ExpensesQueryParams) => {
 
 export const useExpenseById = (id: string) => {
 	return useQuery({
-		queryKey: ['expense', id],
+		queryKey: queryKeys.expenses.detail(id),
 		queryFn: () => getExpenseByIdApi(id).then((res) => res.data),
 		enabled: !!id,
 	})
@@ -48,7 +49,8 @@ export const useCreateExpense = () => {
 		mutationFn: (values: ExpenseFormValues) =>
 			createExpenseApi(formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['expenses'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.expenses.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -59,8 +61,9 @@ export const useUpdateExpense = () => {
 		mutationFn: ({ id, values }: { id: string; values: ExpenseFormValues }) =>
 			updateExpenseApi(id, formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: (_, { id }) => {
-			queryClient.invalidateQueries({ queryKey: ['expenses'] })
-			queryClient.invalidateQueries({ queryKey: ['expense', id] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.expenses.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.expenses.detail(id) })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -70,7 +73,8 @@ export const useDeleteExpense = () => {
 	return useMutation({
 		mutationFn: (id: string) => deleteExpenseApi(id).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['expenses'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.expenses.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }

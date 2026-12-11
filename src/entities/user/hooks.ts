@@ -25,6 +25,7 @@ import type {
 	CreateUserFormValues,
 	UpdateUserFormValues,
 } from '@/entities/user/schemas'
+import { queryKeys } from '@/shared/lib/queryKeys'
 import type {
 	CreateUserInput,
 	UpdateUserInput,
@@ -85,7 +86,7 @@ export const useLogout = () => {
 
 export const useUsers = (params?: UserQueryParams) => {
 	return useQuery({
-		queryKey: ['users', params],
+		queryKey: queryKeys.users.list(params),
 		queryFn: () => getUsersApi(params).then((res) => res.data),
 		placeholderData: keepPreviousData,
 	})
@@ -99,7 +100,8 @@ export const useCreateUser = () => {
 			return createUserApi(payload).then((res) => res.data)
 		},
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['users'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -118,7 +120,8 @@ export const useUpdateUser = () => {
 			return updateUserApi(id, payload).then((res) => res.data)
 		},
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['users'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -128,7 +131,8 @@ export const useDeactivateUser = () => {
 	return useMutation({
 		mutationFn: (id: string) => deactivateUserApi(id).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['users'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -138,7 +142,8 @@ export const useActivateUser = () => {
 	return useMutation({
 		mutationFn: (id: string) => activateUserApi(id).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['users'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -149,7 +154,8 @@ export const useDeleteUserPermanently = () => {
 		mutationFn: (id: string) =>
 			deleteUserPermanentlyApi(id).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['users'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }

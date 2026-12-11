@@ -5,6 +5,12 @@ import {
 	useQueryClient,
 } from '@tanstack/react-query'
 
+import { queryKeys } from '@/shared/lib/queryKeys'
+import {
+	cleanEmptyStrings,
+	normalizeNotes,
+	normalizePhone,
+} from '@/shared/utils'
 import {
 	createInvestorApi,
 	deleteInvestorApi,
@@ -14,11 +20,6 @@ import {
 } from './api'
 
 import type { InvestorFormValues } from '@/entities/investor/schemas'
-import {
-	cleanEmptyStrings,
-	normalizeNotes,
-	normalizePhone,
-} from '@/shared/utils'
 import type { CreateInvestorInput, InvestorQueryParams } from './types'
 
 const formValuesToPayload = (
@@ -41,7 +42,7 @@ const formValuesToPayload = (
 
 export const useInvestors = (params?: InvestorQueryParams) => {
 	return useQuery({
-		queryKey: ['investors', params],
+		queryKey: queryKeys.investors.list(params),
 		queryFn: () => getInvestorsApi(params).then((res) => res.data),
 		placeholderData: keepPreviousData,
 	})
@@ -49,7 +50,7 @@ export const useInvestors = (params?: InvestorQueryParams) => {
 
 export const useInvestorById = (id: string) => {
 	return useQuery({
-		queryKey: ['investor', id],
+		queryKey: queryKeys.investors.detail(id),
 		queryFn: () => getInvestorByIdApi(id).then((res) => res.data),
 		enabled: !!id,
 	})
@@ -61,7 +62,8 @@ export const useCreateInvestor = () => {
 		mutationFn: (values: InvestorFormValues) =>
 			createInvestorApi(formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['investors'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.investors.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -74,8 +76,11 @@ export const useUpdateInvestor = () => {
 				(res) => res.data,
 			),
 		onSuccess: (_, { id }) => {
-			queryClient.invalidateQueries({ queryKey: ['investors'] })
-			queryClient.invalidateQueries({ queryKey: ['investor', id] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.investors.lists() })
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.investors.detail(id),
+			})
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }
@@ -85,7 +90,8 @@ export const useDeleteInvestor = () => {
 	return useMutation({
 		mutationFn: (id: string) => deleteInvestorApi(id).then((res) => res.data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['investors'] })
+			queryClient.invalidateQueries({ queryKey: queryKeys.investors.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})
 }

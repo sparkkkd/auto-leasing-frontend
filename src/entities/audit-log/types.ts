@@ -71,3 +71,8 @@ export interface AuditLogFilterState {
 	dateFrom?: string
 	dateTo?: string
 }
+
+export interface AuditLogQueryParams extends AuditLogFilterState {
+	page?: number
+	limit?: number
+}
