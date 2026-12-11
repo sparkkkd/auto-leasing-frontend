@@ -20,6 +20,7 @@ import {
 } from '@/components/ui'
 import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
 
+import { DownloadDocumentButton } from '@/shared/components/DownloadDocumentButton'
 import type { Meta } from '@/shared/types'
 
 export const DocumentDetailsPage = () => {
@@ -184,9 +185,10 @@ export const DocumentDetailsPage = () => {
 					</div>
 
 					<div className='flex gap-2 shrink-0'>
-						<Button variant='outline' size='sm'>
-							Скачать
-						</Button>
+						<DownloadDocumentButton
+							documentId={document.id}
+							fallbackName={document.originalName}
+						/>
 
 						{isEmployee && (
 							<Button

@@ -1,7 +1,7 @@
-import clsx from 'clsx'
 import { type ButtonHTMLAttributes, forwardRef } from 'react'
 
 import { Spinner } from '@/components/ui/Spinner'
+import { cn } from '@/shared/utils'
 
 type ButtonVariant =
 	| 'primary'
@@ -57,7 +57,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 			<button
 				ref={ref}
 				disabled={disabled || isLoading}
-				className={clsx(
+				className={cn(
 					'inline-flex items-center justify-center gap-2',
 					'font-semibold rounded-lg cursor-pointer',
 					'transition duration-200',

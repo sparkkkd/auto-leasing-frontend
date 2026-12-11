@@ -3,9 +3,9 @@ import { DOCUMENT_TYPE_MAP } from '@/shared/constants'
 import { cn, formatDate, formatFileSize } from '@/shared/utils'
 
 import { Badge, Card } from '@/components/ui'
-import { DownloadIcon } from '@/shared/icons/DownloadIcon'
 
 import type { DocumentInfo } from '@/entities/document/types'
+import { DownloadDocumentButton } from '@/shared/components/DownloadDocumentButton'
 
 interface DocumentsSectionProps {
 	className?: string
@@ -21,7 +21,6 @@ export const DocumentsSection = ({
 	documents,
 	title = 'Документы',
 	emptyMessage = 'Документы не прикреплены',
-	downloadUrl = (id: string) => `/api/documents/${id}/download`,
 	showExpiryStatus = false,
 }: DocumentsSectionProps) => {
 	if (documents.length === 0) {
@@ -44,7 +43,6 @@ export const DocumentsSection = ({
 					<DocumentInfo
 						key={doc.id}
 						doc={doc}
-						downloadUrl={downloadUrl}
 						showExpiryStatus={showExpiryStatus}
 					/>
 				))}
@@ -56,14 +54,9 @@ export const DocumentsSection = ({
 interface DocumentInfoProps {
 	doc: DocumentInfo
 	showExpiryStatus: boolean
-	downloadUrl: (id: string) => string
 }
 
-const DocumentInfo = ({
-	doc,
-	showExpiryStatus,
-	downloadUrl,
-}: DocumentInfoProps) => {
+const DocumentInfo = ({ doc, showExpiryStatus }: DocumentInfoProps) => {
 	const typeConfig = doc.type ? DOCUMENT_TYPE_MAP[doc.type] : null
 	const expiryStatus = showExpiryStatus ? getExpiryStatus(doc.expiresAt) : null
 
@@ -100,17 +93,11 @@ const DocumentInfo = ({
 				</div>
 			</div>
 
-			<a
-				href={downloadUrl(doc.id)}
-				download={doc.originalName}
-				className={cn(
-					'px-2 py-2 text-xs font-medium text-accent border border-accent/30 rounded-full',
-					'max-[416px]:p-1 max-[416px]:rounded-full max-[416px]:border-accent/70 max-[416px]:absolute max-[416px]:right-4 max-[416px]:bottom-4 active:bg-accent/40',
-					'hover:bg-accent/10 transition-colors shrink-0',
-				)}
-			>
-				<DownloadIcon className='w-4 h-4' />
-			</a>
+			<DownloadDocumentButton
+				className='p-1.5 rounded-full border-accent/80 text-accent hover:bg-accent/10'
+				documentId={doc.id}
+				fallbackName={doc.originalName}
+			/>
 		</div>
 	)
 }

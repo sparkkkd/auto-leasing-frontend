@@ -15,6 +15,8 @@ import {
 	uploadDocumentApi,
 } from './api'
 
+import { getApiErrorMessage } from '@/shared/api/api-error'
+import toast from 'react-hot-toast'
 import type { DocumentQueryParams } from './types'
 
 export const useDocuments = (params?: DocumentQueryParams) => {
@@ -66,9 +68,48 @@ export const useDeleteDocument = () => {
 }
 
 export const useDownloadDocument = () => {
-	return useMutation({
-		mutationFn: downloadDocumentApi,
+	const mutation = useMutation({
+		mutationFn: async ({
+			id,
+			fallbackName,
+		}: {
+			id: string
+			fallbackName: string
+		}) => {
+			const response = await downloadDocumentApi(id)
+
+			const contentDisposition = response.headers['content-disposition']
+			let filename = fallbackName
+
+			if (contentDisposition) {
+				const filenameMatch = contentDisposition.match(
+					/filename\*?=(?:UTF-8'')?["']?([^"';]+)["']?/i,
+				)
+				if (filenameMatch?.[1]) {
+					filename = decodeURIComponent(filenameMatch[1])
+				}
+			}
+
+			const blob = new Blob([response.data])
+
+			const url = window.URL.createObjectURL(blob)
+			const link = document.createElement('a')
+			link.href = url
+			link.download = filename
+			document.body.appendChild(link)
+			link.click()
+			document.body.removeChild(link)
+			window.URL.revokeObjectURL(url)
+		},
+		onError: (error) => {
+			toast.error(getApiErrorMessage(error) || 'Ошибка скачивания документа')
+		},
 	})
+
+	return {
+		download: mutation.mutateAsync,
+		isDownloading: mutation.isPending,
+	}
 }
 
 export const useExpiringInsurance = (days?: number) =>

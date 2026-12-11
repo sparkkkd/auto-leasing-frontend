@@ -27,7 +27,9 @@ export const updateDocumentApi = (id: string, formData: FormData) =>
 export const deleteDocumentApi = (id: string) => api.delete(`/documents/${id}`)
 
 export const downloadDocumentApi = (id: string) =>
-	api.get(`/documents/${id}/download`, { responseType: 'blob' })
+	api.get('/documents/:id/download'.replace(':id', id), {
+		responseType: 'blob',
+	})
 
 export const getExpiringInsuranceApi = (days?: number) =>
 	api.get<ExpiringInsurance[]>('/documents/insurance/expiring', {
