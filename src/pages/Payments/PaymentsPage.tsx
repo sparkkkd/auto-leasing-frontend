@@ -3,20 +3,24 @@ import { useNavigate } from 'react-router-dom'
 
 import { usePayments } from '@/entities/payment/hooks'
 import { useMediaQuery } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
 import { cn } from '@/shared/utils'
 
+import { Badge, Button, Card, Pagination } from '@/components/ui'
 import { PaymentsCards } from '@/features/payments/PaymentsCards'
 import { PaymentsFilters } from '@/features/payments/PaymentsFilters'
 import { PaymentsTable } from '@/features/payments/PaymentsTable'
-
-import { Badge, Button, Card, Pagination } from '@/components/ui'
-import type { PaymentDirection } from '@/entities/payment'
 import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
+
+import type { PaymentDirection } from '@/entities/payment'
 
 const LIMIT = 15
 
 export const PaymentsPage = () => {
 	const isMobile = useMediaQuery('(max-width: 767px)')
+
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
 
 	const navigate = useNavigate()
 	const [currentPage, setCurrentPage] = useState(1)
@@ -101,12 +105,14 @@ export const PaymentsPage = () => {
 				onReset={handleReset}
 			/>
 
-			<Button
-				className='mb-4 text-white text-sm'
-				onClick={() => setIsFormOpen(true)}
-			>
-				Новый платеж
-			</Button>
+			{isEmployee && (
+				<Button
+					className='mb-4 text-white text-sm'
+					onClick={() => setIsFormOpen(true)}
+				>
+					Новый платеж
+				</Button>
+			)}
 
 			<Card padding='none' isClean={isMobile}>
 				<PaymentsTable
@@ -136,10 +142,12 @@ export const PaymentsPage = () => {
 				onPageChange={handlePageChange}
 			/>
 
-			<PaymentFormModal
-				isOpen={isFormOpen}
-				onClose={() => setIsFormOpen(false)}
-			/>
+			{isEmployee && (
+				<PaymentFormModal
+					isOpen={isFormOpen}
+					onClose={() => setIsFormOpen(false)}
+				/>
+			)}
 		</div>
 	)
 }

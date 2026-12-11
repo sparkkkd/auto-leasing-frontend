@@ -3,10 +3,9 @@ import { DOCUMENT_TYPE_MAP } from '@/shared/constants'
 import { cn, formatDate, formatFileSize } from '@/shared/utils'
 
 import { Badge, Card } from '@/components/ui'
+import { DownloadIcon } from '@/shared/icons/DownloadIcon'
 
 import type { DocumentInfo } from '@/entities/document/types'
-import { useMediaQuery } from '@/shared/hooks'
-import { DownloadIcon } from '@/shared/icons/DownloadIcon'
 
 interface DocumentsSectionProps {
 	className?: string
@@ -65,8 +64,6 @@ const DocumentInfo = ({
 	showExpiryStatus,
 	downloadUrl,
 }: DocumentInfoProps) => {
-	const isMobile = useMediaQuery('(max-width: 415px)')
-
 	const typeConfig = doc.type ? DOCUMENT_TYPE_MAP[doc.type] : null
 	const expiryStatus = showExpiryStatus ? getExpiryStatus(doc.expiresAt) : null
 
@@ -107,12 +104,12 @@ const DocumentInfo = ({
 				href={downloadUrl(doc.id)}
 				download={doc.originalName}
 				className={cn(
-					'px-3 py-1.5 text-xs font-medium text-accent border border-accent/30 rounded-lg',
+					'px-2 py-2 text-xs font-medium text-accent border border-accent/30 rounded-full',
 					'max-[416px]:p-1 max-[416px]:rounded-full max-[416px]:border-accent/70 max-[416px]:absolute max-[416px]:right-4 max-[416px]:bottom-4 active:bg-accent/40',
 					'hover:bg-accent/10 transition-colors shrink-0',
 				)}
 			>
-				{!isMobile ? 'Скачать' : <DownloadIcon className='w-5 h-5' />}
+				<DownloadIcon className='w-4 h-4' />
 			</a>
 		</div>
 	)

@@ -13,6 +13,7 @@ interface EmployeesTableProps {
 	users: User[]
 	isLoading: boolean
 	isFetching: boolean
+	isAdmin: boolean
 	currentUserId?: string
 	deactivatePending: boolean
 	activatePending: boolean
@@ -27,6 +28,7 @@ export const EmployeesTable = ({
 	users,
 	isLoading,
 	isFetching,
+	isAdmin,
 	currentUserId,
 	deactivatePending,
 	activatePending,
@@ -57,9 +59,11 @@ export const EmployeesTable = ({
 					<th className='text-left py-3 px-4 text-sm font-medium text-muted w-1/6'>
 						Статус
 					</th>
-					<th className='text-right py-3 px-4 text-sm font-medium text-muted w-1/4'>
-						Действия
-					</th>
+					{isAdmin && (
+						<th className='text-right py-3 px-4 text-sm font-medium text-muted w-1/4'>
+							Действия
+						</th>
+					)}
 				</tr>
 			</thead>
 			<tbody>
@@ -78,12 +82,14 @@ export const EmployeesTable = ({
 								<td className='py-3 px-4'>
 									<BaseSkeleton className='w-24 h-5' />
 								</td>
-								<td className='py-3 px-4'>
-									<div className='flex justify-end gap-2'>
-										<BaseSkeleton className='w-20 h-8' />
-										<BaseSkeleton className='w-24 h-8' />
-									</div>
-								</td>
+								{isAdmin && (
+									<td className='py-3 px-4'>
+										<div className='flex justify-end gap-2'>
+											<BaseSkeleton className='w-20 h-8' />
+											<BaseSkeleton className='w-24 h-8' />
+										</div>
+									</td>
+								)}
 							</tr>
 						))
 					: users.map((user) => (
@@ -92,6 +98,7 @@ export const EmployeesTable = ({
 								user={user}
 								isCurrent={user.id === currentUserId}
 								isFetching={isFetching}
+								isAdmin={isAdmin}
 								deactivatePending={deactivatePending}
 								activatePending={activatePending}
 								deletePending={deletePending}
@@ -109,6 +116,7 @@ interface EmployeeRowProps {
 	user: User
 	isCurrent: boolean
 	isFetching: boolean
+	isAdmin: boolean
 	deactivatePending: boolean
 	activatePending: boolean
 	deletePending: boolean
@@ -121,6 +129,7 @@ const EmployeeRow = ({
 	user,
 	isCurrent,
 	isFetching,
+	isAdmin,
 	deactivatePending,
 	activatePending,
 	deletePending,
@@ -154,35 +163,37 @@ const EmployeeRow = ({
 					{user.isActive ? 'Активен' : 'Заблокирован'}
 				</Badge>
 			</td>
-			<td className='py-3 px-4'>
-				<div className='flex items-center justify-end gap-2'>
-					<Button variant='outline' size='sm' onClick={() => onEdit(user)}>
-						<EditIcon className='w-4 h-4' />
-					</Button>
-					<Button
-						size='sm'
-						variant={user.isActive ? 'warning' : 'success'}
-						onClick={() => onToggleActive(user)}
-						disabled={deactivatePending || activatePending}
-					>
-						{user.isActive ? (
-							<PlayOffIcon className='w-4 h-4' />
-						) : (
-							<PlayIcon className='w-4 h-4' />
-						)}
-					</Button>
-					{!isCurrent && (
+			{isAdmin && (
+				<td className='py-3 px-4'>
+					<div className='flex items-center justify-end gap-2'>
+						<Button variant='outline' size='sm' onClick={() => onEdit(user)}>
+							<EditIcon className='w-4 h-4' />
+						</Button>
 						<Button
 							size='sm'
-							variant='danger'
-							onClick={() => onDelete(user)}
-							disabled={deletePending}
+							variant={user.isActive ? 'warning' : 'success'}
+							onClick={() => onToggleActive(user)}
+							disabled={deactivatePending || activatePending}
 						>
-							<DeleteIcon className='w-4 h-4' />
+							{user.isActive ? (
+								<PlayOffIcon className='w-4 h-4' />
+							) : (
+								<PlayIcon className='w-4 h-4' />
+							)}
 						</Button>
-					)}
-				</div>
-			</td>
+						{!isCurrent && (
+							<Button
+								size='sm'
+								variant='danger'
+								onClick={() => onDelete(user)}
+								disabled={deletePending}
+							>
+								<DeleteIcon className='w-4 h-4' />
+							</Button>
+						)}
+					</div>
+				</td>
+			)}
 		</tr>
 	)
 }

@@ -3,19 +3,24 @@ import { useNavigate } from 'react-router-dom'
 
 import { useDeals } from '@/entities/deal/hooks'
 import { useDebounce, useMediaQuery } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
 import { cn } from '@/shared/utils'
 
 import { Badge, Button, Card, Pagination, SearchInput } from '@/components/ui'
-import type { DealStatus } from '@/entities/deal'
 import { DealsCards } from '@/features/deals/DealsCards'
 import { DealsFilters } from '@/features/deals/DealsFilters'
 import { DealsTable } from '@/features/deals/DealsTable'
 import { DealFormModal } from '@/features/deals/modal/DealFormModal'
 
+import type { DealStatus } from '@/entities/deal'
+
 const LIMIT = 15
 
 export const DealsPage = () => {
 	const navigate = useNavigate()
+
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
 
 	const isMobile = useMediaQuery('(max-width: 767px)')
 
@@ -107,12 +112,14 @@ export const DealsPage = () => {
 				onInvestorChange={handleInvestorChange}
 			/>
 
-			<Button
-				className='mb-4 text-white text-sm'
-				onClick={() => setIsFormOpen(true)}
-			>
-				Новая сделка
-			</Button>
+			{isEmployee && (
+				<Button
+					className='mb-4 text-white text-sm'
+					onClick={() => setIsFormOpen(true)}
+				>
+					Новая сделка
+				</Button>
+			)}
 
 			<Card padding='none' isClean={isMobile}>
 				<DealsTable
@@ -140,7 +147,12 @@ export const DealsPage = () => {
 				onPageChange={handlePageChange}
 			/>
 
-			<DealFormModal isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
+			{isEmployee && (
+				<DealFormModal
+					isOpen={isFormOpen}
+					onClose={() => setIsFormOpen(false)}
+				/>
+			)}
 		</div>
 	)
 }

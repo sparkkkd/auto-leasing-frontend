@@ -1,14 +1,15 @@
+import { OVERDUE_STATUS_CONFIG } from '@/shared/constants/configs'
 import { routes } from '@/shared/routes'
 import { cn, formatCurrency, formatDate, formatPhone } from '@/shared/utils'
 
 import { Badge, Card } from '@/components/ui'
-import { OVERDUE_STATUS_CONFIG } from '@/shared/constants/configs'
 
 import type { OverduePayment } from '@/entities/deal/types'
 
 interface OverdueCardsProps {
 	className?: string
 	payments: OverduePayment[]
+	isLoading: boolean
 	onClick: (dealId: string) => void
 }
 

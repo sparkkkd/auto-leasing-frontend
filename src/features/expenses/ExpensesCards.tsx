@@ -1,8 +1,10 @@
-import { Badge, BaseSkeleton, Card } from '@/components/ui'
+import { EXPENSE_TYPE_MAP } from '@/entities/expense'
 import { routes } from '@/shared/routes'
 import { cn, formatCurrency, formatDate } from '@/shared/utils'
 
-import { EXPENSE_TYPE_MAP } from '@/entities/expense'
+import { Badge, Card } from '@/components/ui'
+import { ExpenseCardSkeleton } from './ExpenseCardSkeleton'
+
 import type { ExpenseListItem } from '@/entities/expense/types'
 
 interface ExpensesCardsProps {
@@ -31,15 +33,8 @@ export const ExpensesCards = ({
 	return (
 		<div className={cn('flex flex-col gap-y-4', className)}>
 			{isLoading
-				? Array.from({ length: 5 }).map((_, i) => (
-						<div key={i} className='p-4 space-y-3'>
-							<BaseSkeleton className='w-1/2 h-5' />
-							<BaseSkeleton className='w-3/4 h-4' />
-							<div className='flex gap-2'>
-								<BaseSkeleton className='w-16 h-5' />
-								<BaseSkeleton className='w-20 h-5' />
-							</div>
-						</div>
+				? Array.from({ length: 4 }).map((_, i) => (
+						<ExpenseCardSkeleton key={i} />
 					))
 				: expenses.map((expense) => (
 						<ExpenseCard
@@ -80,11 +75,9 @@ const ExpenseCard = ({ expense, isFetching, onClick }: ExpenseCardProps) => {
 					</div>
 					{expense.car && (
 						<div className='flex flex-col text-sm mt-1 truncate'>
-							{expense.car.make} {expense.car.model}
-							<span className='font-mono'>
-								{expense.car.licensePlate || 'Без номера'}
-							</span>
-							<span className='font-mono'>{expense.car.vin || 'Без VIN'}</span>
+							{expense.car.make} {expense.car.model} {expense.car.year}
+							<span>{expense.car.licensePlate || 'Без номера'}</span>
+							<span>{expense.car.vin || 'Без VIN'}</span>
 						</div>
 					)}
 				</div>

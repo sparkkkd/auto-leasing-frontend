@@ -2,20 +2,24 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { useDocuments } from '@/entities/document/hooks'
+import { useMediaQuery } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
 import { cn } from '@/shared/utils'
 
 import { Badge, Button, Card, Pagination } from '@/components/ui'
 import { DocumentsCards } from '@/features/documents/DocumentsCards'
 import { DocumentsFilters } from '@/features/documents/DocumentsFilters'
 import { DocumentsTable } from '@/features/documents/DocumentsTable'
+import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
 
 import type { DocumentType } from '@/entities/document'
-import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
-import { useMediaQuery } from '@/shared/hooks'
 
 const LIMIT = 15
 
 export const DocumentsPage = () => {
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
+
 	const isMobile = useMediaQuery('(max-width: 768px)')
 
 	const navigate = useNavigate()
@@ -93,12 +97,14 @@ export const DocumentsPage = () => {
 				onReset={handleReset}
 			/>
 
-			<Button
-				className='mt-4 text-white text-sm'
-				onClick={() => setIsFormOpen(true)}
-			>
-				Новый документ
-			</Button>
+			{isEmployee && (
+				<Button
+					className='mt-4 text-white text-sm'
+					onClick={() => setIsFormOpen(true)}
+				>
+					Новый документ
+				</Button>
+			)}
 
 			<Card padding='none' className='mt-4' isClean={isMobile}>
 				<DocumentsTable
@@ -126,10 +132,12 @@ export const DocumentsPage = () => {
 				onPageChange={handlePageChange}
 			/>
 
-			<DocumentFormModal
-				isOpen={isFormOpen}
-				onClose={() => setIsFormOpen(false)}
-			/>
+			{isEmployee && (
+				<DocumentFormModal
+					isOpen={isFormOpen}
+					onClose={() => setIsFormOpen(false)}
+				/>
+			)}
 		</div>
 	)
 }

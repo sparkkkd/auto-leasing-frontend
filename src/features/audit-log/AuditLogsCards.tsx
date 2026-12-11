@@ -1,5 +1,3 @@
-import { Badge, Card } from '@/components/ui'
-import { BaseSkeleton } from '@/components/ui/BaseSkeleton'
 import {
 	formatEntitySummary,
 	type AuditLogListItem,
@@ -7,12 +5,16 @@ import {
 import {
 	ACTION_COLOR_MAP,
 	ENTITY_ICON_MAP,
-	ENTITY_MAP,
+	ENTITY_TYPE_MAP,
 	getActionTitle,
 } from '@/shared/constants'
-import { PlusIcon } from '@/shared/icons'
 import { routes } from '@/shared/routes'
 import { cn, formatDateTime } from '@/shared/utils'
+
+import { PlusIcon } from '@/shared/icons'
+
+import { Badge, Card } from '@/components/ui'
+import { AuditLogCardSkeleton } from './AuditLogCardSkeleton'
 
 interface AuditLogsCardsProps {
 	className?: string
@@ -33,11 +35,7 @@ export const AuditLogsCards = ({
 		<div className={cn('space-y-2', className)}>
 			{isLoading ? (
 				Array.from({ length: 5 }).map((_, i) => (
-					<div key={i} className='p-4 border-b border-edge space-y-2'>
-						<BaseSkeleton className='w-full h-4' />
-						<BaseSkeleton className='w-3/4 h-4' />
-						<BaseSkeleton className='w-1/2 h-4' />
-					</div>
+					<AuditLogCardSkeleton key={i} />
 				))
 			) : logs.length === 0 ? (
 				<div className='p-8 text-center text-muted'>Записи не найдены</div>
@@ -84,7 +82,7 @@ const LogCard = ({ log, onClick, isFetching }: LogCardProps) => {
 					</div>
 					<div className='min-w-0'>
 						<div className='text-sm font-semibold truncate'>
-							{getActionTitle(log.action, log.entityType)}
+							{getActionTitle(log.action, log.entityType, log.changes)}
 						</div>
 						<div className='text-xs text-muted mt-0.5'>
 							{formatDateTime(log.createdAt)}
@@ -92,7 +90,7 @@ const LogCard = ({ log, onClick, isFetching }: LogCardProps) => {
 					</div>
 				</div>
 				<Badge variant='default' className='text-[10px] shrink-0'>
-					{ENTITY_MAP[log.entityType]}
+					{ENTITY_TYPE_MAP[log.entityType]}
 				</Badge>
 			</div>
 

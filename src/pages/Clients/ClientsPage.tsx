@@ -1,20 +1,25 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
+import { useDebounce } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
+import { cn } from '@/shared/utils'
+
 import { Badge, Button, Card, Pagination } from '@/components/ui'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { useClients } from '@/entities/client/hooks'
 import { ClientsCards } from '@/features/clients/ClientsCards'
 import { ClientsTable } from '@/features/clients/ClientsTable'
 import { ClientFormModal } from '@/features/clients/modal/ClientFormModal'
-import { useDebounce } from '@/shared/hooks'
-import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
-import { cn } from '@/shared/utils'
 
 const LIMIT = 15
 
 export const ClientsPage = () => {
 	const navigate = useNavigate()
+
+	const { can } = useCan()
+	const isEmployee = can(['ADMIN', 'MANAGER'])
 
 	const [isFormOpen, setIsFormOpen] = useState(false)
 
@@ -73,12 +78,14 @@ export const ClientsPage = () => {
 				placeholder='Поиск по ФИО или телефону'
 			/>
 
-			<Button
-				className='mt-4 text-white text-sm'
-				onClick={() => setIsFormOpen(true)}
-			>
-				Новый клиент
-			</Button>
+			{isEmployee && (
+				<Button
+					className='mt-4 text-white text-sm'
+					onClick={() => setIsFormOpen(true)}
+				>
+					Новый клиент
+				</Button>
+			)}
 
 			<Card padding='none' isClean={isMobile} className='mt-4'>
 				<ClientsTable
@@ -106,10 +113,12 @@ export const ClientsPage = () => {
 				onPageChange={handlePageChange}
 			/>
 
-			<ClientFormModal
-				isOpen={isFormOpen}
-				onClose={() => setIsFormOpen(false)}
-			/>
+			{isEmployee && (
+				<ClientFormModal
+					isOpen={isFormOpen}
+					onClose={() => setIsFormOpen(false)}
+				/>
+			)}
 		</div>
 	)
 }

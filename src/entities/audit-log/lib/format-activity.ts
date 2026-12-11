@@ -105,52 +105,54 @@ const formatEntityDetails = (
 
 export const formatEntitySummary = (
 	entityType: EntityType,
-	summary: AuditSnapshot | null,
+	summary: Record<string, string> | null | undefined,
 ): string => {
-	if (!summary || Object.keys(summary).length === 0) {
-		return 'Не указано'
-	}
+	if (!summary || Object.keys(summary).length === 0) return 'Не указано'
 
 	switch (entityType) {
 		case 'CAR': {
-			return [summary.make, summary.model, summary.year]
-				.filter(Boolean)
-				.join(' ')
+			const parts = [
+				summary.make,
+				summary.model,
+				summary.year,
+				summary.licensePlate ? `(${summary.licensePlate})` : '',
+			].filter(Boolean)
+			return parts.join(' ') || 'Автомобиль'
 		}
-
-		case 'DEAL':
-			return summary.contractNumber || 'Не указано'
-
 		case 'CLIENT': {
-			return [summary.lastName, summary.firstName].filter(Boolean).join(' ')
+			const parts = [
+				summary.lastName,
+				summary.firstName,
+				summary.middleName,
+			].filter(Boolean)
+			return parts.join(' ') || 'Клиент'
 		}
-
 		case 'INVESTOR':
-			return summary.name || 'Не указано'
-
+			return summary.name || 'Инвестор'
+		case 'DEAL':
+			return summary.contractNumber
+				? `Договор ${summary.contractNumber}`
+				: 'Сделка'
 		case 'PAYMENT': {
-			const parts: string[] = []
-			if (summary.contractNumber) parts.push(summary.contractNumber)
-			if (summary.amount) parts.push(`${summary.amount} ₽`)
-			return parts.length > 0 ? parts.join(' · ') : 'Не указано'
+			const amount = summary.amount ? `${summary.amount} ₽` : ''
+			const deal = summary.contractNumber ? `(${summary.contractNumber})` : ''
+			return `Платеж ${amount} ${deal}`.trim() || 'Платеж'
 		}
-
 		case 'EXPENSE': {
-			const parts: string[] = []
-			if (summary.amount) parts.push(`${summary.amount} ₽`)
-			if (summary.carInfo) parts.push(summary.carInfo)
-			if (summary.expenseType) parts.push(summary.expenseType)
-			return parts.length > 0 ? parts.join(' · ') : 'Не указано'
+			const amount = summary.amount ? `${summary.amount} ₽` : ''
+			const car = summary.carInfo
+				? summary.carInfo
+				: summary.expenseType
+					? `(${summary.expenseType})`
+					: ''
+			return `Расход ${amount} ${car}`.trim() || 'Расход'
 		}
-
-		case 'DOCUMENT':
-			return summary.originalName || 'Не указано'
-
 		case 'USER':
-			return summary.name || summary.email || 'Не указано'
-
+			return summary.name || summary.email || 'Пользователь'
+		case 'DOCUMENT':
+			return summary.originalName || 'Документ'
 		default:
-			return 'Не указано'
+			return 'Сущность'
 	}
 }
 

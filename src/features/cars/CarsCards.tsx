@@ -1,8 +1,11 @@
-import { Badge, BaseSkeleton, Card } from '@/components/ui'
 import { CAR_STATUS_MAP } from '@/entities/car'
-import type { CarListItem } from '@/entities/car/types'
 import { routes } from '@/shared/routes'
 import { cn, formatCurrency } from '@/shared/utils'
+
+import { Badge, Card } from '@/components/ui'
+import { CarCardSkeleton } from './CarCardSkeleton'
+
+import type { CarListItem } from '@/entities/car/types'
 
 interface CarsCardsProps {
 	className?: string
@@ -36,25 +39,22 @@ export const CarsCards = ({
 				className,
 			)}
 		>
-			{isLoading
-				? Array.from({ length: 5 }).map((_, i) => (
-						<div key={i} className='p-4 space-y-3'>
-							<BaseSkeleton className='w-3/4 h-5' />
-							<BaseSkeleton className='w-1/2 h-4' />
-							<div className='flex gap-2'>
-								<BaseSkeleton className='w-16 h-5' />
-								<BaseSkeleton className='w-20 h-5' />
-							</div>
-						</div>
-					))
-				: cars.map((car) => (
-						<CarCard
-							key={car.id}
-							car={car}
-							isFetching={isFetching}
-							onClick={onClick}
-						/>
+			{isLoading ? (
+				<div className='flex flex-col gap-y-4'>
+					{Array.from({ length: 5 }).map((_, i) => (
+						<CarCardSkeleton key={i} />
 					))}
+				</div>
+			) : (
+				cars.map((car) => (
+					<CarCard
+						key={car.id}
+						car={car}
+						isFetching={isFetching}
+						onClick={onClick}
+					/>
+				))
+			)}
 		</div>
 	)
 }
@@ -88,7 +88,7 @@ const CarCard = ({ car, isFetching, onClick }: CarCardProps) => {
 				</Badge>
 			</div>
 
-			<div className='mt-3 pt-3 border-t border-edge space-y-2'>
+			<div className='mt-3 pt-3 border-t border-edge/50 space-y-2'>
 				<div className='flex justify-between text-sm'>
 					<span className='text-muted'>Клиент:</span>
 					<span className='truncate max-w-[60%]'>

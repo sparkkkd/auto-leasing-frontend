@@ -1,10 +1,11 @@
-import { formatDate } from '@/shared/utils'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 
 import { DEAL_STATUS_MAP, useDeleteDeal } from '@/entities/deal'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useConfirmDialog } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
+import { formatDate } from '@/shared/utils'
 
 import { Badge, Button, Card, ConfirmDialog } from '@/components/ui'
 import { DealFormModal } from '@/features/deals/modal/DealFormModal'
@@ -25,6 +26,10 @@ export const DealDetailsHeader = ({
 	const deleteMutation = useDeleteDeal()
 
 	const confirmDialog = useConfirmDialog()
+
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
+	const isAdmin = can(['ADMIN'])
 
 	const handleDelete = () => {
 		confirmDialog.open(async () => {
@@ -55,40 +60,48 @@ export const DealDetailsHeader = ({
 					</div>
 				</div>
 				<div className='flex gap-2 shrink-0'>
-					<Button
-						variant='outline'
-						size='sm'
-						onClick={() => setIsEditOpen(true)}
-					>
-						Редактировать
-					</Button>
-					<Button
-						variant='danger'
-						size='sm'
-						onClick={handleDelete}
-						disabled={deleteMutation.isPending}
-					>
-						Удалить
-					</Button>
+					{isEmployee && (
+						<Button
+							variant='outline'
+							size='sm'
+							onClick={() => setIsEditOpen(true)}
+						>
+							Редактировать
+						</Button>
+					)}
+					{isAdmin && (
+						<Button
+							variant='danger'
+							size='sm'
+							onClick={handleDelete}
+							disabled={deleteMutation.isPending}
+						>
+							Удалить
+						</Button>
+					)}
 				</div>
 			</div>
 
-			<DealFormModal
-				isOpen={isEditOpen}
-				onClose={() => setIsEditOpen(false)}
-				deal={deal}
-			/>
+			{isEmployee && (
+				<DealFormModal
+					isOpen={isEditOpen}
+					onClose={() => setIsEditOpen(false)}
+					deal={deal}
+				/>
+			)}
 
-			<ConfirmDialog
-				isOpen={confirmDialog.isOpen}
-				onClose={confirmDialog.close}
-				onConfirm={confirmDialog.handleConfirm}
-				title='Удалить сделку?'
-				message={`Сделка «${deal.contractNumber}» будет удалена. Это действие нельзя отменить.`}
-				confirmText='Удалить'
-				variant='danger'
-				isLoading={confirmDialog.isLoading}
-			/>
+			{isAdmin && (
+				<ConfirmDialog
+					isOpen={confirmDialog.isOpen}
+					onClose={confirmDialog.close}
+					onConfirm={confirmDialog.handleConfirm}
+					title='Удалить сделку?'
+					message={`Сделка «${deal.contractNumber}» будет удалена. Это действие нельзя отменить.`}
+					confirmText='Удалить'
+					variant='danger'
+					isLoading={confirmDialog.isLoading}
+				/>
+			)}
 		</Card>
 	)
 }

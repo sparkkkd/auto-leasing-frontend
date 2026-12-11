@@ -4,7 +4,9 @@ import { Link } from 'react-router-dom'
 
 import { useDeletePayment } from '@/entities/payment'
 import { getApiErrorMessage } from '@/shared/api/api-error'
+import { DIRECTION_MAP } from '@/shared/constants/configs'
 import { useConfirmDialog } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
 import { routes } from '@/shared/routes'
 import { formatCurrency, formatDate } from '@/shared/utils'
 
@@ -12,7 +14,6 @@ import { Badge, Button, Card, ConfirmDialog } from '@/components/ui'
 import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
 
 import type { PaymentDetails } from '@/entities/payment/types'
-import { DIRECTION_MAP } from '@/shared/constants/configs'
 
 interface PaymentDetailsHeaderProps {
 	payment: PaymentDetails
@@ -30,6 +31,10 @@ export const PaymentDetailsHeader = ({
 	const deleteMutation = useDeletePayment()
 
 	const confirmDialog = useConfirmDialog()
+
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
+	const isAdmin = can(['ADMIN'])
 
 	const handleDelete = () => {
 		confirmDialog.open(async () => {
@@ -66,40 +71,49 @@ export const PaymentDetailsHeader = ({
 					</div>
 				</div>
 				<div className='flex gap-2 shrink-0'>
-					<Button
-						variant='outline'
-						size='sm'
-						onClick={() => setIsEditOpen(true)}
-					>
-						Редактировать
-					</Button>
-					<Button
-						variant='danger'
-						size='sm'
-						onClick={handleDelete}
-						disabled={deleteMutation.isPending}
-					>
-						Удалить
-					</Button>
+					{isEmployee && (
+						<Button
+							variant='outline'
+							size='sm'
+							onClick={() => setIsEditOpen(true)}
+						>
+							Редактировать
+						</Button>
+					)}
+
+					{isAdmin && (
+						<Button
+							variant='danger'
+							size='sm'
+							onClick={handleDelete}
+							disabled={deleteMutation.isPending}
+						>
+							Удалить
+						</Button>
+					)}
 				</div>
 			</div>
 
-			<PaymentFormModal
-				isOpen={isEditOpen}
-				onClose={() => setIsEditOpen(false)}
-				payment={payment}
-			/>
+			{isEmployee && (
+				<PaymentFormModal
+					isOpen={isEditOpen}
+					onClose={() => setIsEditOpen(false)}
+					payment={payment}
+				/>
+			)}
 
-			<ConfirmDialog
-				isOpen={confirmDialog.isOpen}
-				onClose={confirmDialog.close}
-				onConfirm={confirmDialog.handleConfirm}
-				title='Удалить платеж?'
-				message={`Платеж ${DIRECTION_MAP[payment.direction].label.toLowerCase()} «${formatCurrency(payment.amount)}» будет удален. Это действие нельзя отменить.`}
-				confirmText='Удалить'
-				variant='danger'
-				isLoading={confirmDialog.isLoading}
-			/>
+			{isAdmin && (
+				<ConfirmDialog
+					isOpen={confirmDialog.isOpen}
+					onClose={confirmDialog.close}
+					onConfirm={confirmDialog.handleConfirm}
+					title='Удалить платеж?'
+					message={`Платеж ${DIRECTION_MAP[payment.direction].label.toLowerCase()} «${formatCurrency(payment.amount)}» будет удален. Это действие нельзя отменить.`}
+					confirmText='Удалить'
+					variant='danger'
+					isLoading={confirmDialog.isLoading}
+				/>
+			)}
 		</Card>
 	)
 }

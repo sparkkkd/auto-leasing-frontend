@@ -17,6 +17,12 @@ interface AuditLogHeaderProps {
 
 export const AuditLogHeader = ({ className, log }: AuditLogHeaderProps) => {
 	const entityTitle = formatEntitySummary(log.entityType, log.summary)
+	const actionTitle = getActionTitle(
+		log.action,
+		log.entityType,
+		log.changes,
+		true,
+	)
 
 	return (
 		<Card
@@ -37,16 +43,17 @@ export const AuditLogHeader = ({ className, log }: AuditLogHeaderProps) => {
 			<div className='flex-1 space-y-2'>
 				<div className='flex flex-col sm:flex-row sm:items-center gap-2'>
 					<h1 className='text-xl font-bold'>
-						{getActionTitle(log.action, log.entityType, entityTitle)}
+						{actionTitle}
+						{entityTitle !== 'Не указано' && `: ${entityTitle}`}
 					</h1>
-					<Badge variant='default' className='w-fit'>
+					<Badge variant='default' className='w-fit md:translate-y-[2px]'>
 						{ENTITY_TYPE_MAP[log.entityType]}
 					</Badge>
 				</div>
 
 				<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm'>
 					<div>
-						<div className='text-muted text-xs mb-1'>Пользователь</div>
+						<div className='text-muted text-xs mb-1'>Автор</div>
 						<div className='font-medium'>
 							{log.user.name} ({log.user.role})
 						</div>

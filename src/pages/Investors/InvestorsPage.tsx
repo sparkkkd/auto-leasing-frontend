@@ -4,27 +4,33 @@ import { useNavigate } from 'react-router-dom'
 import { Badge, Button, Card, Pagination, SearchInput } from '@/components/ui'
 import { useInvestors } from '@/entities/investor/hooks'
 
-import { useDebounce } from '@/shared/hooks'
+import { useDebounce, useMediaQuery } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
 import { cn } from '@/shared/utils'
 
-import type { InvestorType } from '@/entities/investor'
 import { InvestorsCards } from '@/features/investors/InvestorsCards'
 import { InvestorsFilters } from '@/features/investors/InvestorsFilters'
 import { InvestorsTable } from '@/features/investors/InvestorsTable'
 import { InvestorFormModal } from '@/features/investors/modal/InvestorFormModal'
+
+import type { InvestorType } from '@/entities/investor'
 
 const LIMIT = 15
 
 export const InvestorsPage = () => {
 	const navigate = useNavigate()
 
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
 	const [isFormOpen, setIsFormOpen] = useState(false)
 
 	const [selectedType, setSelectedType] = useState<InvestorType | undefined>()
 	const [currentPage, setCurrentPage] = useState(1)
 	const [searchInput, setSearchInput] = useState('')
-
 	const debouncedSearch = useDebounce(searchInput, 400)
+
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
 
 	const { data, isLoading, isFetching } = useInvestors({
 		page: currentPage,
@@ -86,14 +92,16 @@ export const InvestorsPage = () => {
 				onTypeChange={handleTypeChange}
 			/>
 
-			<Button
-				className='mt-4 text-white text-sm'
-				onClick={() => setIsFormOpen(true)}
-			>
-				Новый инвестор
-			</Button>
+			{isEmployee && (
+				<Button
+					className='mt-4 text-white text-sm'
+					onClick={() => setIsFormOpen(true)}
+				>
+					Новый инвестор
+				</Button>
+			)}
 
-			<Card padding='none' className='mt-4'>
+			<Card padding='none' className='mt-4' isClean={isMobile}>
 				<InvestorsTable
 					className='hidden md:table'
 					investors={investors}
@@ -119,10 +127,12 @@ export const InvestorsPage = () => {
 				onPageChange={handlePageChange}
 			/>
 
-			<InvestorFormModal
-				isOpen={isFormOpen}
-				onClose={() => setIsFormOpen(false)}
-			/>
+			{isEmployee && (
+				<InvestorFormModal
+					isOpen={isFormOpen}
+					onClose={() => setIsFormOpen(false)}
+				/>
+			)}
 		</div>
 	)
 }

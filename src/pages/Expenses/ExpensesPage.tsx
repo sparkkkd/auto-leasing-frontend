@@ -3,19 +3,23 @@ import { useNavigate } from 'react-router-dom'
 
 import { useExpenses } from '@/entities/expense/hooks'
 import { useMediaQuery } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
 import { cn } from '@/shared/utils'
 
 import { Badge, Button, Card, Pagination } from '@/components/ui'
 import { ExpensesCards } from '@/features/expenses/ExpensesCards'
 import { ExpensesFilters } from '@/features/expenses/ExpensesFilters'
 import { ExpensesTable } from '@/features/expenses/ExpensesTable'
+import { ExpenseFormModal } from '@/features/expenses/modal/ExpenseFormModal'
 
 import type { ExpenseType } from '@/entities/expense'
-import { ExpenseFormModal } from '@/features/expenses/modal/ExpenseFormModal'
 
 const LIMIT = 15
 
 export const ExpensesPage = () => {
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
+
 	const isMobile = useMediaQuery('(max-width: 768px)')
 
 	const navigate = useNavigate()
@@ -83,12 +87,14 @@ export const ExpensesPage = () => {
 				onReset={handleReset}
 			/>
 
-			<Button
-				className='mt-4 text-white text-sm'
-				onClick={() => setIsFormOpen(true)}
-			>
-				Новый расход
-			</Button>
+			{isEmployee && (
+				<Button
+					className='mt-4 text-white text-sm'
+					onClick={() => setIsFormOpen(true)}
+				>
+					Новый расход
+				</Button>
+			)}
 
 			<Card padding='none' className='mt-4' isClean={isMobile}>
 				<ExpensesTable
@@ -116,10 +122,12 @@ export const ExpensesPage = () => {
 				onPageChange={handlePageChange}
 			/>
 
-			<ExpenseFormModal
-				isOpen={isFormOpen}
-				onClose={() => setIsFormOpen(false)}
-			/>
+			{isEmployee && (
+				<ExpenseFormModal
+					isOpen={isFormOpen}
+					onClose={() => setIsFormOpen(false)}
+				/>
+			)}
 		</div>
 	)
 }

@@ -3,7 +3,8 @@ import { DOCUMENT_TYPE_MAP } from '@/shared/constants'
 import { routes } from '@/shared/routes'
 import { cn, formatDate, formatFileSize, formatFullName } from '@/shared/utils'
 
-import { Badge, BaseSkeleton, Card } from '@/components/ui'
+import { Badge, Card } from '@/components/ui'
+import { DocumentCardSkeleton } from './DocumentCardSkeleton'
 
 import type { DocumentsList } from '@/entities/document/types'
 
@@ -34,14 +35,7 @@ export const DocumentsCards = ({
 		<div className={cn('md:hidden flex flex-col gap-y-4', className)}>
 			{isLoading
 				? Array.from({ length: 5 }).map((_, i) => (
-						<div key={i} className='p-4 space-y-3'>
-							<BaseSkeleton className='w-3/4 h-5' />
-							<BaseSkeleton className='w-1/2 h-4' />
-							<div className='flex gap-2'>
-								<BaseSkeleton className='w-16 h-5' />
-								<BaseSkeleton className='w-20 h-5' />
-							</div>
-						</div>
+						<DocumentCardSkeleton key={i} />
 					))
 				: documents.map((doc) => (
 						<DocumentCard

@@ -1,11 +1,14 @@
 import { useNavigate } from 'react-router-dom'
 
-import { Badge, Card, Spinner } from '@/components/ui'
 import { useOverduePayments } from '@/entities/deal/hooks'
-import { OverdueCards } from '@/features/overdue/OverdueCards'
-import { OverdueTable } from '@/features/overdue/OverdueTable'
 import { useMediaQuery } from '@/shared/hooks'
 import { cn } from '@/shared/utils'
+
+import { Badge, Card } from '@/components/ui'
+import { OverdueCards } from '@/features/overdue/OverdueCards'
+import { OverdueCardSkeleton } from '@/features/overdue/OverdueCardSkeleton'
+import { OverdueTable } from '@/features/overdue/OverdueTable'
+import { OverdueTableSkeleton } from '@/features/overdue/OverdueTableSkeleton'
 
 export const OverduePage = () => {
 	const isMobile = useMediaQuery('(max-width: 768px)')
@@ -13,15 +16,8 @@ export const OverduePage = () => {
 	const navigate = useNavigate()
 	const { data: overduePayments, isLoading } = useOverduePayments()
 
-	if (isLoading) {
-		return (
-			<div className='flex items-center justify-center min-h-[400px]'>
-				<Spinner />
-			</div>
-		)
-	}
-
 	const hasOverdue = overduePayments && overduePayments.length > 0
+
 	const criticalCount =
 		overduePayments?.filter(
 			(p) => p.status === 'overdue' || p.status === 'critical',
@@ -51,7 +47,17 @@ export const OverduePage = () => {
 			</div>
 
 			<Card padding='none' className='mt-4' isClean={isMobile}>
-				{!hasOverdue ? (
+				{isLoading ? (
+					<>
+						<div className='flex flex-col gap-y-4 md:hidden'>
+							{Array.from({ length: 4 }, (_, i) => (
+								<OverdueCardSkeleton key={i} />
+							))}
+						</div>
+
+						<OverdueTableSkeleton className='hidden md:table' />
+					</>
+				) : !hasOverdue ? (
 					<div className='p-12 text-center'>
 						<div className='text-4xl mb-3'>🎉</div>
 						<h3 className='text-lg font-semibold mb-1'>Просрочек нет</h3>
@@ -66,7 +72,11 @@ export const OverduePage = () => {
 							payments={overduePayments}
 							onClick={navigate}
 						/>
-						<OverdueCards payments={overduePayments} onClick={navigate} />
+						<OverdueCards
+							isLoading={isLoading}
+							payments={overduePayments}
+							onClick={navigate}
+						/>
 					</>
 				)}
 			</Card>

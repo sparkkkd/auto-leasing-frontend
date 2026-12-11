@@ -5,5 +5,5 @@ interface BaseSkeletonProps {
 }
 
 export const BaseSkeleton = ({ className }: BaseSkeletonProps) => {
-	return <div className={cn('animate-pulse bg-wash', className)} />
+	return <div className={cn('animate-pulse bg-wash rounded-md', className)} />
 }

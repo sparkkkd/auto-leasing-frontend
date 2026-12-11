@@ -1,9 +1,11 @@
-import { Badge, BaseSkeleton, Card } from '@/components/ui'
 import { DEAL_STATUS_MAP } from '@/entities/deal'
-import type { DealListItem } from '@/entities/deal/types'
 import { routes } from '@/shared/routes'
 import { cn, formatCurrency } from '@/shared/utils'
 
+import { Badge, Card } from '@/components/ui'
+import { DealCardSkeleton } from './DealCardSkeleton'
+
+import type { DealListItem } from '@/entities/deal/types'
 interface DealsCardsProps {
 	className?: string
 	deals: DealListItem[]
@@ -36,16 +38,7 @@ export const DealsCards = ({
 			)}
 		>
 			{isLoading
-				? Array.from({ length: 5 }).map((_, i) => (
-						<div key={i} className='p-4 space-y-3'>
-							<BaseSkeleton className='w-1/2 h-5' />
-							<BaseSkeleton className='w-3/4 h-4' />
-							<div className='flex gap-2'>
-								<BaseSkeleton className='w-16 h-5' />
-								<BaseSkeleton className='w-20 h-5' />
-							</div>
-						</div>
-					))
+				? Array.from({ length: 5 }).map((_, i) => <DealCardSkeleton key={i} />)
 				: deals.map((deal) => (
 						<DealCard
 							key={deal.id}

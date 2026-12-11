@@ -1,10 +1,11 @@
+import { DIRECTION_MAP } from '@/shared/constants/configs'
 import { routes } from '@/shared/routes'
 import { cn, formatCurrency, formatDate } from '@/shared/utils'
 
-import { Badge, BaseSkeleton, Card } from '@/components/ui'
+import { Badge, Card } from '@/components/ui'
+import { PaymentCardSkeleton } from './PaymentCardSkeleton'
 
 import type { PaymentListItem } from '@/entities/payment/types'
-import { DIRECTION_MAP } from '@/shared/constants/configs'
 
 interface PaymentsCardsProps {
 	className?: string
@@ -41,14 +42,7 @@ export const PaymentsCards = ({
 		>
 			{isLoading
 				? Array.from({ length: 5 }).map((_, i) => (
-						<div key={i} className='p-4 space-y-3'>
-							<BaseSkeleton className='w-1/2 h-5' />
-							<BaseSkeleton className='w-3/4 h-4' />
-							<div className='flex gap-2'>
-								<BaseSkeleton className='w-16 h-5' />
-								<BaseSkeleton className='w-20 h-5' />
-							</div>
-						</div>
+						<PaymentCardSkeleton key={i} />
 					))
 				: payments.map((payment) => {
 						return (
@@ -109,8 +103,10 @@ const PaymentCard = ({ isFetching, onClick, payment }: PaymentCardProps) => {
 							{payment.deal.car.make} {payment.deal.car.model}{' '}
 							{payment.deal.car.year}
 						</span>
-						<span>{payment.deal.car.licensePlate || 'Нет номера'} </span>
-						<span>{payment.deal.car.vin || 'Нет VIN'}</span>
+						<span className='text-xs'>
+							{payment.deal.car.licensePlate || 'Нет номера'}{' '}
+						</span>
+						<span className='text-xs'>{payment.deal.car.vin || 'Нет VIN'}</span>
 					</div>
 				</div>
 				<div className='flex justify-between pt-2 border-t border-edge'>

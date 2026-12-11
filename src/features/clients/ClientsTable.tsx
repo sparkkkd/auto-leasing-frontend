@@ -45,7 +45,7 @@ export const ClientsTable = ({
 			<tbody>
 				{isLoading
 					? Array.from({ length: 5 }).map((_, i) => (
-							<tr key={i} className='border-b border-edge last:border-none'>
+							<tr key={i} className='border-b border-edge/50 last:border-none'>
 								<td className='py-3 px-4'>
 									<BaseSkeleton className='w-40 h-4' />
 								</td>

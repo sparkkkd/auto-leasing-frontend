@@ -13,6 +13,7 @@ interface EmployeesCardsProps {
 	users: User[]
 	isLoading: boolean
 	isFetching: boolean
+	isAdmin: boolean
 	currentUserId?: string
 	deactivatePending: boolean
 	activatePending: boolean
@@ -27,6 +28,7 @@ export const EmployeesCards = ({
 	users,
 	isLoading,
 	isFetching,
+	isAdmin,
 	currentUserId,
 	deactivatePending,
 	activatePending,
@@ -58,6 +60,7 @@ export const EmployeesCards = ({
 							user={user}
 							isCurrent={user.id === currentUserId}
 							isFetching={isFetching}
+							isAdmin={isAdmin}
 							deactivatePending={deactivatePending}
 							activatePending={activatePending}
 							deletePending={deletePending}
@@ -76,6 +79,7 @@ interface EmployeeCardProps {
 	user: User
 	isCurrent: boolean
 	isFetching: boolean
+	isAdmin: boolean
 	deactivatePending: boolean
 	activatePending: boolean
 	deletePending: boolean
@@ -88,6 +92,7 @@ const EmployeeCard = ({
 	user,
 	isCurrent,
 	isFetching,
+	isAdmin,
 	deactivatePending,
 	activatePending,
 	deletePending,
@@ -132,37 +137,39 @@ const EmployeeCard = ({
 				</Badge>
 			</div>
 
-			<div className='mt-3 pt-3 border-t border-edge flex flex-wrap gap-2'>
-				<Button variant='outline' size='sm' onClick={() => onEdit(user)}>
-					<EditIcon className='w-4 h-4' />
-				</Button>
+			{isAdmin && (
+				<div className='mt-3 pt-3 border-t border-edge flex flex-wrap gap-2'>
+					<Button variant='outline' size='sm' onClick={() => onEdit(user)}>
+						<EditIcon className='w-4 h-4' />
+					</Button>
 
-				{!isCurrent && (
-					<>
-						<Button
-							size='sm'
-							variant={user.isActive ? 'warning' : 'success'}
-							onClick={() => onToggleActive(user)}
-							disabled={deactivatePending || activatePending}
-						>
-							{user.isActive ? (
-								<PlayOffIcon className='w-4 h-4' />
-							) : (
-								<PlayIcon className='w-4 h-4' />
-							)}
-						</Button>
+					{!isCurrent && (
+						<>
+							<Button
+								size='sm'
+								variant={user.isActive ? 'warning' : 'success'}
+								onClick={() => onToggleActive(user)}
+								disabled={deactivatePending || activatePending}
+							>
+								{user.isActive ? (
+									<PlayOffIcon className='w-4 h-4' />
+								) : (
+									<PlayIcon className='w-4 h-4' />
+								)}
+							</Button>
 
-						<Button
-							size='sm'
-							variant='danger'
-							onClick={() => onDelete(user)}
-							disabled={deletePending}
-						>
-							<DeleteIcon className='w-4 h-4' />
-						</Button>
-					</>
-				)}
-			</div>
+							<Button
+								size='sm'
+								variant='danger'
+								onClick={() => onDelete(user)}
+								disabled={deletePending}
+							>
+								<DeleteIcon className='w-4 h-4' />
+							</Button>
+						</>
+					)}
+				</div>
+			)}
 		</Card>
 	)
 }

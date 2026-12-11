@@ -116,7 +116,7 @@ const LogRow = ({ log, onClick, isFetching }: LogRowProps) => {
 						{ENTITY_ICON_MAP[log.entityType] || <PlusIcon />}
 					</div>
 					<span className='text-sm font-medium'>
-						{getActionTitle(log.action, log.entityType)}
+						{getActionTitle(log.action, log.entityType, log.changes)}
 					</span>
 				</div>
 			</td>

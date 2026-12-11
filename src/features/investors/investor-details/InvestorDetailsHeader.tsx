@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import { useDeleteInvestor } from '@/entities/investor'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useConfirmDialog } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
 import { formatPhone } from '@/shared/utils'
 
 import { Button, Card, ConfirmDialog } from '@/components/ui'
@@ -20,6 +21,10 @@ export const InvestorDetailsHeader = ({
 	investor,
 	navigate,
 }: InvestorDetailsHeaderProps) => {
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
+	const isAdmin = can(['ADMIN'])
+
 	const [isEditOpen, setIsEditOpen] = useState(false)
 
 	const deleteMutation = useDeleteInvestor()
@@ -59,40 +64,48 @@ export const InvestorDetailsHeader = ({
 					</div>
 				</div>
 				<div className='flex gap-2'>
-					<Button
-						variant='outline'
-						size='sm'
-						onClick={() => setIsEditOpen(true)}
-					>
-						Редактировать
-					</Button>
-					<Button
-						variant='danger'
-						size='sm'
-						onClick={handleDelete}
-						disabled={deleteMutation.isPending}
-					>
-						Удалить
-					</Button>
+					{isEmployee && (
+						<Button
+							variant='outline'
+							size='sm'
+							onClick={() => setIsEditOpen(true)}
+						>
+							Редактировать
+						</Button>
+					)}
+					{isAdmin && (
+						<Button
+							variant='danger'
+							size='sm'
+							onClick={handleDelete}
+							disabled={deleteMutation.isPending}
+						>
+							Удалить
+						</Button>
+					)}
 				</div>
 			</div>
 
-			<InvestorFormModal
-				isOpen={isEditOpen}
-				onClose={() => setIsEditOpen(false)}
-				investor={investor}
-			/>
+			{isEmployee && (
+				<InvestorFormModal
+					isOpen={isEditOpen}
+					onClose={() => setIsEditOpen(false)}
+					investor={investor}
+				/>
+			)}
 
-			<ConfirmDialog
-				isOpen={confirmDialog.isOpen}
-				onClose={confirmDialog.close}
-				onConfirm={confirmDialog.handleConfirm}
-				title='Удалить инвестора?'
-				message={`Инвестор «${investor.name}»  будет удален. Это действие нельзя отменить.`}
-				confirmText='Удалить'
-				variant='danger'
-				isLoading={confirmDialog.isLoading}
-			/>
+			{isAdmin && (
+				<ConfirmDialog
+					isOpen={confirmDialog.isOpen}
+					onClose={confirmDialog.close}
+					onConfirm={confirmDialog.handleConfirm}
+					title='Удалить инвестора?'
+					message={`Инвестор «${investor.name}»  будет удален. Это действие нельзя отменить.`}
+					confirmText='Удалить'
+					variant='danger'
+					isLoading={confirmDialog.isLoading}
+				/>
+			)}
 		</Card>
 	)
 }

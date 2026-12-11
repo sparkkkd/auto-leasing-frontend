@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import { CAR_STATUS_MAP, useDeleteCar } from '@/entities/car'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useConfirmDialog } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
 
 import { Badge, Button, Card, ConfirmDialog } from '@/components/ui'
 import { CarFormModal } from '@/features/cars/modal/CarFormModal'
@@ -21,6 +22,10 @@ export const CarDetailsHeader = ({ car, navigate }: CarDetailsHeaderProps) => {
 	const deleteMutation = useDeleteCar()
 
 	const confirmDialog = useConfirmDialog()
+
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
+	const isAdmin = can(['ADMIN'])
 
 	const handleDelete = () => {
 		confirmDialog.open(async () => {
@@ -76,40 +81,48 @@ export const CarDetailsHeader = ({ car, navigate }: CarDetailsHeaderProps) => {
 				</div>
 
 				<div className='flex gap-2 shrink-0'>
-					<Button
-						variant='outline'
-						size='sm'
-						onClick={() => setIsEditOpen(true)}
-					>
-						Редактировать
-					</Button>
-					<Button
-						variant='danger'
-						size='sm'
-						onClick={handleDelete}
-						disabled={deleteMutation.isPending}
-					>
-						Удалить
-					</Button>
+					{isEmployee && (
+						<Button
+							variant='outline'
+							size='sm'
+							onClick={() => setIsEditOpen(true)}
+						>
+							Редактировать
+						</Button>
+					)}
+					{isAdmin && (
+						<Button
+							variant='danger'
+							size='sm'
+							onClick={handleDelete}
+							disabled={deleteMutation.isPending}
+						>
+							Удалить
+						</Button>
+					)}
 				</div>
 			</div>
 
-			<CarFormModal
-				isOpen={isEditOpen}
-				onClose={() => setIsEditOpen(false)}
-				car={car}
-			/>
+			{isEmployee && (
+				<CarFormModal
+					isOpen={isEditOpen}
+					onClose={() => setIsEditOpen(false)}
+					car={car}
+				/>
+			)}
 
-			<ConfirmDialog
-				isOpen={confirmDialog.isOpen}
-				onClose={confirmDialog.close}
-				onConfirm={confirmDialog.handleConfirm}
-				title='Удалить машину?'
-				message={`Машина «${car.make} ${car.model} ${car.year}» будет удалена. Это действие нельзя отменить.`}
-				confirmText='Удалить'
-				variant='danger'
-				isLoading={confirmDialog.isLoading}
-			/>
+			{isAdmin && (
+				<ConfirmDialog
+					isOpen={confirmDialog.isOpen}
+					onClose={confirmDialog.close}
+					onConfirm={confirmDialog.handleConfirm}
+					title='Удалить машину?'
+					message={`Машина «${car.make} ${car.model} ${car.year}» будет удалена. Это действие нельзя отменить.`}
+					confirmText='Удалить'
+					variant='danger'
+					isLoading={confirmDialog.isLoading}
+				/>
+			)}
 		</Card>
 	)
 }

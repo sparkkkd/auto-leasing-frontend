@@ -28,6 +28,11 @@ export interface AuditLogListItem {
 	summary: AuditSnapshot | null
 	user: Pick<User, 'name' | 'role'>
 	createdAt: string
+	changes?: {
+		updated?: Record<string, unknown>
+		created?: Record<string, unknown>
+		deleted?: Record<string, unknown>
+	} | null
 }
 
 export interface AuditLogDetails {

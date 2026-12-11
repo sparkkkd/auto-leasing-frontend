@@ -11,7 +11,6 @@ import {
 import type { BadgeVariant } from '@/components/ui'
 import type { AuditAction, EntityType } from '@/entities/audit-log'
 import type { DocumentType } from '@/entities/document'
-import type { ActionType } from '@/shared/types'
 
 export const ENTITY_ICON_MAP: Record<EntityType, React.ReactNode> = {
 	CAR: <CarsIcon />,
@@ -54,30 +53,49 @@ export const ACTION_COLOR_MAP: Record<AuditAction, string> = {
 	LOGOUT: 'bg-wash text-muted',
 }
 
+const ACTION_TITLES: Record<AuditAction, string> = {
+	CREATE: 'Создание',
+	UPDATE: 'Обновление',
+	DELETE: 'Удаление',
+	LOGIN: 'Вход в систему',
+	LOGOUT: 'Выход из системы',
+}
+
 export const getActionTitle = (
-	action: ActionType,
+	action: AuditAction,
 	entityType: EntityType,
-	entityTitle?: string,
+	changes?: {
+		updated?: Record<string, unknown>
+		created?: Record<string, unknown>
+		deleted?: Record<string, unknown>
+	} | null,
+	onlyAction?: boolean,
 ): string => {
-	const actions: Record<string, string> = {
-		CREATE: 'Создание',
-		UPDATE: 'Обновление',
-		DELETE: 'Удаление',
-		LOGIN: 'Вход в систему',
-		LOGOUT: 'Выход из системы',
+	const actionText = ACTION_TITLES[action] || 'Действие'
+	const entityText = ENTITY_TYPE_MAP[entityType] || 'сущности'
+
+	if (action === 'LOGIN' || action === 'LOGOUT') {
+		return actionText
 	}
 
-	const actionText = actions[action] || 'Действие'
+	if (action === 'UPDATE' && entityType === 'USER' && changes?.updated) {
+		const changedKeys = Object.keys(changes.updated)
 
-	if (entityTitle && entityTitle !== 'Не указано') {
-		return `${actionText}: ${entityTitle}`
+		if (changedKeys.length === 1 && changedKeys[0] === 'isActive') {
+			const isActiveValue = changes.updated.isActive
+
+			if (isActiveValue === false) {
+				return onlyAction ? 'Деактивация' : `Деактивация: ${entityText}`
+			}
+			if (isActiveValue === true) {
+				return onlyAction ? 'Активация' : `Активация: ${entityText}`
+			}
+		}
 	}
 
-	if ((entityType === 'USER' && action === 'LOGIN') || action === 'LOGOUT') {
-		return `${actionText}`
-	}
+	if (onlyAction) return actionText
 
-	return `${actionText}: ${ENTITY_MAP[entityType]}`
+	return `${actionText}: ${entityText}`
 }
 
 export const DOCUMENT_TYPE_MAP: Record<

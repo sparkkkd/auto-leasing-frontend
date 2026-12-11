@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom'
 
 import { useInvestorById } from '@/entities/investor/hooks'
+import { useBreadcrumbs } from '@/shared/hooks'
 import { routes } from '@/shared/routes'
 
 import { Spinner } from '@/components/ui'
@@ -9,7 +10,6 @@ import { DocumentsSection } from '@/features/documents/DocumentsSection'
 import { InvestorDetailsDeals } from '@/features/investors/investor-details/InvestorDetailsDeals'
 import { InvestorDetailsHeader } from '@/features/investors/investor-details/InvestorDetailsHeader'
 import { InvestorDetailsInfo } from '@/features/investors/investor-details/InvestorDetailsInfo'
-import { useBreadcrumbs } from '@/shared/hooks'
 
 export const InvestorDetailsPage = () => {
 	const navigate = useNavigate()

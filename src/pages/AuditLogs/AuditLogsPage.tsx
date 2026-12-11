@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { Badge, Card, Pagination } from '@/components/ui'
-import type { AuditLogFilterState } from '@/entities/audit-log'
 import { useAuditLogs } from '@/entities/audit-log/hooks'
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
+import { cn } from '@/shared/utils'
+
+import { Badge, Card, Pagination } from '@/components/ui'
 import { AuditLogFilters } from '@/features/audit-log/AuditLogFilters'
 import { AuditLogsCards } from '@/features/audit-log/AuditLogsCards'
 import { AuditLogsTable } from '@/features/audit-log/AuditLogsTable'
-import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
-import { cn } from '@/shared/utils'
+
+import type { AuditLogFilterState } from '@/entities/audit-log'
 
 const LIMIT = 15
 

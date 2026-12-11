@@ -10,6 +10,7 @@ import {
 import { useAuth } from '@/features/auth/useAuth'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useConfirmDialog, useDebounce } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { cn } from '@/shared/utils'
 
@@ -48,9 +49,6 @@ export const EmployeesPage = () => {
 	const totalItems = data?.total ?? 0
 	const totalPages = data?.totalPages ?? 1
 
-	console.log('users', users)
-	console.log('data', data)
-
 	const deactivateMutation = useDeactivateUser()
 	const activateMutation = useActivateUser()
 	const deleteMutation = useDeleteUserPermanently()
@@ -60,6 +58,9 @@ export const EmployeesPage = () => {
 
 	const { user: currentUser } = useAuth()
 	const currentUserId = currentUser?.id
+
+	const { can } = useCan()
+	const isAdmin = can(['ADMIN'])
 
 	const handlePageChange = (page: number) => {
 		setCurrentPage(page)
@@ -142,9 +143,11 @@ export const EmployeesPage = () => {
 				placeholder='Поиск по имени или email'
 			/>
 
-			<Button className='mt-4 text-white text-sm' onClick={handleCreate}>
-				Новый сотрудник
-			</Button>
+			{isAdmin && (
+				<Button className='mt-4 text-white text-sm' onClick={handleCreate}>
+					Новый сотрудник
+				</Button>
+			)}
 
 			<Card padding='none' isClean={isMobile} className='mt-4'>
 				<EmployeesTable
@@ -152,6 +155,7 @@ export const EmployeesPage = () => {
 					users={users}
 					isLoading={isLoading}
 					isFetching={isFetching}
+					isAdmin={isAdmin}
 					currentUserId={currentUserId}
 					deactivatePending={deactivateMutation.isPending}
 					activatePending={activateMutation.isPending}
@@ -166,6 +170,7 @@ export const EmployeesPage = () => {
 					users={users}
 					isLoading={isLoading}
 					isFetching={isFetching}
+					isAdmin={isAdmin}
 					currentUserId={currentUserId}
 					deactivatePending={deactivateMutation.isPending}
 					activatePending={activateMutation.isPending}
@@ -184,36 +189,40 @@ export const EmployeesPage = () => {
 				onPageChange={handlePageChange}
 			/>
 
-			<EmployeeFormModal
-				isOpen={isFormOpen}
-				onClose={() => {
-					setIsFormOpen(false)
-					setEditingUser(null)
-				}}
-				user={editingUser}
-			/>
+			{isAdmin && (
+				<>
+					<EmployeeFormModal
+						isOpen={isFormOpen}
+						onClose={() => {
+							setIsFormOpen(false)
+							setEditingUser(null)
+						}}
+						user={editingUser}
+					/>
 
-			<ConfirmDialog
-				isOpen={deactivateDialog.isOpen}
-				onClose={deactivateDialog.close}
-				onConfirm={deactivateDialog.handleConfirm}
-				title='Заблокировать сотрудника?'
-				message='Сотрудник не сможет войти в систему, но все его данные и история действий сохранятся.'
-				confirmText='Заблокировать'
-				variant='danger'
-				isLoading={deactivateDialog.isLoading}
-			/>
+					<ConfirmDialog
+						isOpen={deactivateDialog.isOpen}
+						onClose={deactivateDialog.close}
+						onConfirm={deactivateDialog.handleConfirm}
+						title='Заблокировать сотрудника?'
+						message='Сотрудник не сможет войти в систему, но все его данные и история действий сохранятся.'
+						confirmText='Заблокировать'
+						variant='danger'
+						isLoading={deactivateDialog.isLoading}
+					/>
 
-			<ConfirmDialog
-				isOpen={deleteDialog.isOpen}
-				onClose={deleteDialog.close}
-				onConfirm={deleteDialog.handleConfirm}
-				title='Удалить сотрудника навсегда?'
-				message='Это действие нельзя отменить. Все расходы этого сотрудника станут анонимными.'
-				confirmText='Удалить навсегда'
-				variant='danger'
-				isLoading={deleteDialog.isLoading}
-			/>
+					<ConfirmDialog
+						isOpen={deleteDialog.isOpen}
+						onClose={deleteDialog.close}
+						onConfirm={deleteDialog.handleConfirm}
+						title='Удалить сотрудника навсегда?'
+						message='Это действие нельзя отменить. Все расходы этого сотрудника станут анонимными.'
+						confirmText='Удалить навсегда'
+						variant='danger'
+						isLoading={deleteDialog.isLoading}
+					/>
+				</>
+			)}
 		</div>
 	)
 }

@@ -27,7 +27,7 @@ export const AuditLogFilters = ({
 	const [isFiltersVisible, setIsFiltersVisible] = useState(false)
 
 	const { data: usersData } = useUsers({ limit: 100 })
-	const users = usersData?.users || []
+	const users = usersData?.data || []
 
 	const handleChange = (key: keyof AuditLogFilterState, value: string) => {
 		setFilters((prev) => ({ ...prev, [key]: value || undefined }))

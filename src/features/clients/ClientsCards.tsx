@@ -1,8 +1,10 @@
-import { Badge, Card } from '@/components/ui'
-import { BaseSkeleton } from '@/components/ui/BaseSkeleton'
-import type { ClientListItem } from '@/entities/client/types'
 import { routes } from '@/shared/routes'
 import { cn, formatFullName } from '@/shared/utils'
+
+import { Badge, Card } from '@/components/ui'
+import { ClientCardSkeleton } from './skeleton/ClientCardSkeleton'
+
+import type { ClientListItem } from '@/entities/client/types'
 
 interface ClientsCardsProps {
 	className?: string
@@ -22,16 +24,11 @@ export const ClientsCards = ({
 	return (
 		<div className={cn(className)}>
 			{isLoading ? (
-				Array.from({ length: 5 }).map((_, i) => (
-					<div key={i} className='p-4 space-y-3'>
-						<BaseSkeleton className='w-3/4 h-5' />
-						<BaseSkeleton className='w-1/2 h-4' />
-						<div className='flex gap-2'>
-							<BaseSkeleton className='w-16 h-5' />
-							<BaseSkeleton className='w-16 h-5' />
-						</div>
-					</div>
-				))
+				<div className='flex flex-col gap-y-4'>
+					{Array.from({ length: 5 }).map((_, i) => (
+						<ClientCardSkeleton key={i} />
+					))}
+				</div>
 			) : clients.length === 0 ? (
 				<div className='p-8 text-center text-muted'>Клиенты не найдены</div>
 			) : (

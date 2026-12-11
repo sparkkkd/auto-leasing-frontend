@@ -9,12 +9,23 @@ import { formatCurrency, formatDate } from '@/shared/utils'
 
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useBreadcrumbs, useConfirmDialog } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
 
-import { Badge, Button, Card, ConfirmDialog, Spinner } from '@/components/ui'
-import { BackButton } from '@/components/ui/BackButton'
+import {
+	BackButton,
+	Badge,
+	Button,
+	Card,
+	ConfirmDialog,
+	Spinner,
+} from '@/components/ui'
 import { ExpenseFormModal } from '@/features/expenses/modal/ExpenseFormModal'
 
 export const ExpenseDetailsPage = () => {
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
+	const isAdmin = can(['ADMIN'])
+
 	const navigate = useNavigate()
 
 	const [isEditOpen, setIsEditOpen] = useState(false)
@@ -80,21 +91,26 @@ export const ExpenseDetailsPage = () => {
 						</div>
 					</div>
 					<div className='flex gap-2 shrink-0'>
-						<Button
-							variant='outline'
-							size='sm'
-							onClick={() => setIsEditOpen(true)}
-						>
-							Редактировать
-						</Button>
-						<Button
-							variant='danger'
-							size='sm'
-							onClick={handleDelete}
-							disabled={deleteMutation.isPending}
-						>
-							Удалить
-						</Button>
+						{isEmployee && (
+							<Button
+								variant='outline'
+								size='sm'
+								onClick={() => setIsEditOpen(true)}
+							>
+								Редактировать
+							</Button>
+						)}
+
+						{isAdmin && (
+							<Button
+								variant='danger'
+								size='sm'
+								onClick={handleDelete}
+								disabled={deleteMutation.isPending}
+							>
+								Удалить
+							</Button>
+						)}
 					</div>
 				</div>
 			</Card>
@@ -177,22 +193,26 @@ export const ExpenseDetailsPage = () => {
 				</Card>
 			)}
 
-			<ExpenseFormModal
-				expense={expense}
-				isOpen={isEditOpen}
-				onClose={() => setIsEditOpen(false)}
-			/>
+			{isEmployee && (
+				<ExpenseFormModal
+					expense={expense}
+					isOpen={isEditOpen}
+					onClose={() => setIsEditOpen(false)}
+				/>
+			)}
 
-			<ConfirmDialog
-				isOpen={confirmDialog.isOpen}
-				onClose={confirmDialog.close}
-				onConfirm={confirmDialog.handleConfirm}
-				title='Удалить расход?'
-				message={`Расход «${formatCurrency(expense.amount)}» будет удален. Это действие нельзя отменить.`}
-				confirmText='Удалить'
-				variant='danger'
-				isLoading={confirmDialog.isLoading}
-			/>
+			{isAdmin && (
+				<ConfirmDialog
+					isOpen={confirmDialog.isOpen}
+					onClose={confirmDialog.close}
+					onConfirm={confirmDialog.handleConfirm}
+					title='Удалить расход?'
+					message={`Расход «${formatCurrency(expense.amount)}» будет удален. Это действие нельзя отменить.`}
+					confirmText='Удалить'
+					variant='danger'
+					isLoading={confirmDialog.isLoading}
+				/>
+			)}
 		</div>
 	)
 }

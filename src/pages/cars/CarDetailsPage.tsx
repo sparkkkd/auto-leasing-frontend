@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom'
 
 import { useCarById } from '@/entities/car/hooks'
+import { useBreadcrumbs } from '@/shared/hooks'
 import { routes } from '@/shared/routes'
 
 import { Spinner } from '@/components/ui'
@@ -10,7 +11,6 @@ import { CarDetailsDeals } from '@/features/cars/car-details/CarDetailsDeals'
 import { CarDetailsHeader } from '@/features/cars/car-details/CarDetailsHeader'
 import { CarDetailsInfo } from '@/features/cars/car-details/CarDetailsInfo'
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
-import { useBreadcrumbs } from '@/shared/hooks'
 
 export const CarDetailsPage = () => {
 	const navigate = useNavigate()

@@ -3,12 +3,12 @@ import toast from 'react-hot-toast'
 import { useNavigate, useParams } from 'react-router-dom'
 
 import { useDeleteDocument, useDocumentById } from '@/entities/document/hooks'
+import { getApiErrorMessage } from '@/shared/api/api-error'
 import { DOCUMENT_TYPE_MAP } from '@/shared/constants'
+import { useBreadcrumbs, useConfirmDialog } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
 import { routes } from '@/shared/routes'
 import { formatDate, formatFileSize, formatFullName } from '@/shared/utils'
-
-import { getApiErrorMessage } from '@/shared/api/api-error'
-import { useBreadcrumbs, useConfirmDialog } from '@/shared/hooks'
 
 import {
 	BackButton,
@@ -23,6 +23,10 @@ import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
 import type { Meta } from '@/shared/types'
 
 export const DocumentDetailsPage = () => {
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
+	const isAdmin = can(['ADMIN'])
+
 	const navigate = useNavigate()
 
 	const [isEditOpen, setIsEditOpen] = useState(false)
@@ -183,21 +187,27 @@ export const DocumentDetailsPage = () => {
 						<Button variant='outline' size='sm'>
 							Скачать
 						</Button>
-						<Button
-							variant='outline'
-							size='sm'
-							onClick={() => setIsEditOpen(true)}
-						>
-							Редактировать
-						</Button>
-						<Button
-							variant='danger'
-							size='sm'
-							onClick={handleDelete}
-							disabled={deleteMutation.isPending}
-						>
-							Удалить
-						</Button>
+
+						{isEmployee && (
+							<Button
+								variant='outline'
+								size='sm'
+								onClick={() => setIsEditOpen(true)}
+							>
+								Редактировать
+							</Button>
+						)}
+
+						{isAdmin && (
+							<Button
+								variant='danger'
+								size='sm'
+								onClick={handleDelete}
+								disabled={deleteMutation.isPending}
+							>
+								Удалить
+							</Button>
+						)}
 					</div>
 				</div>
 			</Card>
@@ -293,22 +303,26 @@ export const DocumentDetailsPage = () => {
 				</Card>
 			)}
 
-			<DocumentFormModal
-				document={document}
-				isOpen={isEditOpen}
-				onClose={() => setIsEditOpen(false)}
-			/>
+			{isEmployee && (
+				<DocumentFormModal
+					document={document}
+					isOpen={isEditOpen}
+					onClose={() => setIsEditOpen(false)}
+				/>
+			)}
 
-			<ConfirmDialog
-				isOpen={confirmDialog.isOpen}
-				onClose={confirmDialog.close}
-				onConfirm={confirmDialog.handleConfirm}
-				title='Удалить документ?'
-				message={`Документ ${typeConfig.label} «${document.originalName}» будет удален. Это действие нельзя отменить.`}
-				confirmText='Удалить'
-				variant='danger'
-				isLoading={confirmDialog.isLoading}
-			/>
+			{isAdmin && (
+				<ConfirmDialog
+					isOpen={confirmDialog.isOpen}
+					onClose={confirmDialog.close}
+					onConfirm={confirmDialog.handleConfirm}
+					title='Удалить документ?'
+					message={`Документ ${typeConfig.label} «${document.originalName}» будет удален. Это действие нельзя отменить.`}
+					confirmText='Удалить'
+					variant='danger'
+					isLoading={confirmDialog.isLoading}
+				/>
+			)}
 		</div>
 	)
 }
