@@ -71,7 +71,7 @@ export const AuditLogFilters = ({
 					>
 						<div
 							className={cn(
-								'mb-4 space-y-4 p-4 bg-white rounded-xl border border-edge',
+								'mb-4 space-y-4 p-4 rounded-xl border border-edge',
 								className,
 							)}
 						>

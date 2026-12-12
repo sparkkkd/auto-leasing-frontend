@@ -8,6 +8,7 @@ import { Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
 import { CarDetailsClient } from '@/features/cars/car-details/CarDetailsClient'
 import { CarDetailsDeals } from '@/features/cars/car-details/CarDetailsDeals'
+import { CarDetailsExpenses } from '@/features/cars/car-details/CarDetailsExpenses'
 import { CarDetailsHeader } from '@/features/cars/car-details/CarDetailsHeader'
 import { CarDetailsInfo } from '@/features/cars/car-details/CarDetailsInfo'
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
@@ -50,6 +51,10 @@ export const CarDetailsPage = () => {
 			{car.clientId && car.client && <CarDetailsClient client={car.client} />}
 
 			{car.deals.length > 0 && <CarDetailsDeals deals={car.deals} />}
+
+			{car.expenses.length > 0 && (
+				<CarDetailsExpenses expenses={car.expenses} />
+			)}
 		</div>
 	)
 }

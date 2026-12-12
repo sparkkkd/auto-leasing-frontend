@@ -4,7 +4,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { routes } from '@/shared/routes'
 
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute'
-
+import { ScrollToTop } from '@/shared/components/ScrollToTop'
 import { MainLayout } from '@/widgets/MainLayout'
 
 import { AuditLogDetailsPage } from '@/pages/AuditLogs/AuditLogDetailsPage'
@@ -32,6 +32,8 @@ import { PaymentsPage } from '@/pages/Payments/PaymentsPage'
 function App() {
 	return (
 		<>
+			<ScrollToTop />
+
 			<Routes>
 				{/* Public routes */}
 				<Route path={routes.login} element={<LoginPage />} />

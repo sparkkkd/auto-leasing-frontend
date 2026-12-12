@@ -50,6 +50,7 @@ export const useCreateExpense = () => {
 			createExpenseApi(formValuesToPayload(values)).then((res) => res.data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: queryKeys.expenses.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.cars.lists() })
 			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})

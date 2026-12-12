@@ -1,17 +1,33 @@
-import { Badge, Card } from '@/components/ui'
+import { Button, Card } from '@/components/ui'
 import type { DealPayment } from '@/entities/deal/types'
-import { formatCurrency, formatDate } from '@/shared/utils'
+import type { PaymentDirection } from '@/entities/payment'
+import { DealDetailsPaymentCards } from '@/features/deals/deals-details/DealDetailsPaymentCards'
+import { DealDetailsPaymentTable } from '@/features/deals/deals-details/DealDetailsPaymentTable'
+import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 interface DealDetailsPaymentsProps {
 	payments: DealPayment[]
 }
 
-const DIRECTION_MAP = {
-	CLIENT_TO_COMPANY: { label: 'От клиента', variant: 'success' as const },
-	COMPANY_TO_INVESTOR: { label: 'Инвестору', variant: 'info' as const },
-}
+type FilterDirection = PaymentDirection | 'ALL'
+
+const FILTER_OPTIONS: { value: FilterDirection; label: string }[] = [
+	{ value: 'ALL', label: 'Все' },
+	{ value: 'CLIENT_TO_COMPANY', label: 'От клиента' },
+	{ value: 'COMPANY_TO_INVESTOR', label: 'Инвестору' },
+]
 
 export const DealDetailsPayments = ({ payments }: DealDetailsPaymentsProps) => {
+	const navigate = useNavigate()
+
+	const [filter, setFilter] = useState<FilterDirection>('ALL')
+
+	const filteredPayments = useMemo(() => {
+		if (filter === 'ALL') return payments
+		return payments.filter((p) => p.direction === filter)
+	}, [payments, filter])
+
 	if (payments.length === 0) {
 		return (
 			<Card className='p-4 md:p-6'>
@@ -22,50 +38,35 @@ export const DealDetailsPayments = ({ payments }: DealDetailsPaymentsProps) => {
 	}
 
 	return (
-		<Card padding='none'>
-			<div className='p-4'>
+		<Card className='p-4 md:p-0'>
+			<div className='md:p-4'>
 				<h2 className='text-lg font-semibold'>История платежей</h2>
 			</div>
+
+			<div className='my-4 md:px-4 md:mt-0 flex gap-2'>
+				{FILTER_OPTIONS.map((option) => (
+					<Button
+						key={option.value}
+						size='sm'
+						variant={filter === option.value ? 'primary' : 'outline'}
+						onClick={() => setFilter(option.value)}
+					>
+						{option.label}
+					</Button>
+				))}
+			</div>
 			<div className='overflow-x-auto'>
-				<table className='w-full text-sm'>
-					<thead>
-						<tr className='bg-wash '>
-							<th className='text-left py-3 px-4 font-medium text-muted'>
-								Дата
-							</th>
-							<th className='text-left py-3 px-4 font-medium text-muted'>
-								Направление
-							</th>
-							<th className='text-left py-3 px-4 font-medium text-muted'>
-								Сумма
-							</th>
-							<th className='text-left py-3 px-4 font-medium text-muted'>
-								Комментарий
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{payments.map((payment) => (
-							<tr
-								key={payment.id}
-								className='border-b border-edge last:border-b-0'
-							>
-								<td className='py-3 px-4'>{formatDate(payment.paymentDate)}</td>
-								<td className='py-3 px-4'>
-									<Badge variant={DIRECTION_MAP[payment.direction].variant}>
-										{DIRECTION_MAP[payment.direction].label}
-									</Badge>
-								</td>
-								<td className='py-3 px-4 font-medium'>
-									{formatCurrency(payment.amount)}
-								</td>
-								<td className='py-3 px-4 text-muted'>
-									{payment.comments || '—'}
-								</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
+				<DealDetailsPaymentTable
+					className='hidden md:table'
+					payments={filteredPayments}
+					onClick={navigate}
+				/>
+
+				<DealDetailsPaymentCards
+					className='md:hidden'
+					payments={filteredPayments}
+					onClick={navigate}
+				/>
 			</div>
 		</Card>
 	)

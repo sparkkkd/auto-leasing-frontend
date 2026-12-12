@@ -1,7 +1,11 @@
 import { cn } from '@/shared/utils'
 
+import { InfoIcon, WarningIcon } from '@/shared/icons'
+
 import { Button } from './Button'
 import { Modal } from './Modal'
+
+import type { ReactElement } from 'react'
 
 type ConfirmVariant = 'danger' | 'warning' | 'info'
 
@@ -19,21 +23,21 @@ interface ConfirmDialogProps {
 
 const VARIANT_STYLES: Record<
 	ConfirmVariant,
-	{ button: string; icon: string; iconBg: string }
+	{ button: string; icon: ReactElement; iconBg: string }
 > = {
 	danger: {
 		button: 'bg-red-600 hover:bg-red-700 text-white',
-		icon: '⚠️',
-		iconBg: 'bg-red-100 text-red-600',
+		icon: <WarningIcon className='-translate-y-[1.5px]' />,
+		iconBg: 'bg-red-100 text-red-500',
 	},
 	warning: {
 		button: 'bg-amber-500 hover:bg-amber-600 text-white',
-		icon: '⚠️',
+		icon: <WarningIcon className='-translate-y-[1.5px]' />,
 		iconBg: 'bg-amber-100 text-amber-600',
 	},
 	info: {
 		button: 'bg-blue-600 hover:bg-blue-700 text-white',
-		icon: 'ℹ️',
+		icon: <InfoIcon className='-translate-y-[1.5px]' />,
 		iconBg: 'bg-blue-100 text-blue-600',
 	},
 }
@@ -71,7 +75,7 @@ export const ConfirmDialog = ({
 					>
 						{styles.icon}
 					</div>
-					<p className='text-sm text-ink pt-2'>{message}</p>
+					<p className='text-sm'>{message}</p>
 				</div>
 
 				<div className='flex items-center justify-end gap-2 pt-2 border-t border-edge'>

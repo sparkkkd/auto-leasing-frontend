@@ -1,8 +1,10 @@
-import { Badge, BaseSkeleton } from '@/components/ui'
 import { CAR_STATUS_MAP } from '@/entities/car'
-import type { CarListItem } from '@/entities/car/types'
 import { routes } from '@/shared/routes'
 import { cn, formatCurrency } from '@/shared/utils'
+
+import { Badge, BaseSkeleton } from '@/components/ui'
+
+import type { CarListItem } from '@/entities/car/types'
 
 interface CarsTableProps {
 	className?: string

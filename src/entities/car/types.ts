@@ -16,6 +16,17 @@ export interface CarDealListItem {
 	contractNumber: string
 }
 
+export interface CarExpense {
+	id: string
+	amount: string
+	comments: string | null
+	createdAt: string
+	author: {
+		id: string
+		name: string
+	} | null
+}
+
 export interface CarListItem {
 	id: string
 	make: string
@@ -54,6 +65,7 @@ export interface CarDetails extends CarListItem {
 	updatedAt: string
 	clientId: string | null
 	deals: CarDealDetails[]
+	expenses: CarExpense[]
 }
 
 export type CreateCarInput = {

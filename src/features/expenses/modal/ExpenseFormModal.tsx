@@ -4,17 +4,18 @@ import { useForm, useWatch } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
 import { useCars } from '@/entities/car/hooks'
+import { EXPENSE_TYPE_OPTIONS } from '@/entities/expense'
 import { useCreateExpense, useUpdateExpense } from '@/entities/expense/hooks'
 import {
 	expenseFormSchema,
 	type ExpenseFormValues,
 } from '@/entities/expense/schemas'
+import { getApiErrorMessage } from '@/shared/api/api-error'
 import { cn, formInputClass } from '@/shared/utils'
 
 import { Button, FormField, Modal } from '@/components/ui'
-import { EXPENSE_TYPE_OPTIONS } from '@/entities/expense'
+
 import type { ExpenseDetails } from '@/entities/expense/types'
-import { getApiErrorMessage } from '@/shared/api/api-error'
 
 interface ExpenseFormModalProps {
 	isOpen: boolean
@@ -147,7 +148,7 @@ export const ExpenseFormModal = ({
 							<option value=''>Выберите машину</option>
 							{cars.map((car) => (
 								<option key={car.id} value={car.id}>
-									{car.make} {car.model} {car.licensePlate || ''}
+									{car.make} {car.model} {car.year} {car.licensePlate || ''}
 								</option>
 							))}
 						</select>
