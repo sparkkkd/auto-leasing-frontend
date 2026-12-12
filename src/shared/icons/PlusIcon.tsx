@@ -1,10 +1,12 @@
 interface PlusIconProps {
+	className?: string
 	color?: string
 }
 
-export const PlusIcon = ({ color = '#216748' }: PlusIconProps) => {
+export const PlusIcon = ({ color, className }: PlusIconProps) => {
 	return (
 		<svg
+			className={className}
 			width='16'
 			height='16'
 			viewBox='0 0 16 16'
@@ -16,14 +18,14 @@ export const PlusIcon = ({ color = '#216748' }: PlusIconProps) => {
 				strokeWidth='1.13333'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M8 3.33334V12.6667'
 				strokeWidth='1.13333'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color}
+				stroke={color || 'currentColor'}
 			/>
 		</svg>
 	)

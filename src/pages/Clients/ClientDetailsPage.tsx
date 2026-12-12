@@ -22,6 +22,8 @@ import { DocumentsSection } from '@/features/documents/DocumentsSection'
 import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
 
 import type { PaymentScheduleItem } from '@/entities/client'
+import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
+import { formatFullName } from '@/shared/utils'
 
 export const ClientDetailsPage = () => {
 	const navigate = useNavigate()
@@ -30,6 +32,8 @@ export const ClientDetailsPage = () => {
 
 	const { can } = useCan()
 	const isEmployee = can(['MANAGER', 'ADMIN'])
+
+	const [isDocModalOpen, setIsDocModalOpen] = useState(false)
 
 	const { id } = useParams<{ id: string }>()
 
@@ -65,6 +69,15 @@ export const ClientDetailsPage = () => {
 		}
 	}
 
+	const handleDocumentSuccess = () => {
+		if (client?.id) {
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.clients.detail(client.id),
+			})
+			queryClient.invalidateQueries({ queryKey: queryKeys.documents.lists() })
+		}
+	}
+
 	useBreadcrumbs([
 		'Рабочее пространство',
 		'Клиенты',
@@ -78,6 +91,12 @@ export const ClientDetailsPage = () => {
 			</div>
 		)
 	}
+
+	const clientDisplayName = formatFullName(
+		client.lastName,
+		client.firstName,
+		client.middleName,
+	)
 
 	return (
 		<div className='space-y-6'>
@@ -94,6 +113,8 @@ export const ClientDetailsPage = () => {
 				<DocumentsSection
 					documents={client.documents}
 					title='Документы клиента'
+					canAdd={isEmployee}
+					onAddDocument={() => setIsDocModalOpen(true)}
 				/>
 			)}
 
@@ -120,6 +141,19 @@ export const ClientDetailsPage = () => {
 					dealId={selectedDealId}
 					initialValues={initialPaymentValues}
 					onSuccess={handlePaymentSuccess}
+				/>
+			)}
+
+			{isEmployee && (
+				<DocumentFormModal
+					isOpen={isDocModalOpen}
+					onClose={() => setIsDocModalOpen(false)}
+					preselectedEntity={{
+						type: 'client',
+						id: client.id,
+						displayName: clientDisplayName,
+					}}
+					onSuccess={handleDocumentSuccess}
 				/>
 			)}
 		</div>

@@ -1,7 +1,11 @@
+import { useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
 import { useCarById } from '@/entities/car/hooks'
 import { useBreadcrumbs } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
+import { queryKeys } from '@/shared/lib/queryKeys'
 import { routes } from '@/shared/routes'
 
 import { Spinner } from '@/components/ui'
@@ -12,9 +16,17 @@ import { CarDetailsExpenses } from '@/features/cars/car-details/CarDetailsExpens
 import { CarDetailsHeader } from '@/features/cars/car-details/CarDetailsHeader'
 import { CarDetailsInfo } from '@/features/cars/car-details/CarDetailsInfo'
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
+import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
 
 export const CarDetailsPage = () => {
 	const navigate = useNavigate()
+
+	const queryClient = useQueryClient()
+
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
+
+	const [isDocModalOpen, setIsDocModalOpen] = useState(false)
 
 	const { id } = useParams<{ id: string }>()
 	const { data: car, isLoading } = useCarById(id || '')
@@ -25,6 +37,13 @@ export const CarDetailsPage = () => {
 		car ? `${car.make} ${car.model} ${car.year}` : '',
 	])
 
+	const handleDocumentSuccess = () => {
+		if (car?.id) {
+			queryClient.invalidateQueries({ queryKey: queryKeys.cars.detail(car.id) })
+			queryClient.invalidateQueries({ queryKey: queryKeys.documents.lists() })
+		}
+	}
+
 	if (isLoading || !car) {
 		return (
 			<div className='flex items-center justify-center min-h-[400px]'>
@@ -32,6 +51,8 @@ export const CarDetailsPage = () => {
 			</div>
 		)
 	}
+
+	const carDisplayName = `${car.make} ${car.model} ${car.year} ${car.licensePlate ? `(${car.licensePlate})` : ''}`
 
 	return (
 		<div className='space-y-6'>
@@ -45,6 +66,8 @@ export const CarDetailsPage = () => {
 					documents={car.documents}
 					title='Документы автомобиля'
 					showExpiryStatus={true}
+					canAdd={isEmployee}
+					onAddDocument={() => setIsDocModalOpen(true)}
 				/>
 			)}
 
@@ -54,6 +77,19 @@ export const CarDetailsPage = () => {
 
 			{car.expenses.length > 0 && (
 				<CarDetailsExpenses expenses={car.expenses} />
+			)}
+
+			{isEmployee && (
+				<DocumentFormModal
+					isOpen={isDocModalOpen}
+					onClose={() => setIsDocModalOpen(false)}
+					preselectedEntity={{
+						type: 'car',
+						id: car.id,
+						displayName: carDisplayName,
+					}}
+					onSuccess={handleDocumentSuccess}
+				/>
 			)}
 		</div>
 	)

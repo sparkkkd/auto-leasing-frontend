@@ -21,6 +21,7 @@ import { DealDetailsParties } from '@/features/deals/deals-details/DealDetailsPa
 import { DealDetailsPayments } from '@/features/deals/deals-details/DealDetailsPayments'
 import { DealDetailsPaymentSchedule } from '@/features/deals/deals-details/DealDetailsPaymentSchedule'
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
+import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
 import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
 
 export const DealDetailsPage = () => {
@@ -30,6 +31,8 @@ export const DealDetailsPage = () => {
 
 	const { can } = useCan()
 	const isEmployee = can(['MANAGER', 'ADMIN'])
+
+	const [isDocModalOpen, setIsDocModalOpen] = useState(false)
 
 	const { id } = useParams<{ id: string }>()
 	const { data: deal, isLoading } = useDealById(id || '')
@@ -47,28 +50,6 @@ export const DealDetailsPage = () => {
 		amount: string
 	} | null>(null)
 
-	const handlePaymentClick = (payment: PaymentScheduleItem) => {
-		if (!payment.paymentId && payment.status !== 'paid' && isEmployee) {
-			setInitialPaymentValues({
-				paymentDate: payment.dueDate,
-				amount: payment.amount?.toString() || deal!.monthlyPayment.toString(),
-			})
-			setIsPaymentModalOpen(true)
-		} else if (payment.paymentId && payment.status == 'paid') {
-			navigate(routes.payments.details(payment.paymentId))
-		} else {
-			return
-		}
-	}
-
-	const handlePaymentSuccess = () => {
-		if (deal?.client.id) {
-			queryClient.invalidateQueries({
-				queryKey: queryKeys.clients.paymentSchedule(deal.client.id),
-			})
-		}
-	}
-
 	useBreadcrumbs([
 		'Рабочее пространство',
 		'Сделки',
@@ -83,6 +64,37 @@ export const DealDetailsPage = () => {
 		)
 	}
 
+	const handlePaymentClick = (payment: PaymentScheduleItem) => {
+		if (!payment.paymentId && payment.status !== 'paid' && isEmployee) {
+			setInitialPaymentValues({
+				paymentDate: payment.dueDate,
+				amount: payment.amount?.toString() || deal!.monthlyPayment.toString(),
+			})
+			setIsPaymentModalOpen(true)
+		} else if (payment.paymentId && payment.status == 'paid') {
+			navigate(routes.payments.details(payment.paymentId))
+		} else {
+			return
+		}
+	}
+
+	const handleDocumentSuccess = () => {
+		if (deal.id) {
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.clients.detail(deal.id),
+			})
+			queryClient.invalidateQueries({ queryKey: queryKeys.documents.lists() })
+		}
+	}
+
+	const handlePaymentSuccess = () => {
+		if (deal?.client.id) {
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.clients.paymentSchedule(deal.client.id),
+			})
+		}
+	}
+
 	return (
 		<div className='space-y-6'>
 			<BackButton onClick={() => navigate(routes.deals.list)} />
@@ -95,10 +107,12 @@ export const DealDetailsPage = () => {
 
 			<DealDetailsContractScans deal={deal} />
 
-			{deal.documents && deal.documents.length > 0 && (
+			{deal.documents && (
 				<DocumentsSection
 					documents={deal.documents}
-					title='Дополнительные документы'
+					title='Документы сделки'
+					canAdd={isEmployee}
+					onAddDocument={() => setIsDocModalOpen(true)}
 				/>
 			)}
 
@@ -112,17 +126,32 @@ export const DealDetailsPage = () => {
 				/>
 			)}
 
-			<PaymentFormModal
-				isOpen={isPaymentModalOpen}
-				onClose={() => {
-					setIsPaymentModalOpen(false)
-					setInitialPaymentValues(null)
-				}}
-				dealId={deal.id}
-				initialValues={initialPaymentValues}
-				dealContractNumber={deal.contractNumber}
-				onSuccess={handlePaymentSuccess}
-			/>
+			{isEmployee && (
+				<PaymentFormModal
+					isOpen={isPaymentModalOpen}
+					onClose={() => {
+						setIsPaymentModalOpen(false)
+						setInitialPaymentValues(null)
+					}}
+					dealId={deal.id}
+					initialValues={initialPaymentValues}
+					dealContractNumber={deal.contractNumber}
+					onSuccess={handlePaymentSuccess}
+				/>
+			)}
+
+			{isEmployee && (
+				<DocumentFormModal
+					isOpen={isDocModalOpen}
+					onClose={() => setIsDocModalOpen(false)}
+					preselectedEntity={{
+						type: 'deal',
+						id: deal.id,
+						displayName: deal.contractNumber,
+					}}
+					onSuccess={handleDocumentSuccess}
+				/>
+			)}
 		</div>
 	)
 }

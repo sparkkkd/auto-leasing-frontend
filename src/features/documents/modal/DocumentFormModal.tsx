@@ -3,35 +3,47 @@ import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { buildFormData } from '@/entities/document'
+import { useCars } from '@/entities/car'
+import { useClients } from '@/entities/client'
+import { useDeals } from '@/entities/deal'
+import {
+	buildFormData,
+	ENTITY_ALLOWED_DOCUMENT_TYPES,
+	type EntityTypeKey,
+} from '@/entities/document'
 import { useUpdateDocument, useUploadDocument } from '@/entities/document/hooks'
 import {
 	documentFormSchema,
 	type DocumentFormValues,
 } from '@/entities/document/schemas'
+import { useInvestors } from '@/entities/investor'
+import { usePayments } from '@/entities/payment'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { DOCUMENT_TYPE_MAP } from '@/shared/constants'
 import { cn, formatInputDate, formInputClass } from '@/shared/utils'
 
 import { Button, FormField, Modal } from '@/components/ui'
 
-import { useCars } from '@/entities/car'
-import { useClients } from '@/entities/client'
-import { useDeals } from '@/entities/deal'
 import type { DocumentListItem } from '@/entities/document/types'
-import { useInvestors } from '@/entities/investor'
-import { usePayments } from '@/entities/payment'
 
 interface DocumentFormModalProps {
 	isOpen: boolean
 	onClose: () => void
 	document?: DocumentListItem | null
+	preselectedEntity?: {
+		type: EntityTypeKey
+		id: string
+		displayName: string
+	}
+	onSuccess?: () => void
 }
 
 export const DocumentFormModal = ({
 	isOpen,
 	onClose,
 	document,
+	preselectedEntity,
+	onSuccess,
 }: DocumentFormModalProps) => {
 	const isEdit = !!document
 	const title = isEdit ? 'Редактировать документ' : 'Новый документ'
@@ -41,7 +53,6 @@ export const DocumentFormModal = ({
 
 	const [selectedFile, setSelectedFile] = useState<File | null>(null)
 	const [fileKey, setFileKey] = useState(0)
-
 	const fileInputRef = useRef<HTMLInputElement>(null)
 
 	const { data: clientsData } = useClients({ limit: 1000 })
@@ -55,6 +66,10 @@ export const DocumentFormModal = ({
 	const cars = carsData?.data ?? []
 	const deals = dealsData?.data ?? []
 	const payments = paymentsData?.data ?? []
+
+	const allowedTypes = preselectedEntity
+		? ENTITY_ALLOWED_DOCUMENT_TYPES[preselectedEntity.type]
+		: (Object.keys(DOCUMENT_TYPE_MAP) as (keyof typeof DOCUMENT_TYPE_MAP)[])
 
 	const form = useForm<DocumentFormValues>({
 		resolver: zodResolver(documentFormSchema),
@@ -76,7 +91,7 @@ export const DocumentFormModal = ({
 
 		if (document) {
 			form.reset({
-				type: document.type,
+				type: document.type || 'OTHER',
 				clientId: document.clientId || '',
 				investorId: document.investorId || '',
 				dealId: document.dealId || '',
@@ -87,8 +102,8 @@ export const DocumentFormModal = ({
 				notes: (document.notes || []).join('\n'),
 			})
 		} else {
-			form.reset({
-				type: 'OTHER',
+			const baseValues: DocumentFormValues = {
+				type: allowedTypes[0] || 'OTHER',
 				clientId: '',
 				investorId: '',
 				dealId: '',
@@ -97,10 +112,18 @@ export const DocumentFormModal = ({
 				expiresAt: '',
 				comments: '',
 				notes: '',
-			})
+			}
+
+			if (preselectedEntity) {
+				const entityKey =
+					`${preselectedEntity.type}Id` as keyof DocumentFormValues
+				// @ts-expect-error - //
+				baseValues[entityKey] = preselectedEntity.id
+			}
+
+			form.reset(baseValues)
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isOpen, document])
+	}, [isOpen, document, preselectedEntity, form, allowedTypes])
 
 	const isSubmitting = uploadMutation.isPending || updateMutation.isPending
 
@@ -135,6 +158,7 @@ export const DocumentFormModal = ({
 		promise
 			.then(() => {
 				resetFile()
+				onSuccess?.()
 				onClose()
 			})
 			.catch(() => {})
@@ -159,115 +183,130 @@ export const DocumentFormModal = ({
 							'cursor-pointer',
 						)}
 					>
-						{Object.entries(DOCUMENT_TYPE_MAP).map(([value, meta]) => (
-							<option key={value} value={value}>
-								{meta.label}
+						{allowedTypes.map((type) => (
+							<option key={type} value={type}>
+								{DOCUMENT_TYPE_MAP[type].label}
 							</option>
 						))}
 					</select>
 				</FormField>
 
 				<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
-					<FormField
-						label='Клиент'
-						error={form.formState.errors.clientId?.message}
-					>
-						<select
-							{...form.register('clientId')}
-							className={cn(
-								formInputClass(!!form.formState.errors.clientId),
-								'cursor-pointer',
-							)}
-						>
-							<option value=''>Не выбран</option>
-							{clients.map((client) => (
-								<option key={client.id} value={client.id}>
-									{client.lastName} {client.firstName} {client.middleName || ''}
-								</option>
-							))}
-						</select>
-					</FormField>
+					{preselectedEntity ? (
+						<FormField label='Привязано к'>
+							<input
+								type='text'
+								disabled
+								value={preselectedEntity.displayName}
+								className={cn(
+									formInputClass(false),
+									'bg-wash/50 text-muted cursor-not-allowed',
+								)}
+							/>
+						</FormField>
+					) : (
+						<>
+							<FormField
+								label='Клиент'
+								error={form.formState.errors.clientId?.message}
+							>
+								<select
+									{...form.register('clientId')}
+									className={cn(
+										formInputClass(!!form.formState.errors.clientId),
+										'cursor-pointer',
+									)}
+								>
+									<option value=''>Не выбран</option>
+									{clients.map((c) => (
+										<option key={c.id} value={c.id}>
+											{c.lastName} {c.firstName} {c.middleName}
+										</option>
+									))}
+								</select>
+							</FormField>
 
-					<FormField
-						label='Инвестор'
-						error={form.formState.errors.investorId?.message}
-					>
-						<select
-							{...form.register('investorId')}
-							className={cn(
-								formInputClass(!!form.formState.errors.investorId),
-								'cursor-pointer',
-							)}
-						>
-							<option value=''>Не выбран</option>
-							{investors.map((investor) => (
-								<option key={investor.id} value={investor.id}>
-									{investor.name}
-								</option>
-							))}
-						</select>
-					</FormField>
+							<FormField
+								label='Инвестор'
+								error={form.formState.errors.investorId?.message}
+							>
+								<select
+									{...form.register('investorId')}
+									className={cn(
+										formInputClass(!!form.formState.errors.investorId),
+										'cursor-pointer',
+									)}
+								>
+									<option value=''>Не выбран</option>
+									{investors.map((i) => (
+										<option key={i.id} value={i.id}>
+											{i.name}
+										</option>
+									))}
+								</select>
+							</FormField>
 
-					<FormField
-						label='Сделка'
-						error={form.formState.errors.dealId?.message}
-					>
-						<select
-							{...form.register('dealId')}
-							className={cn(
-								formInputClass(!!form.formState.errors.dealId),
-								'cursor-pointer',
-							)}
-						>
-							<option value=''>Не выбран</option>
-							{deals.map((deal) => (
-								<option key={deal.id} value={deal.id}>
-									{deal.contractNumber}
-								</option>
-							))}
-						</select>
-					</FormField>
+							<FormField
+								label='Сделка'
+								error={form.formState.errors.dealId?.message}
+							>
+								<select
+									{...form.register('dealId')}
+									className={cn(
+										formInputClass(!!form.formState.errors.dealId),
+										'cursor-pointer',
+									)}
+								>
+									<option value=''>Не выбрана</option>
+									{deals.map((d) => (
+										<option key={d.id} value={d.id}>
+											{d.contractNumber}
+										</option>
+									))}
+								</select>
+							</FormField>
 
-					<FormField
-						label='Платеж'
-						error={form.formState.errors.paymentId?.message}
-					>
-						<select
-							{...form.register('paymentId')}
-							className={cn(
-								formInputClass(!!form.formState.errors.paymentId),
-								'cursor-pointer',
-							)}
-						>
-							<option value=''>Не выбран</option>
-							{payments.map((payment) => (
-								<option key={payment.id} value={payment.id}>
-									{payment.deal?.contractNumber} —{' '}
-									{new Date(payment.paymentDate).toLocaleDateString()}
-								</option>
-							))}
-						</select>
-					</FormField>
+							<FormField
+								label='Платеж'
+								error={form.formState.errors.paymentId?.message}
+							>
+								<select
+									{...form.register('paymentId')}
+									className={cn(
+										formInputClass(!!form.formState.errors.paymentId),
+										'cursor-pointer',
+									)}
+								>
+									<option value=''>Не выбран</option>
+									{payments.map((p) => (
+										<option key={p.id} value={p.id}>
+											{p.deal?.contractNumber}
+										</option>
+									))}
+								</select>
+							</FormField>
 
-					<FormField
-						label='Машина'
-						error={form.formState.errors.carId?.message}
-					>
-						<select
-							{...form.register('carId')}
-							className={cn(
-								formInputClass(!!form.formState.errors.carId),
-								'cursor-pointer',
-							)}
-						>
-							<option value=''>Не выбран</option>
-							{cars.map((car) => (
-								<option key={car.id} value={car.id}>
-									{car.make} {car.model} {car.licensePlate || ''}
-								</option>
-							))}
-						</select>
-					</FormField>
+							<FormField
+								label='Машина'
+								error={form.formState.errors.carId?.message}
+							>
+								<select
+									{...form.register('carId')}
+									className={cn(
+										formInputClass(!!form.formState.errors.carId),
+										'cursor-pointer',
+									)}
+								>
+									<option value=''>Не выбрана</option>
+									{cars.map((c) => (
+										<option key={c.id} value={c.id}>
+											{c.make} {c.model} {c.licensePlate || ''}
+										</option>
+									))}
+								</select>
+							</FormField>
+						</>
+					)}
 				</div>
 
 				<FormField
@@ -351,17 +390,18 @@ export const DocumentFormModal = ({
 
 				<div className='flex items-center justify-end gap-2 pt-4 border-t border-edge'>
 					<Button
-						className='text-sm'
 						type='button'
 						variant='outline'
-						onClick={onClose}
+						size='sm'
+						onClick={handleClose}
 						disabled={isSubmitting}
 					>
 						Отмена
 					</Button>
 					<Button
-						className='text-sm text-wash'
 						type='submit'
+						size='sm'
+						className='text-wash'
 						disabled={isSubmitting}
 					>
 						{isSubmitting
