@@ -1,6 +1,7 @@
 import {
 	formatCurrency,
 	formatDateTime,
+	formatDateValue,
 	formatPhone,
 	isIsoDateString,
 } from '@/shared/utils'
@@ -169,10 +170,15 @@ const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
 	purchasePrice: (v) => formatCurrency(v as number | string | null | undefined),
 	sellingPrice: (v) => formatCurrency(v as number | string | null | undefined),
 
-	contractDate: (v) => formatDateTime(v as string | Date | null | undefined),
-	createdAt: (v) => formatDateTime(v as string | Date | null | undefined),
-	updatedAt: (v) => formatDateTime(v as string | Date | null | undefined),
-	paymentDate: (v) => formatDateTime(v as string | Date | null | undefined),
+	contractDate: formatDateValue,
+	createdAt: formatDateValue,
+	updatedAt: formatDateValue,
+	paymentDate: formatDateValue,
+	startDate: formatDateValue,
+	endDate: formatDateValue,
+	dueDate: formatDateValue,
+	paidAt: formatDateValue,
+	expiresAt: formatDateValue,
 
 	isActive: (v) => (v === true || v === 'true' ? 'Активен' : 'Неактивен'),
 
@@ -192,6 +198,7 @@ const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
 			ACTIVE: 'Активна',
 			COMPLETED: 'Завершена',
 			CANCELLED: 'Отменена',
+			TERMINATED: 'Расторгнута',
 
 			IN_STOCK: 'На складе',
 			IN_WORK: 'В работе',
@@ -203,6 +210,22 @@ const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
 			SEIZED: 'Изъята',
 		}
 		return statusMap[String(v)] || String(v)
+	},
+
+	type: (v) => {
+		const typeMap: Record<string, string> = {
+			CLIENT_DOCUMENT: 'Документ клиента',
+			INVESTOR_DOCUMENT: 'Документ инвестора',
+			CONTRACT_SCAN: 'Скан договора',
+			PAYMENT_RECEIPT: 'Платёжное поручение',
+			PTS: 'ПТС',
+			STS: 'СТС',
+			INSURANCE: 'Страховка',
+			INVESTMENT_CONTRACT: 'Инвестиционный договор',
+			DCP: 'ДКП',
+			OTHER: 'Другое',
+		}
+		return typeMap[String(v)] || String(v)
 	},
 }
 

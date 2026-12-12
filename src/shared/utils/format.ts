@@ -219,3 +219,44 @@ export const formatDateForApi = (date: string | null | undefined): string => {
 	if (date.includes('T')) return date
 	return `${date}T00:00:00.000Z`
 }
+
+export const parseDate = (value: string): Date | null => {
+	if (/^\d{4}-\d{2}-\d{2}T/.test(value)) {
+		const date = new Date(value)
+		return isNaN(date.getTime()) ? null : date
+	}
+
+	if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+		const date = new Date(`${value}T00:00:00`)
+		return isNaN(date.getTime()) ? null : date
+	}
+
+	if (/^\d{2}\.\d{2}\.\d{4}$/.test(value)) {
+		const [day, month, year] = value.split('.')
+		const date = new Date(`${year}-${month}-${day}T00:00:00`)
+		return isNaN(date.getTime()) ? null : date
+	}
+
+	return null
+}
+
+export const formatDateValue = (value: unknown): string => {
+	if (value === null || value === undefined) return '—'
+
+	let strValue = String(value).trim()
+	if (!strValue) return '—'
+
+	if (
+		(strValue.startsWith('"') && strValue.endsWith('"')) ||
+		(strValue.startsWith("'") && strValue.endsWith("'"))
+	) {
+		strValue = strValue.slice(1, -1)
+	}
+
+	const date = parseDate(strValue)
+	if (date) {
+		return formatDate(date.toISOString())
+	}
+
+	return strValue
+}

@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
 import { useCars } from '@/entities/car/hooks'
@@ -65,6 +65,59 @@ export const DealFormModal = ({
 		},
 	})
 
+	const startDate = useWatch({ control: form.control, name: 'startDate' })
+	const endDate = useWatch({ control: form.control, name: 'endDate' })
+	const firstPayment = useWatch({ control: form.control, name: 'firstPayment' })
+	const finalCarPrice = useWatch({
+		control: form.control,
+		name: 'finalCarPrice',
+	})
+	const clientTotalAmount = useWatch({
+		control: form.control,
+		name: 'clientTotalAmount',
+	})
+	const term = useWatch({ control: form.control, name: 'term' })
+
+	useEffect(() => {
+		if (startDate && endDate) {
+			const calculatedTerm = calculateTermInMonths(startDate, endDate)
+			if (calculatedTerm > 0 && String(calculatedTerm) !== term) {
+				form.setValue('term', String(calculatedTerm), { shouldValidate: true })
+			}
+		}
+	}, [startDate, endDate, term, form])
+
+	useEffect(() => {
+		const fcp = parseFloat(finalCarPrice || '0')
+		const fp = parseFloat(firstPayment || '0')
+
+		if (!isNaN(fcp) && !isNaN(fp)) {
+			const remaining = Math.max(0, fcp - fp)
+			const remainingStr = String(remaining)
+
+			if (form.getValues('clientTotalAmount') !== remainingStr) {
+				form.setValue('clientTotalAmount', remainingStr, {
+					shouldValidate: true,
+				})
+			}
+		}
+	}, [finalCarPrice, firstPayment, form])
+
+	useEffect(() => {
+		const cp = parseFloat(clientTotalAmount || '0')
+		const fp = parseFloat(firstPayment || '0')
+		const t = parseInt(term || '0', 10)
+
+		if (!isNaN(cp) && !isNaN(fp) && !isNaN(t) && t > 0) {
+			const monthly = calculateMonthlyPayment(cp, fp, t)
+			const monthlyStr = monthly > 0 ? String(monthly) : '0'
+
+			if (form.getValues('monthlyPayment') !== monthlyStr) {
+				form.setValue('monthlyPayment', monthlyStr, { shouldValidate: true })
+			}
+		}
+	}, [clientTotalAmount, firstPayment, term, form])
+
 	useEffect(() => {
 		if (!isOpen) return
 
@@ -109,36 +162,9 @@ export const DealFormModal = ({
 				notes: '',
 			})
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isOpen, deal])
+	}, [isOpen, deal, form])
 
 	const isSubmitting = createMutation.isPending || updateMutation.isPending
-
-	const recalculateTerm = () => {
-		const { startDate, endDate } = form.getValues()
-		const term = calculateTermInMonths(startDate, endDate)
-
-		form.setValue('term', term > 0 ? String(term) : '', {
-			shouldDirty: true,
-			shouldValidate: true,
-		})
-
-		recalculateMonthlyPayment()
-	}
-
-	const recalculateMonthlyPayment = () => {
-		const { clientTotalAmount, firstPayment, term } = form.getValues()
-		const monthly = calculateMonthlyPayment(
-			clientTotalAmount,
-			firstPayment,
-			term,
-		)
-
-		form.setValue('monthlyPayment', monthly > 0 ? String(monthly) : '', {
-			shouldDirty: true,
-			shouldValidate: true,
-		})
-	}
 
 	const onSubmit = async (values: DealFormValues) => {
 		const promise =
@@ -191,7 +217,7 @@ export const DealFormModal = ({
 						>
 							<input
 								type='date'
-								{...form.register('startDate', { onChange: recalculateTerm })}
+								{...form.register('startDate')}
 								className={cn(
 									formInputClass(!!form.formState.errors.startDate),
 									'cursor-pointer',
@@ -206,7 +232,7 @@ export const DealFormModal = ({
 						>
 							<input
 								type='date'
-								{...form.register('endDate', { onChange: recalculateTerm })}
+								{...form.register('endDate')}
 								className={cn(
 									formInputClass(!!form.formState.errors.endDate),
 									'cursor-pointer',
@@ -328,9 +354,7 @@ export const DealFormModal = ({
 						>
 							<input
 								type='number'
-								{...form.register('firstPayment', {
-									onChange: recalculateMonthlyPayment,
-								})}
+								{...form.register('firstPayment')}
 								className={formInputClass(!!form.formState.errors.firstPayment)}
 								placeholder='500000'
 								min={0}
@@ -352,7 +376,7 @@ export const DealFormModal = ({
 									formInputClass(!!form.formState.errors.monthlyPayment),
 									'bg-wash/60 text-muted cursor-not-allowed',
 								)}
-								placeholder='Заполните даты и суммы'
+								placeholder='Рассчитывается автоматически'
 							/>
 						</FormField>
 
@@ -374,21 +398,20 @@ export const DealFormModal = ({
 						</FormField>
 
 						<FormField
-							label='Итоговая сумма клиента'
+							label='Итоговая сумма клиента (остаток)'
 							required
 							error={form.formState.errors.clientTotalAmount?.message}
 						>
 							<input
 								type='number'
-								{...form.register('clientTotalAmount', {
-									onChange: recalculateMonthlyPayment,
-								})}
-								className={formInputClass(
-									!!form.formState.errors.clientTotalAmount,
+								{...form.register('clientTotalAmount')}
+								readOnly
+								tabIndex={-1}
+								className={cn(
+									formInputClass(!!form.formState.errors.clientTotalAmount),
+									'bg-wash/60 text-muted cursor-not-allowed font-semibold',
 								)}
-								placeholder='3100000'
-								min={0}
-								step={1000}
+								placeholder='Рассчитывается автоматически'
 							/>
 						</FormField>
 
@@ -410,39 +433,6 @@ export const DealFormModal = ({
 						</FormField>
 					</div>
 				</div>
-
-				{/* <div className='pt-4 border-t border-edge'>
-					<h3 className='text-sm font-semibold mb-3'>Документы</h3>
-					<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
-						<FormField
-							label='ID скана договора клиента'
-							error={form.formState.errors.contractScanId?.message}
-						>
-							<input
-								type='text'
-								{...form.register('contractScanId')}
-								className={formInputClass(
-									!!form.formState.errors.contractScanId,
-								)}
-								placeholder='ID документа'
-							/>
-						</FormField>
-
-						<FormField
-							label='ID скана договора инвестора'
-							error={form.formState.errors.investorContractScanId?.message}
-						>
-							<input
-								type='text'
-								{...form.register('investorContractScanId')}
-								className={formInputClass(
-									!!form.formState.errors.investorContractScanId,
-								)}
-								placeholder='ID документа'
-							/>
-						</FormField>
-					</div>
-				</div> */}
 
 				<div className='pt-4 border-t border-edge'>
 					<FormField
