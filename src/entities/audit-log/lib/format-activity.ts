@@ -24,7 +24,7 @@ const ENTITY_TEXT: Record<EntityType, string> = {
 	DEAL: 'сделку',
 	CLIENT: 'клиента',
 	INVESTOR: 'инвестора',
-	PAYMENT: 'платёж',
+	PAYMENT: 'платеж',
 	DOCUMENT: 'документ',
 	EXPENSE: 'расход',
 	USER: 'пользователя',
@@ -32,7 +32,7 @@ const ENTITY_TEXT: Record<EntityType, string> = {
 
 export const getActivityTitle = (log: RecentActivity): string => {
 	if (log.action === 'CREATE' && log.entityType === 'PAYMENT') {
-		return 'Добавил платёж'
+		return 'Добавил платеж'
 	}
 
 	if (log.action === 'LOGIN' || log.action === 'LOGOUT') {

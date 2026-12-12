@@ -30,7 +30,7 @@ export const dealFormSchema = z
 			),
 		monthlyPayment: z
 			.string()
-			.min(1, 'Ежемесячный платёж обязателен')
+			.min(1, 'Ежемесячный платеж обязателен')
 			.refine(
 				(val) => !isNaN(Number(val)) && Number(val) >= 0,
 				'Должно быть >= 0',

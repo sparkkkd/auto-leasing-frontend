@@ -339,7 +339,7 @@ export const DealFormModal = ({
 						</FormField>
 
 						<FormField
-							label='Ежемесячный платёж'
+							label='Ежемесячный платеж'
 							required
 							error={form.formState.errors.monthlyPayment?.message}
 						>

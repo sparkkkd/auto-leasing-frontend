@@ -34,7 +34,6 @@ export const EmployeeFormModal = ({
 	const createMutation = useCreateUser()
 	const updateMutation = useUpdateUser()
 
-	// Используем union тип для resolver, Zod разберётся
 	const form = useForm<CreateUserFormValues | UpdateUserFormValues>({
 		resolver: zodResolver(isEdit ? updateUserSchema : createUserSchema),
 		defaultValues: {
@@ -51,7 +50,7 @@ export const EmployeeFormModal = ({
 		if (user) {
 			form.reset({
 				email: user.email,
-				password: '', // При редактировании пароль пустой по умолчанию
+				password: '',
 				name: user.name,
 				role: user.role,
 			})

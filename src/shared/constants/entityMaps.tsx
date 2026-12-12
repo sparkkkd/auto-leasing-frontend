@@ -29,7 +29,7 @@ export const ENTITY_TYPE_MAP: Record<EntityType, string> = {
 	INVESTOR: 'Инвестор',
 	CAR: 'Автомобиль',
 	DEAL: 'Сделка',
-	PAYMENT: 'Платёж',
+	PAYMENT: 'Платеж',
 	DOCUMENT: 'Документ',
 	EXPENSE: 'Расход',
 }

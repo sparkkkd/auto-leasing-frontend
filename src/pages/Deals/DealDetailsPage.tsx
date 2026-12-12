@@ -1,7 +1,15 @@
+import { useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
-import { useClientPaymentSchedule } from '@/entities/client'
+import {
+	useClientPaymentSchedule,
+	type PaymentScheduleItem,
+} from '@/entities/client'
 import { useDealById } from '@/entities/deal/hooks'
+import { useBreadcrumbs } from '@/shared/hooks'
+import { useCan } from '@/shared/hooks/useCan'
+import { queryKeys } from '@/shared/lib/queryKeys'
 import { routes } from '@/shared/routes'
 
 import { Spinner } from '@/components/ui'
@@ -13,10 +21,15 @@ import { DealDetailsParties } from '@/features/deals/deals-details/DealDetailsPa
 import { DealDetailsPayments } from '@/features/deals/deals-details/DealDetailsPayments'
 import { DealDetailsPaymentSchedule } from '@/features/deals/deals-details/DealDetailsPaymentSchedule'
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
-import { useBreadcrumbs } from '@/shared/hooks'
+import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
 
 export const DealDetailsPage = () => {
 	const navigate = useNavigate()
+
+	const queryClient = useQueryClient()
+
+	const { can } = useCan()
+	const isEmployee = can(['MANAGER', 'ADMIN'])
 
 	const { id } = useParams<{ id: string }>()
 	const { data: deal, isLoading } = useDealById(id || '')
@@ -27,6 +40,34 @@ export const DealDetailsPage = () => {
 	const dealSchedule = scheduleData?.schedules.find(
 		(s) => s.dealId === deal!.id,
 	)
+
+	const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false)
+	const [initialPaymentValues, setInitialPaymentValues] = useState<{
+		paymentDate: string
+		amount: string
+	} | null>(null)
+
+	const handlePaymentClick = (payment: PaymentScheduleItem) => {
+		if (!payment.paymentId && payment.status !== 'paid' && isEmployee) {
+			setInitialPaymentValues({
+				paymentDate: payment.dueDate,
+				amount: payment.amount?.toString() || deal!.monthlyPayment.toString(),
+			})
+			setIsPaymentModalOpen(true)
+		} else if (payment.paymentId && payment.status == 'paid') {
+			navigate(routes.payments.details(payment.paymentId))
+		} else {
+			return
+		}
+	}
+
+	const handlePaymentSuccess = () => {
+		if (deal?.client.id) {
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.clients.paymentSchedule(deal.client.id),
+			})
+		}
+	}
 
 	useBreadcrumbs([
 		'Рабочее пространство',
@@ -67,8 +108,21 @@ export const DealDetailsPage = () => {
 				<DealDetailsPaymentSchedule
 					schedule={dealSchedule}
 					isLoading={isLoadingSchedule}
+					onPaymentClick={handlePaymentClick}
 				/>
 			)}
+
+			<PaymentFormModal
+				isOpen={isPaymentModalOpen}
+				onClose={() => {
+					setIsPaymentModalOpen(false)
+					setInitialPaymentValues(null)
+				}}
+				dealId={deal.id}
+				initialValues={initialPaymentValues}
+				dealContractNumber={deal.contractNumber}
+				onSuccess={handlePaymentSuccess}
+			/>
 		</div>
 	)
 }

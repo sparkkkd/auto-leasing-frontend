@@ -1,4 +1,5 @@
 import { Card } from '@/components/ui'
+
 import type { ClientDetails } from '@/entities/client/types'
 
 interface ClientDetailsInfoProps {

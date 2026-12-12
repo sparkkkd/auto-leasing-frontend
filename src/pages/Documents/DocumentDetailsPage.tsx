@@ -95,8 +95,8 @@ export const DocumentDetailsPage = () => {
 			: document.payment
 				? {
 						label: 'платежу',
-						labelInCard: 'платёж',
-						name: `Платёж по ${document.payment.deal.contractNumber}`,
+						labelInCard: 'платеж',
+						name: `Платеж по ${document.payment.deal.contractNumber}`,
 						route: routes.payments.details(document.payment.id),
 					}
 				: document.client

@@ -1,20 +1,36 @@
-import { Badge, Card } from '@/components/ui'
+import { formatCurrency, formatDate } from '@/shared/utils'
+import { useState } from 'react'
+
 import type {
 	DealPaymentSchedule,
 	PaymentScheduleItem,
 } from '@/entities/client/types'
-import { SCHEDULE_STATUS_CONFIG } from '@/shared/constants/configs'
-import { formatCurrency, formatDate } from '@/shared/utils'
+
+import { Button, Card } from '@/components/ui'
+import { DealDetailsPaymentScheduleCards } from './DealDetailsPaymentScheduleCards'
+import { DealDetailsPaymentScheduleTable } from './DealDetailsPaymentScheduleTable'
 
 interface DealDetailsPaymentScheduleProps {
 	schedule: DealPaymentSchedule
 	isLoading: boolean
+	onPaymentClick?: (payment: PaymentScheduleItem) => void
 }
+
+const INITIAL_VISIBLE_MONTHS = 12
 
 export const DealDetailsPaymentSchedule = ({
 	schedule,
 	isLoading,
+	onPaymentClick,
 }: DealDetailsPaymentScheduleProps) => {
+	const [showAll, setShowAll] = useState(false)
+
+	const visiblePayments = showAll
+		? schedule.payments
+		: schedule.payments.slice(0, INITIAL_VISIBLE_MONTHS)
+
+	const hasMorePayments = schedule.payments.length > INITIAL_VISIBLE_MONTHS
+
 	if (isLoading) {
 		return (
 			<Card>
@@ -35,58 +51,33 @@ export const DealDetailsPaymentSchedule = ({
 				</div>
 			</div>
 
-			<div className='overflow-x-auto'>
-				<table className='w-full text-sm'>
-					<thead>
-						<tr className='bg-wash'>
-							<th className='text-left py-3 px-4 font-medium text-muted w-1/6'>
-								Месяц
-							</th>
-							<th className='text-left py-3 px-4 font-medium text-muted w-1/4'>
-								Дата платежа
-							</th>
-							<th className='text-left py-3 px-4 font-medium text-muted w-1/4'>
-								Сумма
-							</th>
-							<th className='text-left py-3 px-4 font-medium text-muted w-1/4'>
-								Статус
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{schedule.payments.map((payment) => (
-							<PaymentRow
-								key={`${schedule.dealId}-${payment.month}`}
-								payment={payment}
-								monthlyPayment={schedule.monthlyPayment}
-							/>
-						))}
-					</tbody>
-				</table>
-			</div>
+			<DealDetailsPaymentScheduleTable
+				className='hidden md:table'
+				schedule={schedule}
+				visiblePayments={visiblePayments}
+				onPaymentClick={onPaymentClick}
+			/>
+
+			<DealDetailsPaymentScheduleCards
+				className='md:hidden'
+				schedule={schedule}
+				visiblePayments={visiblePayments}
+				onPaymentClick={onPaymentClick}
+			/>
+
+			{hasMorePayments && (
+				<div className='p-4 border-t border-edge/50'>
+					<Button
+						variant='outline'
+						size='sm'
+						onClick={() => setShowAll((prev) => !prev)}
+					>
+						{!showAll
+							? `Показать все ${schedule.payments.length} месяцев`
+							: 'Скрыть'}
+					</Button>
+				</div>
+			)}
 		</Card>
-	)
-}
-
-interface PaymentRowProps {
-	payment: PaymentScheduleItem
-	monthlyPayment: number
-}
-
-const PaymentRow = ({ payment, monthlyPayment }: PaymentRowProps) => {
-	const config = SCHEDULE_STATUS_CONFIG[payment.status]
-	return (
-		<tr className='border-b border-edge last:border-b-0'>
-			<td className='py-3 px-4'>{payment.month}</td>
-			<td className='py-3 px-4'>{formatDate(payment.dueDate)}</td>
-			<td className='py-3 px-4 font-medium'>
-				{payment.amount
-					? formatCurrency(payment.amount)
-					: formatCurrency(monthlyPayment)}
-			</td>
-			<td className='py-3 px-4'>
-				<Badge variant={config.variant}>{config.label}</Badge>
-			</td>
-		</tr>
 	)
 }

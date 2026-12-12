@@ -20,12 +20,23 @@ interface PaymentFormModalProps {
 	isOpen: boolean
 	onClose: () => void
 	payment?: PaymentDetails | null
+	dealId?: string | null
+	dealContractNumber?: string | null
+	initialValues?: {
+		paymentDate: string
+		amount: string
+	} | null
+	onSuccess?: () => void
 }
 
 export const PaymentFormModal = ({
 	isOpen,
 	onClose,
 	payment,
+	dealId,
+	dealContractNumber,
+	initialValues,
+	onSuccess,
 }: PaymentFormModalProps) => {
 	const isEdit = !!payment
 	const title = isEdit ? 'Редактировать платеж' : 'Новый платеж'
@@ -60,6 +71,15 @@ export const PaymentFormModal = ({
 				comments: payment.comments || '',
 				notes: (payment.notes || []).join('\n'),
 			})
+		} else if (dealId && initialValues) {
+			form.reset({
+				direction: 'CLIENT_TO_COMPANY',
+				amount: initialValues.amount,
+				paymentDate: formatInputDate(initialValues.paymentDate),
+				dealId: dealId,
+				comments: '',
+				notes: '',
+			})
 		} else {
 			form.reset({
 				direction: 'CLIENT_TO_COMPANY',
@@ -70,8 +90,7 @@ export const PaymentFormModal = ({
 				notes: '',
 			})
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isOpen, payment])
+	}, [isOpen, payment, dealId, initialValues, form])
 
 	const isSubmitting = createMutation.isPending || updateMutation.isPending
 
@@ -91,7 +110,12 @@ export const PaymentFormModal = ({
 			{ position: 'top-center' },
 		)
 
-		promise.then(() => onClose()).catch(() => {})
+		promise
+			.then(() => {
+				onSuccess?.()
+				onClose()
+			})
+			.catch(() => {})
 	}
 
 	return (
@@ -156,8 +180,11 @@ export const PaymentFormModal = ({
 						<select
 							{...form.register('dealId')}
 							className={formInputClass(!!form.formState.errors.dealId)}
+							disabled={!!dealId}
 						>
-							<option value=''>Выберите сделку</option>
+							<option value=''>
+								{dealContractNumber ? dealContractNumber : 'Выберите сделку'}
+							</option>
 							{deals.map((deal) => (
 								<option key={deal.id} value={deal.id}>
 									{deal.contractNumber}

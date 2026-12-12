@@ -48,9 +48,15 @@ export const useCreatePayment = () => {
 	return useMutation({
 		mutationFn: (values: PaymentFormValues) =>
 			createPaymentApi(formValuesToPayload(values)).then((res) => res.data),
-		onSuccess: () => {
+		onSuccess: (_, values) => {
 			queryClient.invalidateQueries({ queryKey: queryKeys.payments.lists() })
 			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
+
+			if (values.dealId) {
+				queryClient.invalidateQueries({
+					queryKey: queryKeys.deals.detail(values.dealId),
+				})
+			}
 		},
 	})
 }
@@ -60,10 +66,16 @@ export const useUpdatePayment = () => {
 	return useMutation({
 		mutationFn: ({ id, values }: { id: string; values: PaymentFormValues }) =>
 			updatePaymentApi(id, formValuesToPayload(values)).then((res) => res.data),
-		onSuccess: (_, { id }) => {
+		onSuccess: (_, { id, values }) => {
 			queryClient.invalidateQueries({ queryKey: queryKeys.payments.lists() })
 			queryClient.invalidateQueries({ queryKey: queryKeys.payments.detail(id) })
 			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
+
+			if (values.dealId) {
+				queryClient.invalidateQueries({
+					queryKey: queryKeys.deals.detail(values.dealId),
+				})
+			}
 		},
 	})
 }

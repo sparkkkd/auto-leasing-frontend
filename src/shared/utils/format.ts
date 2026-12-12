@@ -199,7 +199,7 @@ export const getFieldLabel = (key: string): string => {
 		address: 'Адрес',
 		passportData: 'Серия, номер паспорта',
 		dealId: 'Сделка',
-		direction: 'Направление (клиентом компании/компанией инвестору)',
+		direction: 'Направление (оплата клиента/оплата инвестору)',
 		paymentDate: 'Дата платежа',
 		bankDetails: 'Банковские данные',
 		contactPerson: 'Контактное лицо',

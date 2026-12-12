@@ -21,7 +21,7 @@ export const OverdueTableSkeleton = ({
 						Сделка
 					</th>
 					<th className='text-left py-3 px-4 text-sm font-medium text-muted w-1/6'>
-						Платёж
+						Платеж
 					</th>
 					<th className='text-left py-3 px-4 text-sm font-medium text-muted w-1/6'>
 						Сумма
