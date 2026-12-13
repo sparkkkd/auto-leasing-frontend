@@ -1,20 +1,22 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
 import { useCars } from '@/entities/car/hooks'
 import { useClients } from '@/entities/client/hooks'
+import { calculateTermInMonths, DEAL_STATUS_OPTIONS } from '@/entities/deal'
 import { useCreateDeal, useUpdateDeal } from '@/entities/deal/hooks'
+import { calculateEndDate } from '@/entities/deal/lib/calculateEndDate'
+import { calculateMonthlyPayment } from '@/entities/deal/lib/calculateMonthlyPayment'
 import { dealFormSchema, type DealFormValues } from '@/entities/deal/schemas'
 import { useInvestors } from '@/entities/investor/hooks'
+import { getApiErrorMessage } from '@/shared/api/api-error'
 import { cn, formatInputDate, formInputClass } from '@/shared/utils'
 
 import { Button, FormField, Modal } from '@/components/ui'
-import { calculateTermInMonths, DEAL_STATUS_OPTIONS } from '@/entities/deal'
-import { calculateMonthlyPayment } from '@/entities/deal/lib/calculateMonthlyPayment'
+
 import type { DealDetails } from '@/entities/deal/types'
-import { getApiErrorMessage } from '@/shared/api/api-error'
 
 interface DealFormModalProps {
 	isOpen: boolean
@@ -65,6 +67,9 @@ export const DealFormModal = ({
 		},
 	})
 
+	const isUpdatingEndDate = useRef(false)
+	const isUpdatingTerm = useRef(false)
+
 	const startDate = useWatch({ control: form.control, name: 'startDate' })
 	const endDate = useWatch({ control: form.control, name: 'endDate' })
 	const firstPayment = useWatch({ control: form.control, name: 'firstPayment' })
@@ -79,13 +84,40 @@ export const DealFormModal = ({
 	const term = useWatch({ control: form.control, name: 'term' })
 
 	useEffect(() => {
+		if (isUpdatingEndDate.current) {
+			isUpdatingEndDate.current = false
+			return
+		}
+
 		if (startDate && endDate) {
 			const calculatedTerm = calculateTermInMonths(startDate, endDate)
 			if (calculatedTerm > 0 && String(calculatedTerm) !== term) {
+				isUpdatingTerm.current = true
 				form.setValue('term', String(calculatedTerm), { shouldValidate: true })
 			}
 		}
-	}, [startDate, endDate, term, form])
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [startDate, endDate])
+
+	useEffect(() => {
+		if (isUpdatingTerm.current) {
+			isUpdatingTerm.current = false
+			return
+		}
+
+		if (startDate && term) {
+			const t = parseInt(term, 10)
+			if (t > 0) {
+				const calculatedEndDate = calculateEndDate(startDate, t)
+
+				if (calculatedEndDate !== endDate) {
+					isUpdatingEndDate.current = true
+					form.setValue('endDate', calculatedEndDate, { shouldValidate: true })
+				}
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [startDate, term])
 
 	useEffect(() => {
 		const fcp = parseFloat(finalCarPrice || '0')
@@ -101,7 +133,8 @@ export const DealFormModal = ({
 				})
 			}
 		}
-	}, [finalCarPrice, firstPayment, form])
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [finalCarPrice, firstPayment])
 
 	useEffect(() => {
 		const cp = parseFloat(clientTotalAmount || '0')
@@ -116,7 +149,8 @@ export const DealFormModal = ({
 				form.setValue('monthlyPayment', monthlyStr, { shouldValidate: true })
 			}
 		}
-	}, [clientTotalAmount, firstPayment, term, form])
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [clientTotalAmount, firstPayment, term])
 
 	useEffect(() => {
 		if (!isOpen) return
@@ -162,7 +196,8 @@ export const DealFormModal = ({
 				notes: '',
 			})
 		}
-	}, [isOpen, deal, form])
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isOpen, deal])
 
 	const isSubmitting = createMutation.isPending || updateMutation.isPending
 
@@ -233,10 +268,7 @@ export const DealFormModal = ({
 							<input
 								type='date'
 								{...form.register('endDate')}
-								className={cn(
-									formInputClass(!!form.formState.errors.endDate),
-									'cursor-pointer',
-								)}
+								className={cn(formInputClass(!!form.formState.errors.endDate))}
 							/>
 						</FormField>
 					</div>
@@ -250,13 +282,8 @@ export const DealFormModal = ({
 							<input
 								type='number'
 								{...form.register('term')}
-								readOnly
-								tabIndex={-1}
-								className={cn(
-									formInputClass(!!form.formState.errors.term),
-									'bg-wash/60 text-muted cursor-not-allowed',
-								)}
-								placeholder='Выберите даты'
+								className={cn(formInputClass(!!form.formState.errors.term))}
+								placeholder='Кол-во месяцев'
 							/>
 						</FormField>
 
