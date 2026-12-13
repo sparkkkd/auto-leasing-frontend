@@ -71,7 +71,7 @@ export const DealDetailsPayments = ({
 				{canAdd && onAddPayment && (
 					<div className='flex gap-x-2 w-fit'>
 						<Button
-							variant='outline'
+							variant='info'
 							size='sm'
 							onClick={() => onAddPayment('COMPANY_TO_INVESTOR')}
 						>

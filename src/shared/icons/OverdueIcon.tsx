@@ -13,7 +13,7 @@ export const OverdueIcon = ({ className, color }: OverdueIconProps) => {
 			viewBox='0 0 24 24'
 			fill='none'
 			stroke={color || 'currentColor'}
-			stroke-width='2'
+			strokeWidth='2'
 			strokeLinecap='round'
 			strokeLinejoin='round'
 		>

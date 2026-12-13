@@ -29,8 +29,8 @@ export const StatsGrid = ({ className }: StatsGridProps) => {
 		},
 		{
 			id: 'stat-card-1',
-			title: 'Машины в наличии',
-			value: stats.carsInStock,
+			title: 'Машины в работе',
+			value: stats.carsInWork,
 			icon: carIcon,
 			link: routes.cars.list,
 		},

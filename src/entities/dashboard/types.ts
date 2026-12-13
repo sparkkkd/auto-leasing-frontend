@@ -1,6 +1,6 @@
 export interface DashboardStats {
 	activeDeals: number
-	carsInStock: number
+	carsInWork: number
 	totalClients: number
 	monthlyPayments: string
 }

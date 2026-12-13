@@ -18,12 +18,19 @@ export const DealDetailsPaymentCards = ({
 	onClick,
 }: PaymentCardsProps) => {
 	return (
-		<div className={cn('max-sm:grid-cols-1 grid grid-cols-2 gap-4', className)}>
+		<div
+			className={cn(
+				'max-[500px]:grid-cols-1 grid grid-cols-2 gap-4',
+				className,
+			)}
+		>
 			{payments.map((payment) => (
 				<Card
 					key={payment.id}
 					onClick={() => onClick(routes.payments.details(payment.id))}
-					className={cn('active:bg-wash border-edge/60 last:col-span-2')}
+					className={cn(
+						'active:bg-wash border-edge/60 last:[&:nth-child(odd)]:col-span-2 max-[500px]:last:[&:nth-child(odd)]:col-span-1',
+					)}
 				>
 					<div className='flex items-start justify-between gap-3 mb-2'>
 						<div className='flex-1 min-w-0'>

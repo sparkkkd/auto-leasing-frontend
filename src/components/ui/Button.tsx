@@ -11,6 +11,7 @@ type ButtonVariant =
 	| 'ghost'
 	| 'outline'
 	| 'success'
+	| 'info'
 
 type ButtonSize = 'sm' | 'md' | 'lg'
 
@@ -30,6 +31,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 	ghost: 'bg-transparent text-white hover:bg-white/10',
 	outline: 'bg-transparent border border-edge hover:bg-edge',
 	success: 'bg-green-bg text-green hover:bg-green-100',
+	info: 'bg-blue-200 text-blue-600',
 }
 
 const sizeStyles: Record<ButtonSize, string> = {

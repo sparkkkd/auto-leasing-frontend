@@ -63,7 +63,7 @@ export const ExpenseDetailsPage = () => {
 			try {
 				await deleteMutation.mutateAsync(expense.id)
 				toast.success('Расход удален')
-				navigate(routes.expenses.list)
+				navigate(-1)
 			} catch (error) {
 				toast.error(getApiErrorMessage(error) || 'Ошибка удаления')
 				throw error

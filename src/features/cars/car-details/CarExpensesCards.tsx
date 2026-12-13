@@ -21,7 +21,7 @@ export const CarExpensesCards = ({
 			{expenses.map((expense) => (
 				<Card
 					key={expense.id}
-					className='p-4 border-edge/30 transition-colors duration-200 active:bg-wash'
+					className='p-4 last:[&:nth-child(odd)]:col-span-2 border-edge/30 transition-colors duration-200 active:bg-wash'
 					onClick={() => onClick(routes.expenses.details(expense.id))}
 				>
 					<div className='mb-1.5 flex items-start justify-between gap-2'>

@@ -1,5 +1,6 @@
-import type { RecentActivity } from '@/entities/audit-log'
 import api from '@/shared/api/axios'
+
+import type { RecentActivity } from '@/entities/audit-log'
 import type { DashboardStats, RecentDeal } from './types'
 
 export const dashboardApi = {

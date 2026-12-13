@@ -21,12 +21,16 @@ interface ExpenseFormModalProps {
 	isOpen: boolean
 	onClose: () => void
 	expense?: ExpenseDetails | null
+	preselectedCarValues?: { id: string; carName: string }
+	onSuccess?: () => void
 }
 
 export const ExpenseFormModal = ({
 	isOpen,
 	onClose,
 	expense,
+	onSuccess,
+	preselectedCarValues,
 }: ExpenseFormModalProps) => {
 	const isEdit = !!expense
 	const title = isEdit ? 'Редактировать расход' : 'Новый расход'
@@ -48,7 +52,10 @@ export const ExpenseFormModal = ({
 		},
 	})
 
-	const typeValue = useWatch({ control: form.control, name: 'type' })
+	const typeValue = useWatch({
+		control: form.control,
+		name: 'type',
+	})
 
 	useEffect(() => {
 		if (!isOpen) return
@@ -63,15 +70,14 @@ export const ExpenseFormModal = ({
 			})
 		} else {
 			form.reset({
-				type: 'OTHER',
+				type: preselectedCarValues ? 'CAR' : 'OTHER',
 				amount: '',
-				carId: '',
+				carId: preselectedCarValues?.id || '',
 				comments: '',
 				notes: '',
 			})
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isOpen, expense])
+	}, [isOpen, expense, preselectedCarValues, form])
 
 	const isSubmitting = createMutation.isPending || updateMutation.isPending
 
@@ -91,7 +97,12 @@ export const ExpenseFormModal = ({
 			{ position: 'top-center' },
 		)
 
-		promise.then(() => onClose()).catch(() => {})
+		promise
+			.then(() => {
+				onSuccess?.()
+				onClose()
+			})
+			.catch(() => {})
 	}
 
 	return (
@@ -110,6 +121,7 @@ export const ExpenseFormModal = ({
 						<select
 							{...form.register('type')}
 							className={formInputClass(!!form.formState.errors.type)}
+							disabled={!!preselectedCarValues}
 						>
 							{EXPENSE_TYPE_OPTIONS.map(({ label, value }) => (
 								<option key={value} value={value}>
@@ -144,8 +156,13 @@ export const ExpenseFormModal = ({
 						<select
 							{...form.register('carId')}
 							className={formInputClass(!!form.formState.errors.carId)}
+							disabled={!!preselectedCarValues}
 						>
-							<option value=''>Выберите машину</option>
+							<option value=''>
+								{preselectedCarValues
+									? preselectedCarValues.carName
+									: 'Выберите машину'}
+							</option>
 							{cars.map((car) => (
 								<option key={car.id} value={car.id}>
 									{car.make} {car.model} {car.year} {car.licensePlate || ''}

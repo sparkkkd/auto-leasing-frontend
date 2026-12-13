@@ -17,6 +17,7 @@ import { CarDetailsHeader } from '@/features/cars/car-details/CarDetailsHeader'
 import { CarDetailsInfo } from '@/features/cars/car-details/CarDetailsInfo'
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
 import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
+import { ExpenseFormModal } from '@/features/expenses/modal/ExpenseFormModal'
 
 export const CarDetailsPage = () => {
 	const navigate = useNavigate()
@@ -27,6 +28,7 @@ export const CarDetailsPage = () => {
 	const isEmployee = can(['MANAGER', 'ADMIN'])
 
 	const [isDocModalOpen, setIsDocModalOpen] = useState(false)
+	const [isExpenseModalOpen, setIsExpenseModalOpen] = useState(false)
 
 	const { id } = useParams<{ id: string }>()
 	const { data: car, isLoading } = useCarById(id || '')
@@ -41,6 +43,13 @@ export const CarDetailsPage = () => {
 		if (car?.id) {
 			queryClient.invalidateQueries({ queryKey: queryKeys.cars.detail(car.id) })
 			queryClient.invalidateQueries({ queryKey: queryKeys.documents.lists() })
+		}
+	}
+
+	const handleExpenseSuccess = () => {
+		if (car?.id) {
+			queryClient.invalidateQueries({ queryKey: queryKeys.cars.detail(car.id) })
+			queryClient.invalidateQueries({ queryKey: queryKeys.expenses.lists() })
 		}
 	}
 
@@ -75,9 +84,11 @@ export const CarDetailsPage = () => {
 
 			{car.deals.length > 0 && <CarDetailsDeals deals={car.deals} />}
 
-			{car.expenses.length > 0 && (
-				<CarDetailsExpenses expenses={car.expenses} />
-			)}
+			<CarDetailsExpenses
+				expenses={car.expenses}
+				canAdd={isEmployee}
+				onAddExpense={() => setIsExpenseModalOpen(true)}
+			/>
 
 			{isEmployee && (
 				<DocumentFormModal
@@ -89,6 +100,18 @@ export const CarDetailsPage = () => {
 						displayName: carDisplayName,
 					}}
 					onSuccess={handleDocumentSuccess}
+				/>
+			)}
+
+			{isEmployee && (
+				<ExpenseFormModal
+					isOpen={isExpenseModalOpen}
+					onClose={() => setIsExpenseModalOpen(false)}
+					preselectedCarValues={{
+						id: car.id,
+						carName: carDisplayName,
+					}}
+					onSuccess={handleExpenseSuccess}
 				/>
 			)}
 		</div>
