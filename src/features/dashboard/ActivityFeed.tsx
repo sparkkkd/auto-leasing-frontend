@@ -138,7 +138,7 @@ const ActivityRow = ({
 	const bg = ACTION_COLOR_MAP[activity.action] ?? ACTION_COLOR_MAP.CREATE
 
 	return (
-		<Card isClean={!isMobile} padding='none'>
+		<Card isClean={!isMobile} padding='none' className='shadow-none!'>
 			<div className='py-[14.3px] px-3 flex items-start gap-x-[10px] md:border-b md:border-edge'>
 				<div
 					className={cn(

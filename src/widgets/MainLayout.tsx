@@ -13,7 +13,7 @@ export const MainLayout = ({ className }: MainLayoutProps) => {
 	useBreadcrumbs()
 
 	return (
-		<div className={cn('flex min-h-screen', className)}>
+		<div className={cn('flex ', className)}>
 			<Sidebar className='hidden lg:flex fixed top-0 left-0' />
 
 			<div className='flex-1 flex flex-col min-w-0'>

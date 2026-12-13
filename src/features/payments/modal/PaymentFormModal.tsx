@@ -9,12 +9,13 @@ import {
 	paymentFormSchema,
 	type PaymentFormValues,
 } from '@/entities/payment/schemas'
+import { getApiErrorMessage } from '@/shared/api/api-error'
 import { cn, formatInputDate, formInputClass } from '@/shared/utils'
 
 import { Button, FormField, Modal } from '@/components/ui'
 import { PAYMENT_DIRECTION_OPTIONS } from '@/entities/payment'
-import type { PaymentDetails } from '@/entities/payment/types'
-import { getApiErrorMessage } from '@/shared/api/api-error'
+
+import type { PaymentDetails, PaymentDirection } from '@/entities/payment/types'
 
 interface PaymentFormModalProps {
 	isOpen: boolean
@@ -25,6 +26,7 @@ interface PaymentFormModalProps {
 	initialValues?: {
 		paymentDate: string
 		amount: string
+		direction?: PaymentDirection
 	} | null
 	onSuccess?: () => void
 }
@@ -46,6 +48,8 @@ export const PaymentFormModal = ({
 
 	const { data: dealsData } = useDeals({ limit: 1000 })
 	const deals = dealsData?.data ?? []
+
+	const isDirectionLocked = !!initialValues?.direction
 
 	const form = useForm<PaymentFormValues>({
 		resolver: zodResolver(paymentFormSchema),
@@ -73,7 +77,7 @@ export const PaymentFormModal = ({
 			})
 		} else if (dealId && initialValues) {
 			form.reset({
-				direction: 'CLIENT_TO_COMPANY',
+				direction: initialValues.direction || 'CLIENT_TO_COMPANY',
 				amount: initialValues.amount,
 				paymentDate: formatInputDate(initialValues.paymentDate),
 				dealId: dealId,
@@ -134,6 +138,7 @@ export const PaymentFormModal = ({
 						<select
 							{...form.register('direction')}
 							className={formInputClass(!!form.formState.errors.direction)}
+							disabled={isDirectionLocked || !!dealId}
 						>
 							{PAYMENT_DIRECTION_OPTIONS.map(({ label, value }) => (
 								<option key={value} value={value}>

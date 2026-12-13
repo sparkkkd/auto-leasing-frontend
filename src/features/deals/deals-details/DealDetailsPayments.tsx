@@ -8,6 +8,8 @@ import { useNavigate } from 'react-router-dom'
 
 interface DealDetailsPaymentsProps {
 	payments: DealPayment[]
+	onAddPayment?: (direction: PaymentDirection) => void
+	canAdd?: boolean
 }
 
 type FilterDirection = PaymentDirection | 'ALL'
@@ -18,7 +20,11 @@ const FILTER_OPTIONS: { value: FilterDirection; label: string }[] = [
 	{ value: 'COMPANY_TO_INVESTOR', label: 'Инвестору' },
 ]
 
-export const DealDetailsPayments = ({ payments }: DealDetailsPaymentsProps) => {
+export const DealDetailsPayments = ({
+	payments,
+	canAdd,
+	onAddPayment,
+}: DealDetailsPaymentsProps) => {
 	const navigate = useNavigate()
 
 	const [filter, setFilter] = useState<FilterDirection>('ALL')
@@ -33,6 +39,11 @@ export const DealDetailsPayments = ({ payments }: DealDetailsPaymentsProps) => {
 			<Card className='p-4 md:p-6'>
 				<h2 className='text-lg font-semibold mb-4'>История платежей</h2>
 				<div className='text-sm text-muted'>Платежи пока не поступали</div>
+				{canAdd && onAddPayment && (
+					<Button size='sm' onClick={() => onAddPayment('COMPANY_TO_INVESTOR')}>
+						Оплатить инвестору
+					</Button>
+				)}
 			</Card>
 		)
 	}
@@ -43,17 +54,38 @@ export const DealDetailsPayments = ({ payments }: DealDetailsPaymentsProps) => {
 				<h2 className='text-lg font-semibold'>История платежей</h2>
 			</div>
 
-			<div className='my-4 md:px-4 md:mt-0 flex gap-2'>
-				{FILTER_OPTIONS.map((option) => (
-					<Button
-						key={option.value}
-						size='sm'
-						variant={filter === option.value ? 'primary' : 'outline'}
-						onClick={() => setFilter(option.value)}
-					>
-						{option.label}
-					</Button>
-				))}
+			<div className='my-4 md:px-4 md:mt-0 flex flex-col  gap-y-4 md:flex-row md:justify-between md:gap-y-0'>
+				<div className='flex gap-2'>
+					{FILTER_OPTIONS.map((option) => (
+						<Button
+							key={option.value}
+							size='sm'
+							variant={filter === option.value ? 'primary' : 'outline'}
+							onClick={() => setFilter(option.value)}
+						>
+							{option.label}
+						</Button>
+					))}
+				</div>
+
+				{canAdd && onAddPayment && (
+					<div className='flex gap-x-2 w-fit'>
+						<Button
+							variant='outline'
+							size='sm'
+							onClick={() => onAddPayment('COMPANY_TO_INVESTOR')}
+						>
+							+ инвестору
+						</Button>
+						<Button
+							variant='success'
+							size='sm'
+							onClick={() => onAddPayment('CLIENT_TO_COMPANY')}
+						>
+							+ от клиента
+						</Button>
+					</div>
+				)}
 			</div>
 			<div className='overflow-x-auto'>
 				<DealDetailsPaymentTable

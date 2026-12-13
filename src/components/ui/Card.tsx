@@ -26,8 +26,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
 				<div
 					ref={ref}
 					className={cn(
-						'rounded-xl relative shadow-soft',
-						!isClean && 'bg-white border border-edge',
+						'rounded-xl relative',
+						!isClean && 'bg-white border border-edge shadow-soft',
 						paddingStyles[padding],
 						className,
 					)}
@@ -43,7 +43,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
 				ref={ref}
 				className={cn(
 					'rounded-xl relative shadow-soft',
-					!isClean && 'bg-white border border-edge/70',
+					!isClean && 'bg-white border border-edge/70 shadow-soft',
 					paddingStyles[padding],
 					className,
 				)}

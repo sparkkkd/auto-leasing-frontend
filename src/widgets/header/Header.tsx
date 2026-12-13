@@ -4,7 +4,6 @@ import { USER_ROLE_MAP, type UserRole } from '@/entities/user'
 import { useAuth } from '@/features/auth/useAuth'
 import { cn } from '@/shared/utils'
 
-import arrowDown from '@/assets/arrow-down.svg'
 import calendarIcon from '@/assets/calendar.svg'
 import nextIcon from '@/assets/nexti-icon.svg'
 import { Badge, BurgerButton } from '@/components/ui'
@@ -74,7 +73,7 @@ export const Header = ({ className }: headerProps) => {
 										{crumb.label}
 									</Link>
 								) : (
-									<span className='text-ink font-medium'>{crumb.label}</span>
+									<span className='font-medium'>{crumb.label}</span>
 								)}
 							</span>
 						)
@@ -103,10 +102,6 @@ export const Header = ({ className }: headerProps) => {
 							<Badge variant={USER_ROLE_MAP[userRole].variant}>
 								{USER_ROLE_MAP[userRole].label}
 							</Badge>
-						</div>
-
-						<div>
-							<img src={arrowDown} alt='down' />
 						</div>
 					</div>
 				</div>

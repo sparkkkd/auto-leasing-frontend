@@ -29,7 +29,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 	warning: 'bg-red-100 text-red hover:bg-red-200',
 	ghost: 'bg-transparent text-white hover:bg-white/10',
 	outline: 'bg-transparent border border-edge hover:bg-edge',
-	success: 'bg-green-bg text-green hover:bg-green-200',
+	success: 'bg-green-bg text-green hover:bg-green-100',
 }
 
 const sizeStyles: Record<ButtonSize, string> = {

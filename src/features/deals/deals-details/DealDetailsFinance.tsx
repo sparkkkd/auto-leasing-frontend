@@ -18,11 +18,21 @@ export const DealDetailsFinance = ({ deal }: DealDetailsFinanceProps) => {
 					</h3>
 					<div className='space-y-2'>
 						<div className='flex justify-between'>
-							<span className='text-sm text-muted'>Общая сумма:</span>
+							<span className='text-sm text-muted'>Общая сумма машины:</span>
+							<span className='text-sm font-medium'>
+								{formatCurrency(deal.finalCarPrice)}
+							</span>
+						</div>
+
+						<div className='flex justify-between'>
+							<span className='text-sm text-muted'>
+								Общая сумма (с учетом взноса):
+							</span>
 							<span className='text-sm font-medium'>
 								{formatCurrency(deal.clientTotalAmount)}
 							</span>
 						</div>
+
 						<div className='flex justify-between'>
 							<span className='text-sm text-muted'>Оплачено:</span>
 							<span className='text-sm font-medium text-green-600'>

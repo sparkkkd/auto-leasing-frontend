@@ -105,7 +105,7 @@ const OverdueWidgetItem = ({
 
 	return (
 		<Card
-			className='p-4 hover:bg-wash/50 transition-colors cursor-pointer md:rounded-none'
+			className='p-4 hover:bg-wash/50 transition-colors cursor-pointer md:rounded-none shadow-none!'
 			onClick={() => onClick(routes.deals.details(payment.dealId))}
 			isClean={!isMobile}
 		>

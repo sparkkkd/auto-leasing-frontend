@@ -23,7 +23,7 @@ export const DealDetailsPaymentCards = ({
 				<Card
 					key={payment.id}
 					onClick={() => onClick(routes.payments.details(payment.id))}
-					className='active:bg-wash border-edge/60'
+					className={cn('active:bg-wash border-edge/60 last:col-span-2')}
 				>
 					<div className='flex items-start justify-between gap-3 mb-2'>
 						<div className='flex-1 min-w-0'>

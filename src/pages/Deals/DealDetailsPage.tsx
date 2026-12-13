@@ -14,6 +14,7 @@ import { routes } from '@/shared/routes'
 
 import { Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
+import type { PaymentDirection } from '@/entities/payment'
 import { DealDetailsContractScans } from '@/features/deals/deals-details/DealDetailsContractScans'
 import { DealDetailsFinance } from '@/features/deals/deals-details/DealDetailsFinance'
 import { DealDetailsHeader } from '@/features/deals/deals-details/DealDetailsHeader'
@@ -48,6 +49,7 @@ export const DealDetailsPage = () => {
 	const [initialPaymentValues, setInitialPaymentValues] = useState<{
 		paymentDate: string
 		amount: string
+		direction?: 'CLIENT_TO_COMPANY' | 'COMPANY_TO_INVESTOR'
 	} | null>(null)
 
 	useBreadcrumbs([
@@ -78,6 +80,15 @@ export const DealDetailsPage = () => {
 		}
 	}
 
+	const handleAddInvestorOrClientPayment = (direction: PaymentDirection) => {
+		setInitialPaymentValues({
+			direction: direction,
+			amount: '',
+			paymentDate: '',
+		})
+		setIsPaymentModalOpen(true)
+	}
+
 	const handleDocumentSuccess = () => {
 		if (deal.id) {
 			queryClient.invalidateQueries({
@@ -91,6 +102,9 @@ export const DealDetailsPage = () => {
 		if (deal?.client.id) {
 			queryClient.invalidateQueries({
 				queryKey: queryKeys.clients.paymentSchedule(deal.client.id),
+			})
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.clients.detail(deal.id),
 			})
 		}
 	}
@@ -116,7 +130,11 @@ export const DealDetailsPage = () => {
 				/>
 			)}
 
-			<DealDetailsPayments payments={deal.payments} />
+			<DealDetailsPayments
+				payments={deal.payments}
+				onAddPayment={handleAddInvestorOrClientPayment}
+				canAdd={isEmployee}
+			/>
 
 			{dealSchedule && (
 				<DealDetailsPaymentSchedule
