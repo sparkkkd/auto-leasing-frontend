@@ -29,7 +29,7 @@ export const clientFormSchema = z.object({
 			(val) => /^\+7\d{10}$/.test(normalizePhone(val)),
 			'Некорректный формат телефона',
 		),
-	email: z.string().email('Некорректный email').optional().or(z.literal('')),
+	email: z.email('Некорректный email').optional().or(z.literal('')),
 	passportData: z
 		.string()
 		.min(1, 'Паспортные данные обязательны')

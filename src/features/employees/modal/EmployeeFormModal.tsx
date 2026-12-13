@@ -37,7 +37,7 @@ export const EmployeeFormModal = ({
 	const form = useForm<CreateUserFormValues | UpdateUserFormValues>({
 		resolver: zodResolver(isEdit ? updateUserSchema : createUserSchema),
 		defaultValues: {
-			email: '',
+			login: '',
 			password: '',
 			name: '',
 			role: 'MANAGER',
@@ -49,14 +49,14 @@ export const EmployeeFormModal = ({
 
 		if (user) {
 			form.reset({
-				email: user.email,
+				login: user.login,
 				password: '',
 				name: user.name,
 				role: user.role,
 			})
 		} else {
 			form.reset({
-				email: '',
+				login: '',
 				password: '',
 				name: '',
 				role: 'MANAGER',
@@ -99,14 +99,14 @@ export const EmployeeFormModal = ({
 				className='space-y-4'
 			>
 				<FormField
-					label='Email'
+					label='Логин'
 					required
-					error={form.formState.errors.email?.message}
+					error={form.formState.errors.login?.message}
 				>
 					<input
-						type='email'
-						{...form.register('email')}
-						className={formInputClass(!!form.formState.errors.email)}
+						type='text'
+						{...form.register('login')}
+						className={formInputClass(!!form.formState.errors.login)}
 						placeholder='user@example.com'
 					/>
 				</FormField>

@@ -3,13 +3,14 @@ import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import { z } from 'zod'
 
-import { Card } from '@/components/ui'
 import { useLogin } from '@/entities/user'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { cn } from '@/shared/utils'
 
+import { Card } from '@/components/ui'
+
 const loginSchema = z.object({
-	email: z.email('Введите корректный email'),
+	login: z.string('Введите логин'),
 	password: z.string().min(6, 'Минимум 6 символов'),
 })
 
@@ -52,18 +53,18 @@ export const LoginPage = () => {
 
 				<form onSubmit={handleSubmit(onSubmit)} className='space-y-4'>
 					<div>
-						<label className='mb-1 block text-sm font-medium'>Email</label>
+						<label className='mb-1 block text-sm font-medium'>Логин</label>
 						<input
-							{...register('email')}
+							{...register('login')}
 							className={cn(
 								'w-full p-2 rounded border border-edge focus:border-muted/50 outline-none',
-								errors.email && 'border-red',
+								errors.login && 'border-red',
 							)}
 							placeholder='admin@example.com'
 						/>
-						{errors.email && (
+						{errors.login && (
 							<p className='mt-1 text-red font-medium text-sm'>
-								{errors.email.message}
+								{errors.login.message}
 							</p>
 						)}
 					</div>

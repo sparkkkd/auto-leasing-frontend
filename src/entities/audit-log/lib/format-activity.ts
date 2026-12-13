@@ -211,22 +211,6 @@ const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
 		}
 		return statusMap[String(v)] || String(v)
 	},
-
-	type: (v) => {
-		const typeMap: Record<string, string> = {
-			CLIENT_DOCUMENT: 'Документ клиента',
-			INVESTOR_DOCUMENT: 'Документ инвестора',
-			CONTRACT_SCAN: 'Скан договора',
-			PAYMENT_RECEIPT: 'Платёжное поручение',
-			PTS: 'ПТС',
-			STS: 'СТС',
-			INSURANCE: 'Страховка',
-			INVESTMENT_CONTRACT: 'Инвестиционный договор',
-			DCP: 'ДКП',
-			OTHER: 'Другое',
-		}
-		return typeMap[String(v)] || String(v)
-	},
 }
 
 export const formatAuditValue = (

@@ -2,7 +2,7 @@ export type UserRole = 'ADMIN' | 'MANAGER' | 'VIEWER'
 
 export interface User {
 	id: string
-	email: string
+	login: string
 	name: string
 	role: UserRole
 	isActive: boolean
@@ -11,14 +11,14 @@ export interface User {
 }
 
 export type CreateUserInput = {
-	email: string
+	login: string
 	password: string
 	name: string
 	role: UserRole
 }
 
 export type UpdateUserInput = {
-	email?: string
+	login?: string
 	password?: string
 	name?: string
 	role?: UserRole
@@ -30,12 +30,12 @@ export interface AuthResponse {
 }
 
 export interface LoginRequest {
-	email: string
+	login: string
 	password: string
 }
 
 export type UserFormValues = {
-	email: string
+	login: string
 	password: string
 	name: string
 	role: UserRole

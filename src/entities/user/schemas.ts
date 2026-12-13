@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 const baseUserSchema = z.object({
-	email: z.email('Некорректный email'),
+	login: z.string('Логин обязательно'),
 	name: z.string().min(1, 'Имя обязательно').max(100, 'Максимум 100 символов'),
 	role: z.enum(['ADMIN', 'MANAGER', 'VIEWER'], {
 		error: () => ({ message: 'Выберите роль' }),

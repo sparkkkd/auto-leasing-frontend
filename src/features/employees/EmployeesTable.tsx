@@ -51,7 +51,7 @@ export const EmployeesTable = ({
 						Имя
 					</th>
 					<th className='text-left py-3 px-4 text-sm font-medium text-muted w-1/4'>
-						Email
+						Логин
 					</th>
 					<th className='text-left py-3 px-4 text-sm font-medium text-muted w-1/6'>
 						Роль
@@ -149,7 +149,7 @@ const EmployeeRow = ({
 			<td className='py-3 px-4'>
 				<div className='text-sm font-medium'>{user.name}</div>
 			</td>
-			<td className='py-3 px-4 text-sm text-muted'>{user.email}</td>
+			<td className='py-3 px-4 text-sm text-muted'>{user.login}</td>
 			<td className='py-3 px-4'>
 				<Badge variant={roleMeta.variant} className='text-[11px]'>
 					{roleMeta.label}

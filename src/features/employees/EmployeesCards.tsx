@@ -120,7 +120,7 @@ const EmployeeCard = ({
 							isCurrent && 'text-accent/70',
 						)}
 					>
-						{user.email}
+						{user.login}
 					</div>
 				</div>
 				<Badge

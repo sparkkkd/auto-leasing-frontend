@@ -174,6 +174,7 @@ export const getFieldLabel = (key: string): string => {
 		expenseType: 'Тип расхода',
 		carInfo: 'Информация о машине',
 		email: 'Email',
+		login: 'Логин',
 		role: 'Роль',
 		isActive: 'Статус аккаунта',
 		type: 'Тип',

@@ -140,7 +140,7 @@ export const EmployeesPage = () => {
 				value={searchInput}
 				handleClear={handleClearSearch}
 				onChange={handleSearchChange}
-				placeholder='Поиск по имени или email'
+				placeholder='Поиск по имени или логину'
 			/>
 
 			{isAdmin && (
