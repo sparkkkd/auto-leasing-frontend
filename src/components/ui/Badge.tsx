@@ -13,7 +13,7 @@ const variantStyles: Record<BadgeVariant, string> = {
 	success: 'bg-green-bg text-green',
 	warning: 'bg-red-bg text-red',
 	danger: 'bg-red text-white',
-	info: 'bg-blue-500 text-white',
+	info: 'bg-blue-500 text-white dark:text-[#fff]',
 }
 
 const dotVariantStyles: Record<BadgeVariant, string> = {

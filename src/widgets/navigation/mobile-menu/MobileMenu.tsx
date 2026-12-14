@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useLogout, USER_ROLE_MAP, type UserRole } from '@/entities/user'
 import { CrossIcon } from '@/shared/icons'
 import { LogoutIcon } from '@/shared/icons/LogoutIcon'
@@ -54,7 +55,7 @@ export const MobileMenu = ({
 			{isOpen && (
 				<>
 					<motion.button
-						className='fixed right-2 top-2 z-[51] rounded-full text-white'
+						className='fixed right-2 top-2 z-[51] rounded-full text-white dark:text-[#fff]'
 						onClick={onClose}
 						initial={{ x: '50%', y: '8px', rotateZ: 60, opacity: 0 }}
 						animate={{ x: '0%', y: '8px', rotateZ: 0, opacity: 1 }}
@@ -131,7 +132,9 @@ export const MobileMenu = ({
 								/>
 							))}
 
-							<div className='pt-4 mt-4 border-t border-edge'>
+							<div className='pt-4 mt-4 flex flex-col gap-y-2 border-t border-edge'>
+								<ThemeToggle className='w-fit' />
+
 								<button
 									onClick={() => handleLogout()}
 									className='w-full flex items-center gap-x-3 px-3 py-2.5 rounded-lg text-red hover:bg-red-bg transition-colors text-sm font-medium'
@@ -164,7 +167,9 @@ const MobileMenuItem = ({
 		onClick={onClick}
 		className={cn(
 			'w-full flex items-center gap-x-3 px-3 py-2.5 rounded-lg transition-colors text-sm font-medium',
-			isActive ? 'bg-accent text-white' : 'text-ink hover:bg-wash',
+			isActive
+				? 'bg-accent text-white dark:text-[#fff]'
+				: 'text-ink hover:bg-wash',
 		)}
 	>
 		{icon}

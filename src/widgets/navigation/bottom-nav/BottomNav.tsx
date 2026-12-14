@@ -18,7 +18,7 @@ export const BottomNav = ({ className }: BottomNavProps) => {
 			)}
 		>
 			<LiquidGlass
-				className='w-[80%] mx-auto left-1/2 -translate-x-1/2 border-t-[0.5px] border-b-[0.5px] border-black/20'
+				className='w-[80%] mx-auto left-1/2 -translate-x-1/2 border-t-[0.5px] border-b-[0.5px] border-black/20 dark:border-[#fff]/20 before:border-none! after:border-none!'
 				mode='polar'
 				blurAmount={10}
 				glassTintColor='#1c1c1c'
@@ -26,9 +26,9 @@ export const BottomNav = ({ className }: BottomNavProps) => {
 				aberrationIntensity={1}
 				boxShadow='none'
 			>
-				<ul className='w-full flex items-center'>
+				<ul className='py-1 w-full min-h-[42px] flex items-center'>
 					{bottomNavItems.map((item) => (
-						<li key={item.to} className='flex-1 items-center py-2'>
+						<li key={item.to} className='flex-1 items-center'>
 							<NavLink
 								to={item.to}
 								end={item.end}
@@ -38,7 +38,8 @@ export const BottomNav = ({ className }: BottomNavProps) => {
 									<span
 										className={cn(
 											'flex items-center justify-center rounded-full transition-colors text-muted',
-											isActive && 'py-2 px-3 bg-edge/20  backdrop-blur-sm ',
+											isActive &&
+												'py-2 px-3 bg-edge/20 dark:bg-edge  backdrop-blur-sm ',
 										)}
 									>
 										{item.icon}
