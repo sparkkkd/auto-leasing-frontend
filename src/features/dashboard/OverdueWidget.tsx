@@ -36,7 +36,7 @@ export const OverdueWidget = ({ onClick, className }: OverdueWidgetProps) => {
 		return (
 			<Card>
 				<h2 className='text-lg font-semibold mb-3'>Контроль платежей</h2>
-				<div className='py-8 text-center'>
+				<div className='text-center'>
 					<div className='text-3xl mb-2'>🎉</div>
 					<p className='text-sm text-muted'>Просрочек нет. Отличная работа!</p>
 				</div>

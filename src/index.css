@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-ink: #1C1C1C;
   --color-muted: #566157;
@@ -17,6 +19,23 @@
   --shadow-soft: 0 2px 6px 0 rgba(24, 37, 19, 0.05);
 }
 
+.dark {
+  --color-ink: #F5F7F2;
+  --color-muted: #A8B5AC;
+  --color-edge: #3a3a3a43;
+  --color-white: #212121;
+  --color-accent: #FF8438;
+  --color-green: #4CAF50;
+  --color-red: #EF5350;
+  --color-wash: #1C1C1C;
+  --color-panel: #2A2A2A;
+  --color-green-bg: #1B3A2A;
+  --color-blue-bg: #1E2A3A;
+  --color-red-bg: #3A1E1E;
+
+  --shadow-soft: 0 2px 6px 0 rgba(0, 0, 0, 0.3);
+}
+
 @utility glass-dark {
   @apply border border-white/20 bg-[#1C1C1C]/30 backdrop-blur-[3px] text-white;
 }
@@ -24,6 +43,7 @@
 @layer base {
   body {
     @apply bg-wash text-ink;
+    transition: background-color 0.2s;
   }
 }
 

@@ -56,6 +56,7 @@ export interface DealPayment {
 	direction: PaymentDirection
 	amount: string | number
 	paymentDate: string
+	createdAt: string
 	comments: string | null
 	documents: Omit<DocumentInfo, 'expiresAt'>[]
 }

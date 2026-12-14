@@ -83,7 +83,8 @@ export const DealDetailsPage = () => {
 	const handleAddInvestorOrClientPayment = (direction: PaymentDirection) => {
 		setInitialPaymentValues({
 			direction: direction,
-			amount: '',
+			amount:
+				direction === 'CLIENT_TO_COMPANY' ? String(deal.monthlyPayment) : '',
 			paymentDate: '',
 		})
 		setIsPaymentModalOpen(true)

@@ -137,7 +137,7 @@ export const DealFormModal = ({
 	}, [finalCarPrice, firstPayment])
 
 	useEffect(() => {
-		const cp = parseFloat(clientTotalAmount || '0')
+		const cp = parseFloat(finalCarPrice || '0')
 		const fp = parseFloat(firstPayment || '0')
 		const t = parseInt(term || '0', 10)
 

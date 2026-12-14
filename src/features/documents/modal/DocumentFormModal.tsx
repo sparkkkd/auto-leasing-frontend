@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
@@ -67,9 +67,11 @@ export const DocumentFormModal = ({
 	const deals = dealsData?.data ?? []
 	const payments = paymentsData?.data ?? []
 
-	const allowedTypes = preselectedEntity
-		? ENTITY_ALLOWED_DOCUMENT_TYPES[preselectedEntity.type]
-		: (Object.keys(DOCUMENT_TYPE_MAP) as (keyof typeof DOCUMENT_TYPE_MAP)[])
+	const allowedTypes = useMemo(() => {
+		return preselectedEntity
+			? ENTITY_ALLOWED_DOCUMENT_TYPES[preselectedEntity.type]
+			: (Object.keys(DOCUMENT_TYPE_MAP) as (keyof typeof DOCUMENT_TYPE_MAP)[])
+	}, [preselectedEntity])
 
 	const form = useForm<DocumentFormValues>({
 		resolver: zodResolver(documentFormSchema),
@@ -123,7 +125,8 @@ export const DocumentFormModal = ({
 
 			form.reset(baseValues)
 		}
-	}, [isOpen, document, preselectedEntity, form, allowedTypes])
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isOpen, document, preselectedEntity, form])
 
 	const isSubmitting = uploadMutation.isPending || updateMutation.isPending
 

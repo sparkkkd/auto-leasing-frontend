@@ -18,6 +18,8 @@ export const RecentDeals = ({ className }: RecentDealsTableProps) => {
 	const { data: deals, isLoading } = useRecentDeals()
 	const visibleDeals = deals?.length ?? 0
 
+	const hasDeals = deals && !isLoading && deals.length > 0
+
 	const isMobile = useMediaQuery('(max-width: 767px)')
 
 	return (
@@ -42,45 +44,55 @@ export const RecentDeals = ({ className }: RecentDealsTableProps) => {
 					{isLoading ? (
 						<BaseSkeleton className='w-[47px] h-[22px] bg-wash rounded-full translate-y-[1px]' />
 					) : (
-						<Badge
-							variant='default'
-							className={cn(
-								'hidden py-0.5 px-2 border border-edge',
-								'md:flex md:translate-y-[2px]',
-								'lg:translate-y-[1px]',
-							)}
-						>
-							{visibleDeals} из {visibleDeals}
-						</Badge>
+						hasDeals && (
+							<Badge
+								variant='default'
+								className={cn(
+									'hidden py-0.5 px-2 border border-edge',
+									'md:flex md:translate-y-[2px]',
+									'lg:translate-y-[1px]',
+								)}
+							>
+								{visibleDeals} из {visibleDeals}
+							</Badge>
+						)
 					)}
 				</div>
-				<Link
-					to={routes.deals.list}
-					className={cn(
-						'w-fit flex items-center gap-x-1.5 text-xs font-semibold',
-						' lg:text-sm lg:leading-[142%] lg:hover:text-accent lg:transition-colors',
-					)}
-				>
-					Смотреть все
-					<ArrowIcon
+				{hasDeals && (
+					<Link
+						to={routes.deals.list}
 						className={cn(
-							'w-3 h-3 translate-y-[1.15px]',
-							'lg:w-4 lg:h-4 lg:translate-y-[1px]',
+							'w-fit flex items-center gap-x-1.5 text-xs font-semibold',
+							' lg:text-sm lg:leading-[142%] lg:hover:text-accent lg:transition-colors',
 						)}
-					/>
-				</Link>
+					>
+						Смотреть все
+						<ArrowIcon
+							className={cn(
+								'w-3 h-3 translate-y-[1.15px]',
+								'lg:w-4 lg:h-4 lg:translate-y-[1px]',
+							)}
+						/>
+					</Link>
+				)}
 			</div>
 
-			<RecentDealsTable
-				className='hidden md:flex'
-				deals={deals}
-				isLoading={isLoading}
-			/>
-			<RecentDealsCards
-				className='md:hidden mt-2'
-				deals={deals}
-				isLoading={isLoading}
-			/>
+			{hasDeals ? (
+				<>
+					<RecentDealsTable
+						className='hidden md:flex'
+						deals={deals}
+						isLoading={isLoading}
+					/>
+					<RecentDealsCards
+						className='md:hidden mt-2'
+						deals={deals}
+						isLoading={isLoading}
+					/>
+				</>
+			) : (
+				<div className='p-4 w-full text-center'>Сделок пока нет</div>
+			)}
 		</Card>
 	)
 }

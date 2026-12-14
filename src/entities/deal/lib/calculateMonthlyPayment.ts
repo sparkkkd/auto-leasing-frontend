@@ -1,9 +1,9 @@
 export const calculateMonthlyPayment = (
-	clientTotalAmount: string | number | null | undefined,
+	finalCarPrice: string | number | null | undefined,
 	firstPayment: string | number | null | undefined,
 	term: string | number | null | undefined,
 ): number => {
-	const price = Number(clientTotalAmount) || 0
+	const price = Number(finalCarPrice) || 0
 	const down = Number(firstPayment) || 0
 	const months = Number(term) || 0
 

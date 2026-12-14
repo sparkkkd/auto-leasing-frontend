@@ -37,13 +37,30 @@ export const DealDetailsPayments = ({
 	if (payments.length === 0) {
 		return (
 			<Card className='p-4 md:p-6'>
-				<h2 className='text-lg font-semibold mb-4'>История платежей</h2>
-				<div className='text-sm text-muted'>Платежи пока не поступали</div>
-				{canAdd && onAddPayment && (
-					<Button size='sm' onClick={() => onAddPayment('COMPANY_TO_INVESTOR')}>
-						Оплатить инвестору
-					</Button>
-				)}
+				<div className='flex flex-col gap-4 items-start md:flex-row md:justify-between'>
+					<div>
+						<h2 className='text-lg font-semibold mb-4'>История платежей</h2>
+						<div className='text-sm text-muted'>Платежи пока не поступали</div>
+					</div>
+					{canAdd && onAddPayment && (
+						<div className='flex gap-x-2 w-fit'>
+							<Button
+								variant='info'
+								size='sm'
+								onClick={() => onAddPayment('COMPANY_TO_INVESTOR')}
+							>
+								+ инвестору
+							</Button>
+							<Button
+								variant='success'
+								size='sm'
+								onClick={() => onAddPayment('CLIENT_TO_COMPANY')}
+							>
+								+ от клиента
+							</Button>
+						</div>
+					)}
+				</div>
 			</Card>
 		)
 	}

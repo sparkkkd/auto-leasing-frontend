@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import logoIcon from '@/assets/logo.svg'
 
 import { Button } from '@/components/ui'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useLogout } from '@/entities/user'
 import { LogoutIcon } from '@/shared/icons/LogoutIcon'
 import { routes } from '@/shared/routes'
@@ -19,7 +20,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
 	return (
 		<aside
 			className={cn(
-				'min-w-[206px] h-screen py-6 px-3 flex flex-col bg-white border border-edge overflow-y-auto',
+				'min-w-[206px] h-screen py-6 px-3 flex flex-col bg-white border border-edge overflow-y-auto transition-colors duration-200',
 				className,
 			)}
 		>
@@ -69,6 +70,8 @@ export const Sidebar = ({ className }: SidebarProps) => {
 					))}
 				</div>
 			</div>
+
+			<ThemeToggle className='mt-4 w-fit' />
 
 			<div className='mt-auto pt-4'>
 				<Button

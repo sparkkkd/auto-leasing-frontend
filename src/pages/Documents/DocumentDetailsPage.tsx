@@ -19,8 +19,8 @@ import {
 	Spinner,
 } from '@/components/ui'
 import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
-
 import { DownloadDocumentButton } from '@/shared/components/DownloadDocumentButton'
+
 import type { Meta } from '@/shared/types'
 
 export const DocumentDetailsPage = () => {
@@ -217,7 +217,7 @@ export const DocumentDetailsPage = () => {
 			{isImage && (
 				<Card>
 					<h2 className='text-lg font-semibold mb-4'>Превью</h2>
-					<div className='flex items-center justify-center bg-wash/30 rounded-lg p-4'>
+					<div className='flex items-center justify-center p-4'>
 						<img
 							src={`/uploads/${document.fileName}`}
 							alt={document.originalName}

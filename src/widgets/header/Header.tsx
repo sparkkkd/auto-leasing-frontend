@@ -94,7 +94,7 @@ export const Header = ({ className }: headerProps) => {
 					<div className='h-[25px] w-[1px] bg-edge' />
 
 					<div className='flex items-center gap-x-2'>
-						<div className='w-[40px] h-[40px] flex items-center justify-center bg-[#E8EDE2] rounded-full font-semibold'>
+						<div className='w-[40px] h-[40px] flex items-center justify-center bg-wash rounded-full font-semibold'>
 							{userName[0].toUpperCase()}
 						</div>
 						<div className='flex flex-col items-start gap-y-[2px]'>

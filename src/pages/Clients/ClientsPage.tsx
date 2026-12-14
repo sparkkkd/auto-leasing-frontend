@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
+import { useClients } from '@/entities/client/hooks'
 import { useDebounce } from '@/shared/hooks'
 import { useCan } from '@/shared/hooks/useCan'
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
@@ -8,7 +9,6 @@ import { cn } from '@/shared/utils'
 
 import { Badge, Button, Card, Pagination } from '@/components/ui'
 import { SearchInput } from '@/components/ui/SearchInput'
-import { useClients } from '@/entities/client/hooks'
 import { ClientsCards } from '@/features/clients/ClientsCards'
 import { ClientsTable } from '@/features/clients/ClientsTable'
 import { ClientFormModal } from '@/features/clients/modal/ClientFormModal'

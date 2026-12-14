@@ -37,12 +37,12 @@ export const InsuranceExpiryWidget = ({
 
 	if (!insurances || insurances.length === 0) {
 		return (
-			<Card className={cn('flex flex-col', className)}>
-				<div className='p-4 border-b border-edge'>
+			<Card className={cn('flex flex-col', className)} padding='sm'>
+				<div className='p-4 pt-0 border-b border-edge'>
 					<h2 className='text-lg font-semibold'>Истекающие страховки</h2>
 				</div>
-				<div className='p-8 text-center'>
-					<div className='text-3xl mb-2'>✅</div>
+				<div className='p-4 pb-2 text-center'>
+					<div className='text-xl md:text-3xl mb-2'>✅</div>
 					<p className='text-sm text-muted'>Все страховки актуальны</p>
 				</div>
 			</Card>

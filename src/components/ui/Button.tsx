@@ -24,14 +24,14 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-	primary: 'bg-accent text-white hover:opacity-90',
+	primary: 'bg-accent text-white hover:opacity-90 dark:text-[#fff]',
 	secondary: 'bg-white text-ink hover:bg-gray-200',
 	danger: 'bg-red text-red-bg hover:opacity-90',
 	warning: 'bg-red-100 text-red hover:bg-red-200',
 	ghost: 'bg-transparent text-white hover:bg-white/10',
 	outline: 'bg-transparent border border-edge hover:bg-edge',
 	success: 'bg-green-bg text-green hover:bg-green-100',
-	info: 'bg-blue-200 text-blue-600',
+	info: 'bg-blue-200 text-blue-600 hover:bg-blue-200/80',
 }
 
 const sizeStyles: Record<ButtonSize, string> = {

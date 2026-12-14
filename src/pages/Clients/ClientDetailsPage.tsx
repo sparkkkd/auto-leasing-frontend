@@ -113,6 +113,7 @@ export const ClientDetailsPage = () => {
 				<DocumentsSection
 					documents={client.documents}
 					title='Документы клиента'
+					showExpiryStatus
 					canAdd={isEmployee}
 					onAddDocument={() => setIsDocModalOpen(true)}
 				/>

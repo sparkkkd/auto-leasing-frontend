@@ -21,7 +21,11 @@ export const ClientsTable = ({
 	isFetching,
 }: ClientsTableProps) => {
 	if (!isLoading && clients.length === 0) {
-		return <div className='p-8 text-center text-muted'>Клиенты не найдены</div>
+		return (
+			<div className='hidden md:block p-8 text-center text-muted'>
+				Клиенты не найдены
+			</div>
+		)
 	}
 
 	return (

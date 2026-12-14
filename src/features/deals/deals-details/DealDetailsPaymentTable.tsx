@@ -21,7 +21,12 @@ export const DealDetailsPaymentTable = ({
 		<table className={cn('w-full text-sm', className)}>
 			<thead>
 				<tr className='bg-wash '>
-					<th className='text-left py-3 px-4 font-medium text-muted'>Дата</th>
+					<th className='text-left py-3 px-4 font-medium text-muted'>
+						Дата создания
+					</th>
+					<th className='text-left py-3 px-4 font-medium text-muted'>
+						Дата платежа
+					</th>
 					<th className='text-left py-3 px-4 font-medium text-muted'>
 						Направление
 					</th>
@@ -51,6 +56,7 @@ const PaymentRow = ({ onClick, payment }: PaymentRowProps) => {
 			className='border-b border-edge/50 last:border-b-0 hover:bg-wash/50 cursor-pointer'
 			onClick={() => onClick(routes.payments.details(payment.id))}
 		>
+			<td className='py-3 px-4'>{formatDate(payment.createdAt)}</td>
 			<td className='py-3 px-4'>{formatDate(payment.paymentDate)}</td>
 			<td className='py-3 px-4'>
 				<Badge variant={DIRECTION_MAP[payment.direction].variant}>

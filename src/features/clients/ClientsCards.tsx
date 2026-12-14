@@ -30,7 +30,9 @@ export const ClientsCards = ({
 					))}
 				</div>
 			) : clients.length === 0 ? (
-				<div className='p-8 text-center text-muted'>Клиенты не найдены</div>
+				<div className='md:hidden p-8 text-center text-muted'>
+					Клиенты не найдены
+				</div>
 			) : (
 				<div className='flex flex-col gap-y-4'>
 					{clients.map((client) => (
