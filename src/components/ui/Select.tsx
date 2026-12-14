@@ -1,4 +1,5 @@
 import { useTheme } from '@/shared/hooks/useTheme'
+import { cn } from '@/shared/utils'
 import type { ReactNode } from 'react'
 import ReactSelect, { type SingleValue, type StylesConfig } from 'react-select'
 
@@ -20,6 +21,7 @@ interface SelectProps {
 	isMobile?: boolean
 	usePortal?: boolean
 	noOptionsMessage?: string | ReactNode
+	useNative?: boolean
 }
 
 export const Select = ({
@@ -31,6 +33,7 @@ export const Select = ({
 	isMobile,
 	noOptionsMessage,
 	usePortal = false,
+	useNative = false,
 	...props
 }: SelectProps) => {
 	const { theme } = useTheme()
@@ -62,6 +65,54 @@ export const Select = ({
 				shadow: '0 2px 6px 0 rgba(24, 37, 19, 0.05)',
 			}
 
+	if (useNative) {
+		const arrowColor = isDark ? '%23FFFFFF' : '%23566157'
+		const arrowSvg = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='20' width='20' viewBox='0 0 20 20'%3E%3Cpath d='M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z' fill='${arrowColor}'%3E%3C/path%3E%3C/svg%3E")`
+
+		return (
+			<select
+				value={value || ''}
+				onChange={(e) => onChange?.(e.target.value)}
+				disabled={props.isDisabled}
+				className={cn(
+					'w-full rounded-lg border transition-all cursor-pointer',
+					'focus:outline-none focus:border-muted/50',
+					'py-0 pr-12 pl-2',
+
+					'text-base md:text-sm font-normal',
+
+					props.isDisabled
+						? 'border-edge cursor-not-allowed'
+						: isError
+							? 'border-red hover:border-red'
+							: 'border-edge hover:border-muted/50',
+					'appearance-none',
+					'dark:[color-scheme:dark]',
+					className,
+				)}
+				style={{
+					backgroundColor: props.isDisabled ? c.washAlpha : c.white,
+					backgroundImage: arrowSvg,
+					backgroundRepeat: 'no-repeat',
+					backgroundPosition: 'right 16px center',
+					backgroundSize: '20px',
+					color: c.ink,
+				}}
+			>
+				{props.placeholder && (
+					<option value='' disabled hidden>
+						{props.placeholder}
+					</option>
+				)}
+				{options.map((opt) => (
+					<option key={opt.value} value={opt.value}>
+						{opt.label}
+					</option>
+				))}
+			</select>
+		)
+	}
+
 	const selectedOption = options.find((opt) => opt.value === value) || null
 
 	const handleChange = (option: SingleValue<SelectOption>) => {
@@ -78,7 +129,7 @@ export const Select = ({
 			borderWidth: '1px',
 			borderRadius: '0.5rem',
 			minHeight: '38px',
-			padding: '0px 12px',
+			padding: '0px 12px 0px 0px',
 			fontSize: isMobile ? '16px' : '0.875rem',
 			transition: 'all 0.15s ease-in-out',
 
@@ -150,14 +201,14 @@ export const Select = ({
 		indicatorSeparator: () => ({ display: 'none' }),
 		dropdownIndicator: (provided, state) => ({
 			...provided,
-			color: state.isFocused ? c.accent : '#fff',
+			color: state.isFocused ? c.accent : isDark ? '#FFFFFF' : c.muted,
 			padding: '4px',
 			transition: 'color 0.15s ease-in-out',
 			'&:hover': { color: c.accent },
 		}),
 		clearIndicator: (provided) => ({
 			...provided,
-			color: '#fff',
+			color: isDark ? '#FFFFFF' : c.muted,
 			padding: '4px',
 			transition: 'color 0.15s ease-in-out',
 			'&:hover': { color: c.red },
