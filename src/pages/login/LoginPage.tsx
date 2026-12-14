@@ -14,7 +14,12 @@ import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const loginSchema = z.object({
-	login: z.string('Введите логин'),
+	login: z
+		.string()
+		.min(5, 'Логин должен содержать минимум 5 символов')
+		.max(20, 'Логин не может быть длиннее 20 символов')
+		.regex(/^[a-zA-Z0-9_-]+$/, 'Только латинские буквы, цифры, _ и -')
+		.transform((val) => val.replace(/\s+/g, '')),
 	password: z.string().min(6, 'Минимум 6 символов'),
 })
 
@@ -61,7 +66,7 @@ export const LoginPage = () => {
 	}
 
 	return (
-		<div className='min-h-screen flex items-center justify-center'>
+		<div className='min-h-dvh w-full flex flex-col items-center justify-center overflow-y-hidden'>
 			<Card className={cn('w-full max-w-[350px]', 'lg:max-w-md')}>
 				<h1
 					className={cn(
@@ -81,7 +86,8 @@ export const LoginPage = () => {
 								'w-full p-2 rounded border border-edge focus:border-muted/50 outline-none',
 								errors.login && 'border-red',
 							)}
-							placeholder='admin@example.com'
+							placeholder='Введите логин'
+							autoComplete='username'
 						/>
 						{errors.login && (
 							<p className='mt-1 text-red font-medium text-sm'>
@@ -99,7 +105,8 @@ export const LoginPage = () => {
 								'w-full p-2 rounded border border-edge focus:border-muted/50 outline-none',
 								errors.password && 'border-red',
 							)}
-							placeholder='admin123'
+							placeholder='••••••'
+							autoComplete='current-password'
 						/>
 						{errors.password && (
 							<p className='mt-1 text-red font-medium text-sm '>
