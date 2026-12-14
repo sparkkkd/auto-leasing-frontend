@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect, useRef } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
+import { useEffect, useMemo, useRef } from 'react'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
 import { useCars } from '@/entities/car/hooks'
@@ -12,10 +12,11 @@ import { calculateMonthlyPayment } from '@/entities/deal/lib/calculateMonthlyPay
 import { dealFormSchema, type DealFormValues } from '@/entities/deal/schemas'
 import { useInvestors } from '@/entities/investor/hooks'
 import { getApiErrorMessage } from '@/shared/api/api-error'
+import { useMediaQuery } from '@/shared/hooks'
 import { cn, formatInputDate, formInputClass } from '@/shared/utils'
 
 import { Button, FormField, Modal } from '@/components/ui'
-
+import { Select } from '@/components/ui/Select'
 import type { DealDetails } from '@/entities/deal/types'
 
 interface DealFormModalProps {
@@ -32,17 +33,41 @@ export const DealFormModal = ({
 	const isEdit = !!deal
 	const title = isEdit ? 'Редактировать сделку' : 'Новая сделка'
 
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
 	const createMutation = useCreateDeal()
 	const updateMutation = useUpdateDeal()
 
 	const { data: clientsData } = useClients({ limit: 1000 })
-	const clients = clientsData?.data ?? []
-
 	const { data: investorsData } = useInvestors({ limit: 1000 })
-	const investors = investorsData?.data ?? []
-
 	const { data: carsData } = useCars({ limit: 1000 })
-	const cars = carsData?.data ?? []
+
+	const clientOptions = useMemo(
+		() =>
+			(clientsData?.data ?? []).map((c) => ({
+				value: c.id,
+				label: `${c.lastName} ${c.firstName} ${c.middleName || ''}`.trim(),
+			})),
+		[clientsData],
+	)
+
+	const investorsOptions = useMemo(
+		() =>
+			(investorsData?.data ?? []).map((i) => ({
+				value: i.id,
+				label: i.name,
+			})),
+		[investorsData],
+	)
+
+	const carsOptions = useMemo(
+		() =>
+			(carsData?.data ?? []).map((c) => ({
+				value: c.id,
+				label: `${c.make} ${c.model} ${c.year} ${c.licensePlate || ''}`.trim(),
+			})),
+		[carsData],
+	)
 
 	const form = useForm<DealFormValues>({
 		resolver: zodResolver(dealFormSchema),
@@ -253,14 +278,18 @@ export const DealFormModal = ({
 							<input
 								type='date'
 								{...form.register('startDate')}
+								placeholder='дд.мм.гггг'
 								className={cn(
 									formInputClass(!!form.formState.errors.startDate),
-									'cursor-pointer',
+									'cursor-pointer appearance-none',
+									'dark:[color-scheme:dark]',
 								)}
+								style={{ width: '100%', boxSizing: 'border-box' }}
 							/>
 						</FormField>
 
 						<FormField
+							className='min-w-0'
 							label='Дата окончания'
 							required
 							error={form.formState.errors.endDate?.message}
@@ -268,7 +297,12 @@ export const DealFormModal = ({
 							<input
 								type='date'
 								{...form.register('endDate')}
-								className={cn(formInputClass(!!form.formState.errors.endDate))}
+								placeholder='дд.мм.гггг'
+								className={cn(
+									formInputClass(!!form.formState.errors.endDate),
+									'cursor-pointer appearance-none',
+									'dark:[color-scheme:dark]',
+								)}
 							/>
 						</FormField>
 					</div>
@@ -291,19 +325,37 @@ export const DealFormModal = ({
 							label='Статус'
 							error={form.formState.errors.status?.message}
 						>
-							<select
-								{...form.register('status')}
-								className={cn(
-									formInputClass(!!form.formState.errors.status),
-									'cursor-pointer',
-								)}
-							>
-								{DEAL_STATUS_OPTIONS.map(({ label, value }) => (
-									<option key={value} value={value}>
-										{label}
-									</option>
-								))}
-							</select>
+							{!isMobile ? (
+								<Controller
+									name='status'
+									control={form.control}
+									render={({ field }) => (
+										<Select
+											options={DEAL_STATUS_OPTIONS}
+											value={field.value}
+											onChange={field.onChange}
+											isError={!!form.formState.errors.status?.message}
+											placeholder='Статус сделки'
+											isClearable
+											isSearchable={false}
+										/>
+									)}
+								/>
+							) : (
+								<select
+									{...form.register('status')}
+									className={cn(
+										formInputClass(!!form.formState.errors.status),
+										'cursor-pointer',
+									)}
+								>
+									{DEAL_STATUS_OPTIONS.map(({ label, value }) => (
+										<option key={value} value={value}>
+											{label}
+										</option>
+									))}
+								</select>
+							)}
 						</FormField>
 					</div>
 				</div>
@@ -313,60 +365,71 @@ export const DealFormModal = ({
 					<div className='grid grid-cols-1 sm:grid-cols-3 gap-4'>
 						<FormField
 							label='Клиент'
-							required={!isEdit}
+							required
 							error={form.formState.errors.clientId?.message}
 						>
-							<select
-								{...form.register('clientId')}
-								className={formInputClass(!!form.formState.errors.clientId)}
-								disabled={isEdit}
-							>
-								<option value=''>Выберите клиента</option>
-								{clients.map((client) => (
-									<option key={client.id} value={client.id}>
-										{client.lastName} {client.firstName}{' '}
-										{client.middleName || ''}
-									</option>
-								))}
-							</select>
+							<Controller
+								name='clientId'
+								control={form.control}
+								render={({ field }) => (
+									<Select
+										options={clientOptions}
+										value={field.value}
+										onChange={field.onChange}
+										isError={!!form.formState.errors.clientId?.message}
+										placeholder='Выберите клиента...'
+										isClearable
+										isSearchable
+										isMobile={isMobile}
+									/>
+								)}
+							/>
 						</FormField>
 
 						<FormField
 							label='Инвестор'
-							required={!isEdit}
+							required
 							error={form.formState.errors.investorId?.message}
 						>
-							<select
-								{...form.register('investorId')}
-								className={formInputClass(!!form.formState.errors.investorId)}
-								disabled={isEdit}
-							>
-								<option value=''>Выберите инвестора</option>
-								{investors.map((investor) => (
-									<option key={investor.id} value={investor.id}>
-										{investor.name}
-									</option>
-								))}
-							</select>
+							<Controller
+								name='investorId'
+								control={form.control}
+								render={({ field }) => (
+									<Select
+										options={investorsOptions}
+										value={field.value}
+										onChange={field.onChange}
+										isError={!!form.formState.errors.investorId?.message}
+										placeholder='Выберите инвестора...'
+										isClearable
+										isSearchable
+										isMobile={isMobile}
+									/>
+								)}
+							/>
 						</FormField>
 
 						<FormField
 							label='Машина'
-							required={!isEdit}
+							required
 							error={form.formState.errors.carId?.message}
 						>
-							<select
-								{...form.register('carId')}
-								className={formInputClass(!!form.formState.errors.carId)}
-								disabled={isEdit}
-							>
-								<option value=''>Выберите машину</option>
-								{cars.map((car) => (
-									<option key={car.id} value={car.id}>
-										{car.make} {car.model} {car.licensePlate || ''}
-									</option>
-								))}
-							</select>
+							<Controller
+								name='carId'
+								control={form.control}
+								render={({ field }) => (
+									<Select
+										options={carsOptions}
+										value={field.value}
+										onChange={field.onChange}
+										isError={!!form.formState.errors.carId?.message}
+										placeholder='Выберите машину...'
+										isClearable
+										isSearchable
+										isMobile={isMobile}
+									/>
+								)}
+							/>
 						</FormField>
 					</div>
 				</div>
@@ -487,7 +550,7 @@ export const DealFormModal = ({
 							rows={4}
 							className={cn(
 								formInputClass(!!form.formState.errors.notes),
-								'resize-none font-mono text-sm',
+								'resize-none font-mono text-base md:text-sm',
 							)}
 							placeholder='Заметка 1&#10;Заметка 2'
 						/>

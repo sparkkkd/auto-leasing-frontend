@@ -15,7 +15,7 @@ export const ThemeToggle = ({ className }: ThemeToggleProps) => {
 		<button
 			onClick={toggleTheme}
 			className={cn(
-				'py-2 px-4 relative flex gap-x-5 rounded-lg border border-edge bg-white hover:bg-wash transition-colors',
+				'py-2 px-4 relative flex gap-x-5 rounded-lg border border-edge/50 bg-white hover:bg-wash transition-colors cursor-pointer',
 				className,
 			)}
 			aria-label='Переключить тему'

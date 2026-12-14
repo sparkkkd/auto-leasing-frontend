@@ -1,9 +1,12 @@
+import { cn } from '@/shared/utils'
+
 interface FormFieldProps {
 	label: string
 	required?: boolean
 	hint?: string
 	error?: string
 	children: React.ReactNode
+	className?: string
 }
 
 export const FormField = ({
@@ -12,8 +15,9 @@ export const FormField = ({
 	hint,
 	error,
 	children,
+	className,
 }: FormFieldProps) => (
-	<div className='space-y-1'>
+	<div className={cn('space-y-1', className)}>
 		<label className='block text-sm font-medium'>
 			{label}
 			{required && <span className='text-red-600 ml-0.5'>*</span>}

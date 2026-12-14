@@ -41,7 +41,9 @@ export const Sidebar = ({ className }: SidebarProps) => {
 						className={({ isActive }) =>
 							cn(
 								'py-1.5 px-2 flex items-center gap-x-3 rounded-lg text-base font-medium transition-colors duration-150',
-								isActive ? 'bg-accent text-white' : 'text-muted hover:bg-wash',
+								isActive
+									? 'bg-accent text-white dark:text-[#fff]'
+									: 'text-muted hover:bg-wash',
 							)
 						}
 					>
@@ -64,7 +66,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
 									cn(
 										'py-1.5 px-2 flex items-center gap-x-3 rounded-lg text-base font-medium transition-colors',
 										isActive
-											? 'bg-accent text-white'
+											? 'bg-accent text-white dark:text-[#fff]'
 											: 'text-muted hover:bg-wash',
 									)
 								}

@@ -154,7 +154,6 @@ export const DealDetailsPage = () => {
 					}}
 					dealId={deal.id}
 					initialValues={initialPaymentValues}
-					dealContractNumber={deal.contractNumber}
 					onSuccess={handlePaymentSuccess}
 				/>
 			)}

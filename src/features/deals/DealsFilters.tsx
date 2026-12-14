@@ -1,14 +1,16 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import { useClients } from '@/entities/client/hooks'
 import { DEAL_STATUS_OPTIONS } from '@/entities/deal'
 import { useInvestors } from '@/entities/investor/hooks'
-import { cn, formatFullName } from '@/shared/utils'
+import { cn } from '@/shared/utils'
 
 import { ArrowIcon } from '@/shared/icons/ArrowIcon'
 
+import { Select } from '@/components/ui'
 import type { DealStatus } from '@/entities/deal/types'
+import { useMediaQuery } from '@/shared/hooks'
 
 interface DealsFiltersProps {
 	className?: string
@@ -31,11 +33,28 @@ export const DealsFilters = ({
 }: DealsFiltersProps) => {
 	const [isFiltersVisible, setIsFiltersVisible] = useState(false)
 
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
 	const { data: clientsData } = useClients({ limit: 1000 })
 	const { data: investorsData } = useInvestors({ limit: 1000 })
 
-	const clients = clientsData?.data ?? []
-	const investors = investorsData?.data ?? []
+	const clientOptions = useMemo(
+		() =>
+			(clientsData?.data ?? []).map((c) => ({
+				value: c.id,
+				label: `${c.lastName} ${c.firstName} ${c.middleName || ''}`.trim(),
+			})),
+		[clientsData],
+	)
+
+	const investorsOptions = useMemo(
+		() =>
+			(investorsData?.data ?? []).map((i) => ({
+				value: i.id,
+				label: i.name,
+			})),
+		[investorsData],
+	)
 
 	const hasActiveFilters =
 		status !== undefined || clientId !== undefined || investorId !== undefined
@@ -84,66 +103,74 @@ export const DealsFilters = ({
 									<span className='text-sm font-medium text-muted'>
 										Статус:
 									</span>
-									<select
-										value={status || ''}
-										onChange={(e) =>
-											onStatusChange(
-												(e.target.value as DealStatus) || undefined,
-											)
-										}
-										className='px-3 py-1.5 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:border-muted/50 transition-all'
-									>
-										<option value=''>Все</option>
-										{DEAL_STATUS_OPTIONS.map(({ label, value }) => (
-											<option key={value} value={value}>
-												{label}
-											</option>
-										))}
-									</select>
+									{!isMobile ? (
+										<Select
+											options={[
+												{ value: '', label: 'Все' },
+												...DEAL_STATUS_OPTIONS,
+											]}
+											value={status || ''}
+											onChange={(value) =>
+												onStatusChange((value as DealStatus) || undefined)
+											}
+											placeholder='Выберите статус...'
+											isClearable={false}
+											isSearchable={false}
+											usePortal={true}
+											className='min-w-[151px]'
+										/>
+									) : (
+										<select
+											value={status || ''}
+											onChange={(e) =>
+												onStatusChange(
+													(e.target.value as DealStatus) || undefined,
+												)
+											}
+											className='px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:border-muted/50 transition-all'
+										>
+											<option value=''>Все</option>
+											{DEAL_STATUS_OPTIONS.map(({ label, value }) => (
+												<option key={value} value={value}>
+													{label}
+												</option>
+											))}
+										</select>
+									)}
 								</div>
 
 								<div className='flex items-center gap-2'>
 									<span className='text-sm font-medium text-muted'>
 										Клиент:
 									</span>
-									<select
+
+									<Select
+										options={[{ value: '', label: 'Все' }, ...clientOptions]}
 										value={clientId || ''}
-										onChange={(e) =>
-											onClientChange(e.target.value || undefined)
-										}
-										className='px-3 py-1.5 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:border-muted/50 transition-all'
-									>
-										<option value=''>Все</option>
-										{clients.map((client) => (
-											<option key={client.id} value={client.id}>
-												{formatFullName(
-													client.lastName,
-													client.firstName,
-													client.middleName,
-												)}
-											</option>
-										))}
-									</select>
+										onChange={(value) => onClientChange(value || undefined)}
+										placeholder='Выберите клиента...'
+										isClearable={false}
+										isSearchable={true}
+										className='min-w-[305px] max-[430px]:min-w-[200px]'
+										usePortal={true}
+									/>
 								</div>
 
 								<div className='flex items-center gap-2'>
 									<span className='text-sm font-medium text-muted'>
 										Инвестор:
 									</span>
-									<select
+
+									<Select
+										options={[{ value: '', label: 'Все' }, ...investorsOptions]}
 										value={investorId || ''}
-										onChange={(e) =>
-											onInvestorChange(e.target.value || undefined)
-										}
-										className='px-3 py-1.5 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:border-muted/50 transition-all min-w-[200px]'
-									>
-										<option value=''>Все</option>
-										{investors.map((investor) => (
-											<option key={investor.id} value={investor.id}>
-												{investor.name}
-											</option>
-										))}
-									</select>
+										onChange={(value) => onInvestorChange(value || undefined)}
+										placeholder='Выберите инвестора...'
+										isClearable={false}
+										isSearchable={true}
+										className='min-w-[305px] max-[430px]:min-w-[200px]'
+										usePortal={true}
+									/>
 								</div>
 
 								{hasActiveFilters && (

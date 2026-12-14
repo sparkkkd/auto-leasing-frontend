@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { useEffect, useMemo } from 'react'
+import { Controller, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
 import { useDeals } from '@/entities/deal/hooks'
@@ -15,7 +15,9 @@ import { cn, formatInputDate, formInputClass } from '@/shared/utils'
 import { Button, FormField, Modal } from '@/components/ui'
 import { PAYMENT_DIRECTION_OPTIONS } from '@/entities/payment'
 
+import { Select } from '@/components/ui/Select'
 import type { PaymentDetails, PaymentDirection } from '@/entities/payment/types'
+import { useMediaQuery } from '@/shared/hooks'
 
 interface PaymentFormModalProps {
 	isOpen: boolean
@@ -36,18 +38,27 @@ export const PaymentFormModal = ({
 	onClose,
 	payment,
 	dealId,
-	dealContractNumber,
 	initialValues,
 	onSuccess,
 }: PaymentFormModalProps) => {
 	const isEdit = !!payment
 	const title = isEdit ? 'Редактировать платеж' : 'Новый платеж'
 
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
 	const createMutation = useCreatePayment()
 	const updateMutation = useUpdatePayment()
 
 	const { data: dealsData } = useDeals({ limit: 1000 })
-	const deals = dealsData?.data ?? []
+
+	const dealsOptions = useMemo(
+		() =>
+			(dealsData?.data ?? []).map((d) => ({
+				value: d.id,
+				label: d.contractNumber,
+			})),
+		[dealsData],
+	)
 
 	const isDirectionLocked = !!initialValues?.direction
 
@@ -132,20 +143,41 @@ export const PaymentFormModal = ({
 				<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 					<FormField
 						label='Направление'
+						className='dark:[color-scheme:dark]'
 						required
 						error={form.formState.errors.direction?.message}
 					>
-						<select
-							{...form.register('direction')}
-							className={formInputClass(!!form.formState.errors.direction)}
-							disabled={isDirectionLocked || !!dealId}
-						>
-							{PAYMENT_DIRECTION_OPTIONS.map(({ label, value }) => (
-								<option key={value} value={value}>
-									{label}
-								</option>
-							))}
-						</select>
+						{!isMobile ? (
+							<Controller
+								name='direction'
+								control={form.control}
+								render={({ field }) => (
+									<Select
+										options={PAYMENT_DIRECTION_OPTIONS}
+										value={field.value}
+										onChange={field.onChange}
+										isError={!!form.formState.errors.direction?.message}
+										placeholder='Направление'
+										isClearable
+										isSearchable
+										isMobile={isMobile}
+										isDisabled={isDirectionLocked || !!dealId}
+									/>
+								)}
+							/>
+						) : (
+							<select
+								{...form.register('direction')}
+								className={formInputClass(!!form.formState.errors.direction)}
+								disabled={isDirectionLocked || !!dealId}
+							>
+								{PAYMENT_DIRECTION_OPTIONS.map(({ label, value }) => (
+									<option key={value} value={value}>
+										{label}
+									</option>
+								))}
+							</select>
+						)}
 					</FormField>
 
 					<FormField
@@ -169,11 +201,15 @@ export const PaymentFormModal = ({
 						label='Дата платежа'
 						required
 						error={form.formState.errors.paymentDate?.message}
+						className='dark:[color-scheme:dark]'
 					>
 						<input
 							type='date'
 							{...form.register('paymentDate')}
-							className={formInputClass(!!form.formState.errors.paymentDate)}
+							className={cn(
+								formInputClass(!!form.formState.errors.paymentDate),
+								'cursor-pointer, appearance-none',
+							)}
 						/>
 					</FormField>
 
@@ -182,7 +218,25 @@ export const PaymentFormModal = ({
 						required
 						error={form.formState.errors.dealId?.message}
 					>
-						<select
+						<Controller
+							name='dealId'
+							control={form.control}
+							render={({ field }) => (
+								<Select
+									options={dealsOptions}
+									value={field.value}
+									onChange={field.onChange}
+									isError={!!form.formState.errors.dealId?.message}
+									placeholder='Сделка...'
+									isClearable
+									isSearchable
+									isMobile={isMobile}
+									isDisabled={isDirectionLocked || !!dealId}
+								/>
+							)}
+						/>
+
+						{/* <select
 							{...form.register('dealId')}
 							className={formInputClass(!!form.formState.errors.dealId)}
 							disabled={!!dealId}
@@ -195,7 +249,7 @@ export const PaymentFormModal = ({
 									{deal.contractNumber}
 								</option>
 							))}
-						</select>
+						</select> */}
 					</FormField>
 				</div>
 
@@ -224,7 +278,7 @@ export const PaymentFormModal = ({
 						rows={4}
 						className={cn(
 							formInputClass(!!form.formState.errors.notes),
-							'resize-none font-mono text-sm',
+							'resize-none font-mono',
 						)}
 						placeholder='Заметка 1&#10;Заметка 2'
 					/>

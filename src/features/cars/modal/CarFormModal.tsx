@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { useEffect, useMemo } from 'react'
+import { Controller, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
 import { useCreateCar, useUpdateCar } from '@/entities/car/hooks'
@@ -13,7 +13,9 @@ import { CAR_STATUS_OPTIONS } from '@/entities/car'
 
 import { Button, FormField, Modal } from '@/components/ui'
 
+import { Select } from '@/components/ui/Select'
 import type { CarDetails } from '@/entities/car/types'
+import { useMediaQuery } from '@/shared/hooks'
 
 interface CarFormModalProps {
 	isOpen: boolean
@@ -25,11 +27,21 @@ export const CarFormModal = ({ isOpen, onClose, car }: CarFormModalProps) => {
 	const isEdit = !!car
 	const title = isEdit ? 'Редактировать машину' : 'Новая машина'
 
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
 	const createMutation = useCreateCar()
 	const updateMutation = useUpdateCar()
 
 	const { data: clientsData } = useClients({ limit: 1000 })
-	const clients = clientsData?.data ?? []
+
+	const clientOptions = useMemo(
+		() =>
+			(clientsData?.data ?? []).map((c) => ({
+				value: c.id,
+				label: `${c.lastName} ${c.firstName} ${c.middleName || ''}`.trim(),
+			})),
+		[clientsData],
+	)
 
 	const form = useForm<CarFormValues>({
 		resolver: zodResolver(carFormSchema),
@@ -225,16 +237,34 @@ export const CarFormModal = ({ isOpen, onClose, car }: CarFormModalProps) => {
 						label='Статус'
 						error={form.formState.errors.status?.message}
 					>
-						<select
-							{...form.register('status')}
-							className={formInputClass(!!form.formState.errors.status)}
-						>
-							{CAR_STATUS_OPTIONS.map(({ value, label }) => (
-								<option key={value} value={value}>
-									{label}
-								</option>
-							))}
-						</select>
+						{!isMobile ? (
+							<Controller
+								name='status'
+								control={form.control}
+								render={({ field }) => (
+									<Select
+										options={CAR_STATUS_OPTIONS}
+										value={field.value}
+										onChange={field.onChange}
+										isError={!!form.formState.errors.status?.message}
+										placeholder='Статус'
+										isClearable
+										isSearchable={false}
+									/>
+								)}
+							/>
+						) : (
+							<select
+								{...form.register('status')}
+								className={formInputClass(!!form.formState.errors.status)}
+							>
+								{CAR_STATUS_OPTIONS.map(({ value, label }) => (
+									<option key={value} value={value}>
+										{label}
+									</option>
+								))}
+							</select>
+						)}
 					</FormField>
 				</div>
 
@@ -274,17 +304,22 @@ export const CarFormModal = ({ isOpen, onClose, car }: CarFormModalProps) => {
 					label='Клиент'
 					error={form.formState.errors.clientId?.message}
 				>
-					<select
-						{...form.register('clientId')}
-						className={formInputClass(!!form.formState.errors.clientId)}
-					>
-						<option value=''>Не выбран</option>
-						{clients.map((client) => (
-							<option key={client.id} value={client.id}>
-								{client.lastName} {client.firstName} {client.middleName || ''}
-							</option>
-						))}
-					</select>
+					<Controller
+						name='clientId'
+						control={form.control}
+						render={({ field }) => (
+							<Select
+								options={clientOptions}
+								value={field.value}
+								onChange={field.onChange}
+								isError={!!form.formState.errors.clientId?.message}
+								placeholder='Выберите клиента...'
+								isClearable
+								isSearchable
+								isMobile={isMobile}
+							/>
+						)}
+					/>
 				</FormField>
 
 				<FormField
@@ -312,7 +347,7 @@ export const CarFormModal = ({ isOpen, onClose, car }: CarFormModalProps) => {
 						rows={4}
 						className={cn(
 							formInputClass(!!form.formState.errors.notes),
-							'resize-none font-mono text-sm',
+							'resize-none font-mono',
 						)}
 						placeholder='Заметка 1&#10;Заметка 2'
 					/>

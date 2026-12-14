@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
+import { useEffect, useMemo } from 'react'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
 import { useCars } from '@/entities/car/hooks'
@@ -15,7 +15,9 @@ import { cn, formInputClass } from '@/shared/utils'
 
 import { Button, FormField, Modal } from '@/components/ui'
 
+import { Select } from '@/components/ui/Select'
 import type { ExpenseDetails } from '@/entities/expense/types'
+import { useMediaQuery } from '@/shared/hooks'
 
 interface ExpenseFormModalProps {
 	isOpen: boolean
@@ -35,11 +37,21 @@ export const ExpenseFormModal = ({
 	const isEdit = !!expense
 	const title = isEdit ? 'Редактировать расход' : 'Новый расход'
 
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
 	const createMutation = useCreateExpense()
 	const updateMutation = useUpdateExpense()
 
 	const { data: carsData } = useCars({ limit: 1000 })
-	const cars = carsData?.data ?? []
+
+	const carsOptions = useMemo(
+		() =>
+			(carsData?.data ?? []).map((c) => ({
+				value: c.id,
+				label: `${c.make} ${c.model} ${c.licensePlate || ''}`.trim(),
+			})),
+		[carsData],
+	)
 
 	const form = useForm<ExpenseFormValues>({
 		resolver: zodResolver(expenseFormSchema),
@@ -118,17 +130,36 @@ export const ExpenseFormModal = ({
 						required
 						error={form.formState.errors.type?.message}
 					>
-						<select
-							{...form.register('type')}
-							className={formInputClass(!!form.formState.errors.type)}
-							disabled={!!preselectedCarValues}
-						>
-							{EXPENSE_TYPE_OPTIONS.map(({ label, value }) => (
-								<option key={value} value={value}>
-									{label}
-								</option>
-							))}
-						</select>
+						{!isMobile ? (
+							<Controller
+								name='type'
+								control={form.control}
+								render={({ field }) => (
+									<Select
+										options={EXPENSE_TYPE_OPTIONS}
+										value={field.value}
+										onChange={field.onChange}
+										isError={!!form.formState.errors.type?.message}
+										placeholder='Выберите тип расхода...'
+										isClearable
+										isSearchable={false}
+										isDisabled={!!preselectedCarValues}
+									/>
+								)}
+							/>
+						) : (
+							<select
+								{...form.register('type')}
+								className={formInputClass(!!form.formState.errors.type)}
+								disabled={!!preselectedCarValues}
+							>
+								{EXPENSE_TYPE_OPTIONS.map(({ label, value }) => (
+									<option key={value} value={value}>
+										{label}
+									</option>
+								))}
+							</select>
+						)}
 					</FormField>
 
 					<FormField
@@ -153,7 +184,24 @@ export const ExpenseFormModal = ({
 						required
 						error={form.formState.errors.carId?.message}
 					>
-						<select
+						<Controller
+							name='carId'
+							control={form.control}
+							render={({ field }) => (
+								<Select
+									options={carsOptions}
+									value={field.value}
+									onChange={field.onChange}
+									isError={!!form.formState.errors.carId?.message}
+									placeholder='Выберите машину...'
+									isClearable
+									isSearchable
+									isMobile={isMobile}
+									isDisabled={!!preselectedCarValues}
+								/>
+							)}
+						/>
+						{/* <select
 							{...form.register('carId')}
 							className={formInputClass(!!form.formState.errors.carId)}
 							disabled={!!preselectedCarValues}
@@ -168,7 +216,7 @@ export const ExpenseFormModal = ({
 									{car.make} {car.model} {car.year} {car.licensePlate || ''}
 								</option>
 							))}
-						</select>
+						</select> */}
 					</FormField>
 				)}
 

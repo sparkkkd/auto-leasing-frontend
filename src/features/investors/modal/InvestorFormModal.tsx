@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
 import { useCreateInvestor, useUpdateInvestor } from '@/entities/investor/hooks'
@@ -11,8 +11,10 @@ import {
 import { cn, formatPhoneInput, formInputClass } from '@/shared/utils'
 
 import { Button, FormField, Modal } from '@/components/ui'
+import { Select } from '@/components/ui/Select'
 import type { InvestorDetails } from '@/entities/investor/types'
 import { getApiErrorMessage } from '@/shared/api/api-error'
+import { useMediaQuery } from '@/shared/hooks'
 
 interface InvestorFormModalProps {
 	isOpen: boolean
@@ -33,6 +35,8 @@ export const InvestorFormModal = ({
 }: InvestorFormModalProps) => {
 	const isEdit = !!investor
 	const title = isEdit ? 'Редактировать инвестора' : 'Новый инвестор'
+
+	const isMobile = useMediaQuery('(max-width: 768px)')
 
 	const createMutation = useCreateInvestor()
 	const updateMutation = useUpdateInvestor()
@@ -129,16 +133,34 @@ export const InvestorFormModal = ({
 						required
 						error={form.formState.errors.type?.message}
 					>
-						<select
-							{...form.register('type')}
-							className={formInputClass(!!form.formState.errors.type)}
-						>
-							{INVESTOR_TYPE_OPTIONS.map((opt) => (
-								<option key={opt.value} value={opt.value}>
-									{opt.label}
-								</option>
-							))}
-						</select>
+						{!isMobile ? (
+							<Controller
+								name='type'
+								control={form.control}
+								render={({ field }) => (
+									<Select
+										options={INVESTOR_TYPE_OPTIONS}
+										value={field.value}
+										onChange={field.onChange}
+										isError={!!form.formState.errors.type?.message}
+										placeholder='Физ. лицо'
+										isClearable
+										isSearchable={false}
+									/>
+								)}
+							/>
+						) : (
+							<select
+								{...form.register('type')}
+								className={formInputClass(!!form.formState.errors.type)}
+							>
+								{INVESTOR_TYPE_OPTIONS.map((opt) => (
+									<option key={opt.value} value={opt.value}>
+										{opt.label}
+									</option>
+								))}
+							</select>
+						)}
 					</FormField>
 				</div>
 
@@ -225,7 +247,7 @@ export const InvestorFormModal = ({
 						rows={4}
 						className={cn(
 							formInputClass(!!form.formState.errors.notes),
-							'resize-none font-mono text-sm',
+							'resize-none font-mono text-base md:text-sm',
 						)}
 						placeholder='Заметка 1&#10;Заметка 2'
 					/>
