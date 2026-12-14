@@ -145,6 +145,7 @@ export const ClientFormModal = ({
 
 					<FormField
 						label='Отчество'
+						required
 						error={form.formState.errors.middleName?.message}
 					>
 						<input

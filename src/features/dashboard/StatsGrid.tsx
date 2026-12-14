@@ -62,7 +62,12 @@ export const StatsGrid = ({ className }: StatsGridProps) => {
 			{statCards.map((stat) => (
 				<Card
 					key={stat.title}
-					className={cn('py-2 px-3', 'lg:py-3 lg:px-2.5', 'xl:px-4')}
+					className={cn(
+						'py-2 px-3',
+						'lg:py-3 lg:px-2.5',
+						'xl:px-4',
+						'transition-colors duration-200 hover:bg-wash',
+					)}
 					linkSrc={stat.link}
 				>
 					<div className={cn('flex flex-col gap-y-1', 'lg:gap-y-2')}>

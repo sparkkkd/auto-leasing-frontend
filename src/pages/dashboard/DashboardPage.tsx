@@ -3,12 +3,12 @@ import { useNavigate } from 'react-router-dom'
 
 import {
 	ActivityFeed,
+	InsuranceExpiryWidget,
+	OverdueWidget,
 	RecentDeals,
 	StatsGrid,
 	WelcomeBanner,
 } from '@/features/dashboard'
-import { InsuranceExpiryWidget } from '@/features/dashboard/InsuranceExpiryWidget'
-import { OverdueWidget } from '@/features/dashboard/OverdueWidget'
 
 interface DashboardProps {
 	className?: string

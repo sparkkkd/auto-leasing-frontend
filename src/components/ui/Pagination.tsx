@@ -41,7 +41,7 @@ export const Pagination = ({
 				<button
 					onClick={() => onPageChange(currentPage - 1)}
 					disabled={currentPage === 1}
-					className='px-3 py-1.5 text-sm font-medium rounded-lg border border-edge hover:bg-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed'
+					className='px-3 py-1.5 text-sm font-medium rounded-lg border border-edge hover:bg-wash bg-white cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed'
 				>
 					Назад
 				</button>
@@ -53,7 +53,7 @@ export const Pagination = ({
 				<button
 					onClick={() => onPageChange(currentPage + 1)}
 					disabled={currentPage === totalPages}
-					className='px-3 py-1.5 text-sm font-medium rounded-lg border border-edge hover:bg-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed'
+					className='px-3 py-1.5 text-sm font-medium rounded-lg border border-edge hover:bg-wash bg-white cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed'
 				>
 					Вперёд
 				</button>

@@ -5,10 +5,11 @@ import { useLocation, useNavigate } from 'react-router-dom'
 
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useLogout, USER_ROLE_MAP, type UserRole } from '@/entities/user'
+import { useCan } from '@/shared/hooks/useCan'
 import { CrossIcon } from '@/shared/icons'
 import { LogoutIcon } from '@/shared/icons/LogoutIcon'
 import { cn } from '@/shared/utils'
-import { MAIN_NAV_ITEMS } from '@/widgets/navigation/constants'
+import { ADMIN_NAV_ITEMS, MAIN_NAV_ITEMS } from '@/widgets/navigation/constants'
 import { LiquidGlass } from 'liquid-glass-react'
 
 interface MobileMenuProps {
@@ -27,6 +28,9 @@ export const MobileMenu = ({
 	const navigate = useNavigate()
 	const location = useLocation()
 	const logoutMutation = useLogout()
+
+	const { can } = useCan()
+	const isAdmin = can(['ADMIN'])
 
 	useEffect(() => {
 		if (isOpen) {
@@ -132,7 +136,22 @@ export const MobileMenu = ({
 								/>
 							))}
 
-							<div className='pt-4 mt-4 flex flex-col gap-y-2 border-t border-edge'>
+							{isAdmin && (
+								<div className='pt-2 border-t border-edge/50'>
+									<span>Администрирование</span>
+									{ADMIN_NAV_ITEMS.map((item) => (
+										<MobileMenuItem
+											key={item.path}
+											label={item.label}
+											icon={item.icon}
+											isActive={location.pathname.startsWith(item.path)}
+											onClick={() => handleNavigate(item.path)}
+										/>
+									))}
+								</div>
+							)}
+
+							<div className='pt-4 mt-4 flex flex-col gap-y-2'>
 								<ThemeToggle className='w-fit' />
 
 								<button
@@ -166,7 +185,7 @@ const MobileMenuItem = ({
 	<button
 		onClick={onClick}
 		className={cn(
-			'w-full flex items-center gap-x-3 px-3 py-2.5 rounded-lg transition-colors text-sm font-medium',
+			'w-full flex items-center gap-x-1.5 px-2 py-2.5 rounded-lg transition-colors text-sm font-medium',
 			isActive
 				? 'bg-accent text-white dark:text-[#fff]'
 				: 'text-ink hover:bg-wash',

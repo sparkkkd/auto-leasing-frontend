@@ -3,12 +3,61 @@ import react from '@vitejs/plugin-react'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 export default defineConfig({
-	plugins: [react(), tailwindcss()],
+	plugins: [
+		react(),
+		tailwindcss(),
+		VitePWA({
+			registerType: 'autoUpdate',
+
+			manifest: {
+				name: 'Auto Leasing',
+				short_name: 'Auto Leasing',
+				start_url: '/',
+				display: 'standalone',
+				background_color: '#F5F7F2',
+				theme_color: '#1C1C1C',
+				orientation: 'portrait',
+				icons: [
+					{
+						src: '/apple-touch-icon.png',
+						sizes: '180x180',
+						type: 'image/png',
+						purpose: 'any maskable',
+					},
+				],
+			},
+
+			workbox: {
+				globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+
+				runtimeCaching: [
+					{
+						urlPattern: /^https?.*/,
+						handler: 'NetworkFirst',
+						options: {
+							cacheName: 'api-cache',
+							expiration: {
+								maxEntries: 50,
+								maxAgeSeconds: 60 * 60 * 24,
+							},
+							networkTimeoutSeconds: 10,
+						},
+					},
+				],
+			},
+
+			devOptions: {
+				enabled: true,
+				type: 'module',
+			},
+		}),
+	],
 
 	resolve: {
 		alias: {
@@ -28,6 +77,7 @@ export default defineConfig({
 	},
 
 	server: {
+		host: true,
 		proxy: {
 			'/uploads': {
 				target: 'http://localhost:3000',

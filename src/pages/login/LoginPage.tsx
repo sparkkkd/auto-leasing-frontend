@@ -7,7 +7,11 @@ import { useLogin } from '@/entities/user'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { cn } from '@/shared/utils'
 
-import { Card } from '@/components/ui'
+import { Card, Spinner } from '@/components/ui'
+import { useAuth } from '@/features/auth/useAuth'
+import { routes } from '@/shared/routes'
+import { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const loginSchema = z.object({
 	login: z.string('Введите логин'),
@@ -17,6 +21,9 @@ const loginSchema = z.object({
 type LoginFormData = z.infer<typeof loginSchema>
 
 export const LoginPage = () => {
+	const { isAuthenticated } = useAuth()
+	const navigate = useNavigate()
+
 	const {
 		register,
 		handleSubmit,
@@ -27,6 +34,12 @@ export const LoginPage = () => {
 
 	const loginMutation = useLogin()
 
+	useEffect(() => {
+		if (isAuthenticated) {
+			navigate(routes.dashboard, { replace: true })
+		}
+	}, [isAuthenticated, navigate])
+
 	const onSubmit = (data: LoginFormData) => {
 		toast.promise(
 			loginMutation.mutateAsync(data),
@@ -36,6 +49,14 @@ export const LoginPage = () => {
 				error: (err) => getApiErrorMessage(err) || 'Ошибка входа',
 			},
 			{ position: 'top-center' },
+		)
+	}
+
+	if (isAuthenticated) {
+		return (
+			<div className='h-screen w-screen flex items-center justify-center'>
+				<Spinner size='lg' />
+			</div>
 		)
 	}
 

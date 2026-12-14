@@ -28,8 +28,11 @@ import { OverduePage } from '@/pages/Overdue/OverduePage'
 import { PaymentDetailsPage } from '@/pages/Payments/PaymentDetailsPage'
 import { PaymentsPage } from '@/pages/Payments/PaymentsPage'
 import { ScrollToTop } from '@/shared/components/ScrollToTop'
+import { useTheme } from '@/shared/hooks/useTheme'
 
 function App() {
+	const { theme } = useTheme()
+
 	return (
 		<>
 			<ScrollToTop />
@@ -85,10 +88,10 @@ function App() {
 				toastOptions={{
 					duration: 3000,
 					style: {
-						background: '#fff',
-						color: '#1C1C1C',
+						background: theme === 'light' ? '#FFF' : '#1C1C1C',
+						color: theme === 'light' ? '#1C1C1C' : '#FFF',
 						borderRadius: '8px',
-						border: '1px solid #F5F7F2',
+						border: `1px solid ${theme === 'light' ? '#F5F7F2' : '#1C1C1C'}`,
 					},
 					success: {
 						iconTheme: {

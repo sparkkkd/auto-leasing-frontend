@@ -5,6 +5,7 @@ import logoIcon from '@/assets/logo.svg'
 import { Button } from '@/components/ui'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useLogout } from '@/entities/user'
+import { useCan } from '@/shared/hooks/useCan'
 import { LogoutIcon } from '@/shared/icons/LogoutIcon'
 import { routes } from '@/shared/routes'
 import { cn } from '@/shared/utils'
@@ -15,6 +16,9 @@ interface SidebarProps {
 }
 
 export const Sidebar = ({ className }: SidebarProps) => {
+	const { can } = useCan()
+	const isAdmin = can(['ADMIN'])
+
 	const { mutate: logout } = useLogout()
 
 	return (
@@ -47,29 +51,31 @@ export const Sidebar = ({ className }: SidebarProps) => {
 				))}
 			</div>
 
-			<div className='mt-2 pt-1 flex flex-col gap-y-2 border-t border-edge'>
-				<span className='text-[17px] text-muted'>Администрирование</span>
+			{isAdmin && (
+				<div className='mt-2 pt-1 flex flex-col gap-y-2 border-t border-edge'>
+					<span className='text-[17px] text-muted'>Администрирование</span>
 
-				<div className='flex flex-col gap-y-2'>
-					{ADMIN_NAV_ITEMS.map((item) => (
-						<NavLink
-							key={item.path}
-							to={item.path}
-							className={({ isActive }) =>
-								cn(
-									'py-1.5 px-2 flex items-center gap-x-3 rounded-lg text-base font-medium transition-colors',
-									isActive
-										? 'bg-accent text-white'
-										: 'text-muted hover:bg-wash',
-								)
-							}
-						>
-							{item.icon}
-							<span>{item.label}</span>
-						</NavLink>
-					))}
+					<div className='flex flex-col gap-y-2'>
+						{ADMIN_NAV_ITEMS.map((item) => (
+							<NavLink
+								key={item.path}
+								to={item.path}
+								className={({ isActive }) =>
+									cn(
+										'py-1.5 px-2 flex items-center gap-x-3 rounded-lg text-base font-medium transition-colors',
+										isActive
+											? 'bg-accent text-white'
+											: 'text-muted hover:bg-wash',
+									)
+								}
+							>
+								{item.icon}
+								<span>{item.label}</span>
+							</NavLink>
+						))}
+					</div>
 				</div>
-			</div>
+			)}
 
 			<ThemeToggle className='mt-4 w-fit' />
 
