@@ -4,7 +4,6 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { routes } from '@/shared/routes'
 
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute'
-import { ScrollToTop } from '@/shared/components/ScrollToTop'
 import { MainLayout } from '@/widgets/MainLayout'
 
 import { AuditLogDetailsPage } from '@/pages/AuditLogs/AuditLogDetailsPage'
@@ -28,6 +27,7 @@ import { NotFound } from '@/pages/NotFound/NotFound'
 import { OverduePage } from '@/pages/Overdue/OverduePage'
 import { PaymentDetailsPage } from '@/pages/Payments/PaymentDetailsPage'
 import { PaymentsPage } from '@/pages/Payments/PaymentsPage'
+import { ScrollToTop } from '@/shared/components/ScrollToTop'
 
 function App() {
 	return (

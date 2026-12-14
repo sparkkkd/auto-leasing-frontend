@@ -1,3 +1,6 @@
+import { cn } from '@/shared/utils'
+import { useNavigate } from 'react-router-dom'
+
 import {
 	ActivityFeed,
 	RecentDeals,
@@ -6,8 +9,6 @@ import {
 } from '@/features/dashboard'
 import { InsuranceExpiryWidget } from '@/features/dashboard/InsuranceExpiryWidget'
 import { OverdueWidget } from '@/features/dashboard/OverdueWidget'
-import { cn } from '@/shared/utils'
-import { useNavigate } from 'react-router-dom'
 
 interface DashboardProps {
 	className?: string

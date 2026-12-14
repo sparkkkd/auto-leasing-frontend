@@ -1,7 +1,8 @@
 import { cn } from '@/shared/utils'
-import { Outlet } from 'react-router-dom'
 
 import { useBreadcrumbs } from '@/shared/hooks'
+
+import { AnimatedOutlet } from '@/shared/components/AnimatedOutlet'
 import { BottomNav, Sidebar } from '@/widgets/navigation'
 import { Header } from './header'
 
@@ -22,7 +23,7 @@ export const MainLayout = ({ className }: MainLayoutProps) => {
 				<main
 					className={cn('px-2 pt-4 pb-[80px]', 'lg:py-6 lg:px-6 lg:pl-[242px]')}
 				>
-					<Outlet />
+					<AnimatedOutlet />
 				</main>
 			</div>
 
