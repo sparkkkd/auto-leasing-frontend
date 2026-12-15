@@ -1,12 +1,12 @@
 interface ClientsIconProps {
 	color?: string
-	size?: string
+	className?: string
 }
 
-export const ClientsIcon = ({ color, size }: ClientsIconProps) => {
+export const ClientsIcon = ({ color, className }: ClientsIconProps) => {
 	return (
 		<svg
-			className={size && `w-[${size}px] h-[${size}px]`}
+			className={className}
 			width='18'
 			height='18'
 			viewBox='0 0 18 18'
@@ -18,21 +18,21 @@ export const ClientsIcon = ({ color, size }: ClientsIconProps) => {
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M11.25 6C11.25 8.07107 9.57107 9.75 7.5 9.75C5.42893 9.75 3.75 8.07107 3.75 6C3.75 3.92893 5.42893 2.25 7.5 2.25C9.57107 2.25 11.25 3.92893 11.25 6Z'
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M16.5 15C16.5 12.4725 15 10.125 13.5 8.99999C13.9931 8.63007 14.3873 8.14431 14.6479 7.5857C14.9085 7.02708 15.0274 6.41285 14.994 5.79734C14.9606 5.18184 14.7761 4.58406 14.4566 4.05689C14.1371 3.52973 13.6927 3.08944 13.1625 2.77499'
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 		</svg>
 	)

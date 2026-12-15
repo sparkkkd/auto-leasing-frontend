@@ -1,12 +1,12 @@
 interface DealsIconProps {
 	color?: string
-	size?: string
+	className?: string
 }
 
-export const DealsIcon = ({ color, size }: DealsIconProps) => {
+export const DealsIcon = ({ color, className }: DealsIconProps) => {
 	return (
 		<svg
-			className={size && `w-[${size}px] h-[${size}px]`}
+			className={className}
 			width='18'
 			height='18'
 			viewBox='0 0 18 18'
@@ -18,35 +18,35 @@ export const DealsIcon = ({ color, size }: DealsIconProps) => {
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M10.5 10.5L12.375 12.375C12.6734 12.6734 13.078 12.841 13.5 12.841C13.922 12.841 14.3266 12.6734 14.625 12.375C14.9234 12.0766 15.091 11.672 15.091 11.25C15.091 10.8281 14.9234 10.4234 14.625 10.125L11.715 7.21501C11.2931 6.79366 10.7213 6.55699 10.125 6.55699C9.52875 6.55699 8.95688 6.79366 8.535 7.21501L7.875 7.87501C7.57663 8.17338 7.17196 8.341 6.75 8.341C6.32804 8.341 5.92337 8.17338 5.625 7.87501C5.32663 7.57664 5.15901 7.17197 5.15901 6.75001C5.15901 6.32805 5.32663 5.92338 5.625 5.62501L7.7325 3.51751C8.41668 2.83512 9.30892 2.40043 10.268 2.28224C11.227 2.16406 12.1981 2.36913 13.0275 2.86501L13.38 3.07501C13.6993 3.26775 14.079 3.3346 14.445 3.26251L15.75 3.00001'
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M15.75 2.25L16.5 10.5H15'
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M2.25 2.25L1.5 10.5L6.375 15.375C6.67337 15.6734 7.07804 15.841 7.5 15.841C7.92196 15.841 8.32663 15.6734 8.625 15.375C8.92337 15.0766 9.09099 14.672 9.09099 14.25C9.09099 13.828 8.92337 13.4234 8.625 13.125'
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M2.25 3H8.25'
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 		</svg>
 	)

@@ -1,12 +1,12 @@
 interface DashboardIconProps {
 	color?: string
-	size?: string
+	className?: string
 }
 
-export const DashboardIcon = ({ color, size }: DashboardIconProps) => {
+export const DashboardIcon = ({ color, className }: DashboardIconProps) => {
 	return (
 		<svg
-			className={size && `w-[${size}px] h-[${size}px]`}
+			className={className}
 			width='18'
 			height='18'
 			viewBox='0 0 18 18'
@@ -18,28 +18,28 @@ export const DashboardIcon = ({ color, size }: DashboardIconProps) => {
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M11.25 2.25H15C15.4142 2.25 15.75 2.58579 15.75 3V5.25C15.75 5.66421 15.4142 6 15 6H11.25C10.8358 6 10.5 5.66421 10.5 5.25V3C10.5 2.58579 10.8358 2.25 11.25 2.25Z'
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M11.25 9H15C15.4142 9 15.75 9.33579 15.75 9.75V15C15.75 15.4142 15.4142 15.75 15 15.75H11.25C10.8358 15.75 10.5 15.4142 10.5 15V9.75C10.5 9.33579 10.8358 9 11.25 9Z'
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M3 12H6.75C7.16421 12 7.5 12.3358 7.5 12.75V15C7.5 15.4142 7.16421 15.75 6.75 15.75H3C2.58579 15.75 2.25 15.4142 2.25 15V12.75C2.25 12.3358 2.58579 12 3 12Z'
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 		</svg>
 	)

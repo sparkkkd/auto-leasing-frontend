@@ -87,7 +87,6 @@ export const DocumentsPage = () => {
 			</div>
 
 			<DocumentsFilters
-				// className='mt-4'
 				type={selectedType}
 				carId={selectedCarId}
 				dealId={selectedDealId}

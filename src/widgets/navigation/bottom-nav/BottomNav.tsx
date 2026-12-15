@@ -13,7 +13,7 @@ export const BottomNav = ({ className }: BottomNavProps) => {
 		<nav
 			className={cn(
 				'fixed bottom-[10px] left-[8px] right-[8px] z-40 lg:hidden',
-				'pb-[env(safe-area-inset-bottom)]',
+				// 'pb-[env(safe-area-inset-bottom)]',
 				className,
 			)}
 		>
@@ -26,7 +26,7 @@ export const BottomNav = ({ className }: BottomNavProps) => {
 				aberrationIntensity={1}
 				boxShadow='none'
 			>
-				<ul className='py-2 w-full min-h-[42px] flex items-center'>
+				<ul className='py-1 min-h-[46px] w-full flex items-center'>
 					{bottomNavItems.map((item) => (
 						<li key={item.to} className='flex-1 items-center'>
 							<NavLink

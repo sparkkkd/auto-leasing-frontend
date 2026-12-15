@@ -232,21 +232,6 @@ export const PaymentFormModal = ({
 								/>
 							)}
 						/>
-
-						{/* <select
-							{...form.register('dealId')}
-							className={formInputClass(!!form.formState.errors.dealId)}
-							disabled={!!dealId}
-						>
-							<option value=''>
-								{dealContractNumber ? dealContractNumber : 'Выберите сделку'}
-							</option>
-							{deals.map((deal) => (
-								<option key={deal.id} value={deal.id}>
-									{deal.contractNumber}
-								</option>
-							))}
-						</select> */}
 					</FormField>
 				</div>
 

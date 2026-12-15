@@ -1,12 +1,12 @@
 interface PaymentsIconProps {
 	color?: string
-	size?: string
+	className?: string
 }
 
-export const PaymentsIcon = ({ color, size }: PaymentsIconProps) => {
+export const PaymentsIcon = ({ color, className }: PaymentsIconProps) => {
 	return (
 		<svg
-			className={size && `w-[${size}px] h-[${size}px]`}
+			className={className}
 			width='18'
 			height='18'
 			viewBox='0 0 18 18'
@@ -18,14 +18,14 @@ export const PaymentsIcon = ({ color, size }: PaymentsIconProps) => {
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M2.25 3.75V14.25C2.25 14.6478 2.40804 15.0294 2.68934 15.3107C2.97064 15.592 3.35218 15.75 3.75 15.75H15C15.1989 15.75 15.3897 15.671 15.5303 15.5303C15.671 15.3897 15.75 15.1989 15.75 15V12'
 				strokeWidth='1.275'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color ? color : 'currentColor'}
+				stroke={color || 'currentColor'}
 			/>
 		</svg>
 	)

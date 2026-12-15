@@ -151,7 +151,6 @@ export const DealsFilters = ({
 										placeholder='Выберите инвестора...'
 										isClearable={false}
 										isSearchable={true}
-										// max-[430px]:min-w-[200px]
 										className='min-w-[305px] max-[620px]:w-full max-[620px]:min-w-0'
 										usePortal={true}
 										isMobile={isMobile}

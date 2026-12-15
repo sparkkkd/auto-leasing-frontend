@@ -18,19 +18,27 @@ export const bottomNavItems: BottomNavItem[] = [
 	{
 		to: routes.dashboard,
 		label: 'Дашборд',
-		icon: <DashboardIcon />,
+		icon: <DashboardIcon className='w-5.5 h-5.5' />,
 		end: true,
 	},
-	{ to: routes.deals.list, label: 'Сделки', icon: <DealsIcon /> },
-	{ to: routes.cars.list, label: 'Машины', icon: <CarsIcon /> },
+	{
+		to: routes.deals.list,
+		label: 'Сделки',
+		icon: <DealsIcon className='w-5.5 h-5.5' />,
+	},
+	{
+		to: routes.cars.list,
+		label: 'Машины',
+		icon: <CarsIcon className='w-5.5 h-5.5' />,
+	},
 	{
 		to: routes.clients.list,
 		label: 'Клиенты',
-		icon: <ClientsIcon />,
+		icon: <ClientsIcon className='w-5.5 h-5.5' />,
 	},
 	{
 		to: routes.payments.list,
 		label: 'Платежи',
-		icon: <PaymentsIcon size='30' />,
+		icon: <PaymentsIcon className='w-5.5 h-5.5' />,
 	},
 ]

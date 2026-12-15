@@ -189,22 +189,6 @@ export const ExpenseFormModal = ({
 								/>
 							)}
 						/>
-						{/* <select
-							{...form.register('carId')}
-							className={formInputClass(!!form.formState.errors.carId)}
-							disabled={!!preselectedCarValues}
-						>
-							<option value=''>
-								{preselectedCarValues
-									? preselectedCarValues.carName
-									: 'Выберите машину'}
-							</option>
-							{cars.map((car) => (
-								<option key={car.id} value={car.id}>
-									{car.make} {car.model} {car.year} {car.licensePlate || ''}
-								</option>
-							))}
-						</select> */}
 					</FormField>
 				)}
 

@@ -25,6 +25,7 @@ export const BurgerButton = ({
 					duration: 0.3,
 				},
 			}}
+			style={{ top: 'calc(0.5rem + env(safe-area-inset-top))' }}
 		>
 			<LiquidGlass
 				className='p-2 border border-black/10'

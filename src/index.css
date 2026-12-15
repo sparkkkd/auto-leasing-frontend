@@ -1,58 +1,59 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-ink: #1C1C1C;
-  --color-muted: #566157;
-  --color-edge: #DCE1D8;
-  --color-white: #FFFFFF;
-  --color-accent: #FF8438;
-  --color-green: #216748;
-  --color-red: #9B4245;
-  --color-wash: #F5F7F2;
-  --color-panel: #252321;
-  --color-green-bg: #E3F2E8;
-  --color-blue-bg: #E9F0F8;
-  --color-red-bg: #F9EBEB;
+	--color-ink: #1c1c1c;
+	--color-muted: #566157;
+	--color-edge: #dce1d8;
+	--color-white: #ffffff;
+	--color-accent: #ff8438;
+	--color-green: #216748;
+	--color-red: #9b4245;
+	--color-wash: #f5f7f2;
+	--color-panel: #252321;
+	--color-green-bg: #e3f2e8;
+	--color-blue-bg: #e9f0f8;
+	--color-red-bg: #f9ebeb;
 
-  --shadow-soft: 0 2px 6px 0 rgba(24, 37, 19, 0.05);
+	--shadow-soft: 0 2px 6px 0 rgba(24, 37, 19, 0.05);
 }
 
 .dark {
-  --color-ink: #F5F7F2;
-  --color-muted: #A8B5AC;
-  --color-edge: #3a3a3a43;
-  --color-white: #212121;
-  --color-accent: #FF8438;
-  --color-green: #4CAF50;
-  --color-red: #EF5350;
-  --color-wash: #1C1C1C;
-  --color-panel: #2A2A2A;
-  --color-green-bg: #1B3A2A;
-  --color-blue-bg: #1E2A3A;
-  --color-red-bg: #3A1E1E;
+	--color-ink: #f5f7f2;
+	--color-muted: #a8b5ac;
+	--color-edge: #3a3a3a43;
+	--color-white: #212121;
+	--color-accent: #ff8438;
+	--color-green: #4caf50;
+	--color-red: #ef5350;
+	--color-wash: #1c1c1c;
+	--color-panel: #2a2a2a;
+	--color-green-bg: #1b3a2a;
+	--color-blue-bg: #1e2a3a;
+	--color-red-bg: #3a1e1e;
 
-  --shadow-soft: 0 2px 6px 0 rgba(0, 0, 0, 0.3);
+	--shadow-soft: 0 2px 6px 0 rgba(0, 0, 0, 0.3);
 
-  select {
-    color-scheme: dark;
-  }
+	select {
+		color-scheme: dark;
+	}
 
-  input {
-    color-scheme: dark;
-  }
-}
-
-@utility glass-dark {
-  @apply border border-white/20 bg-[#1C1C1C]/30 backdrop-blur-[3px] text-white;
+	input {
+		color-scheme: dark;
+	}
 }
 
 @layer base {
-  body {
-    @apply bg-wash text-ink;
-    transition: background-color 0.2s;
-  }
+	body {
+		@apply bg-wash text-ink;
+	}
+
+	body.theme-transitioning {
+		transition:
+			background-color 0.2s,
+			color 0.2s;
+	}
 }
 
 ::-webkit-scrollbar {
@@ -64,7 +65,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(133, 133, 133, 0.551);
+	background: rgba(133, 133, 133, 0.551);
 	border-radius: 999px;
 }
 

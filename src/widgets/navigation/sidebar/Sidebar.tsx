@@ -79,9 +79,9 @@ export const Sidebar = ({ className }: SidebarProps) => {
 				</div>
 			)}
 
-			<ThemeToggle className='mt-4 w-fit' />
+			<div className='mt-auto pt-4 flex flex-col gap-y-4'>
+				<ThemeToggle className='mt-4 w-fit' />
 
-			<div className='mt-auto pt-4'>
 				<Button
 					variant='ghost'
 					className='p-0 flex items-center justify-start gap-x-1 text-red text-sm hover:text-red-800 hover:scale-none'

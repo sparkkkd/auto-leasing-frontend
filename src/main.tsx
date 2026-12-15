@@ -4,7 +4,6 @@ import { BrowserRouter } from 'react-router-dom'
 
 import './index.css'
 
-import { ThemeProvider } from '@/shared/providers/ThemeProvider.tsx'
 import App from './App.tsx'
 
 const queryClient = new QueryClient({
@@ -19,9 +18,7 @@ const queryClient = new QueryClient({
 createRoot(document.getElementById('root')!).render(
 	<QueryClientProvider client={queryClient}>
 		<BrowserRouter>
-			<ThemeProvider>
-				<App />
-			</ThemeProvider>
+			<App />
 		</BrowserRouter>
 	</QueryClientProvider>,
 )

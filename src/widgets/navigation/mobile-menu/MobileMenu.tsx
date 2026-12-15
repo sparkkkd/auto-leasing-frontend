@@ -59,7 +59,7 @@ export const MobileMenu = ({
 			{isOpen && (
 				<>
 					<motion.button
-						className='fixed right-2 top-2 z-[51] rounded-full text-white dark:text-[#fff]'
+						className='fixed right-2 z-[51] rounded-full text-white dark:text-[#fff]'
 						onClick={onClose}
 						initial={{ x: '50%', y: '8px', rotateZ: 60, opacity: 0 }}
 						animate={{ x: '0%', y: '8px', rotateZ: 0, opacity: 1 }}
@@ -67,6 +67,7 @@ export const MobileMenu = ({
 						transition={{
 							duration: 0.3,
 						}}
+						style={{ top: 'calc(0.5rem + env(safe-area-inset-top))' }}
 					>
 						<LiquidGlass
 							className='p-2'
@@ -91,7 +92,7 @@ export const MobileMenu = ({
 
 					<motion.div
 						className={cn(
-							'fixed top-0 left-0 bottom-0 w-[280px] bg-white z-50 shadow-2xl overflow-y-auto lg:hidden',
+							'fixed top-0 left-0 bottom-0 w-[280px] flex flex-col h-full bg-white z-50 shadow-2xl overflow-y-auto lg:hidden',
 						)}
 						initial={{
 							x: '-50%',
@@ -108,8 +109,9 @@ export const MobileMenu = ({
 						transition={{
 							duration: 0.3,
 						}}
+						style={{ paddingTop: `calc(env(safe-area-inset-top) - 0px)` }}
 					>
-						<div className='p-2 border-b border-edge'>
+						<div className='p-2 pt-6 border-b border-edge'>
 							<div className='flex items-center gap-x-3'>
 								<div className='w-10 h-10 rounded-full bg-accent flex items-center justify-center font-bold text-lg text-wash'>
 									<span className='translate-y-[-1.5px]'>
@@ -150,19 +152,19 @@ export const MobileMenu = ({
 									))}
 								</div>
 							)}
-
-							<div className='pt-4 mt-4 flex flex-col gap-y-2'>
-								<ThemeToggle className='w-fit' />
-
-								<button
-									onClick={() => handleLogout()}
-									className='w-full flex items-center gap-x-3 px-3 py-2.5 rounded-lg text-red hover:bg-red-bg transition-colors text-sm font-medium'
-								>
-									<LogoutIcon className='w-5 h-5' />
-									<span>Выйти из системы</span>
-								</button>
-							</div>
 						</nav>
+
+						<div className='mt-auto pb-10 pl-2 flex flex-col gap-y-2'>
+							<ThemeToggle className='w-fit' />
+
+							<button
+								onClick={() => handleLogout()}
+								className='w-full flex items-center gap-x-3 px-3 py-2.5 rounded-lg text-red hover:bg-red-bg transition-colors text-sm font-medium'
+							>
+								<LogoutIcon className='w-5 h-5' />
+								<span>Выйти из системы</span>
+							</button>
+						</div>
 					</motion.div>
 				</>
 			)}
