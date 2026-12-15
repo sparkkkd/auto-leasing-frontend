@@ -144,7 +144,7 @@ export const ExpenseFormModal = ({
 									isSearchable={false}
 									isDisabled={!!preselectedCarValues}
 									useNative={isMobile}
-									className='py-2'
+									className='py-2 md:py-0'
 								/>
 							)}
 						/>

@@ -17,6 +17,7 @@ import { cn, formatInputDate, formInputClass } from '@/shared/utils'
 
 import { Button, DateInput, FormField, Modal } from '@/components/ui'
 import { Select } from '@/components/ui/Select'
+
 import type { DealDetails } from '@/entities/deal/types'
 
 interface DealFormModalProps {
@@ -242,7 +243,11 @@ export const DealFormModal = ({
 			{ position: 'top-center' },
 		)
 
-		promise.then(() => onClose()).catch(() => {})
+		promise
+			.then(() => {
+				onClose()
+			})
+			.catch(() => {})
 	}
 
 	return (

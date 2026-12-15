@@ -27,7 +27,7 @@ import type { ClientsQueryParams, CreateClientInput } from './types'
 const formValuesToPayload = (values: ClientFormValues): CreateClientInput => {
 	const cleaned = cleanEmptyStrings(values, [
 		'middleName',
-		'login',
+		'email',
 		'comments',
 		'notes',
 	])

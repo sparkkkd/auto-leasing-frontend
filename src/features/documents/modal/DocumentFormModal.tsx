@@ -8,7 +8,6 @@ import { useClients } from '@/entities/client'
 import { useDeals } from '@/entities/deal'
 import {
 	buildFormData,
-	DOCUMENT_TYPE_OPTIONS,
 	ENTITY_ALLOWED_DOCUMENT_TYPES,
 	type EntityTypeKey,
 } from '@/entities/document'
@@ -116,10 +115,15 @@ export const DocumentFormModal = ({
 		[paymentsData],
 	)
 
-	const allowedTypes = useMemo(() => {
-		return preselectedEntity
+	const allowedTypeOptions = useMemo(() => {
+		const types = preselectedEntity
 			? ENTITY_ALLOWED_DOCUMENT_TYPES[preselectedEntity.type]
 			: (Object.keys(DOCUMENT_TYPE_MAP) as (keyof typeof DOCUMENT_TYPE_MAP)[])
+
+		return types.map((type) => ({
+			value: type,
+			label: DOCUMENT_TYPE_MAP[type].label,
+		}))
 	}, [preselectedEntity])
 
 	const form = useForm<DocumentFormValues>({
@@ -154,7 +158,7 @@ export const DocumentFormModal = ({
 			})
 		} else {
 			const baseValues: DocumentFormValues = {
-				type: allowedTypes[0] || 'OTHER',
+				type: allowedTypeOptions[0].value || 'OTHER',
 				clientId: '',
 				investorId: '',
 				dealId: '',
@@ -174,8 +178,7 @@ export const DocumentFormModal = ({
 
 			form.reset(baseValues)
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isOpen, document, preselectedEntity, form])
+	}, [isOpen, document, preselectedEntity, form, allowedTypeOptions])
 
 	const isSubmitting = uploadMutation.isPending || updateMutation.isPending
 
@@ -233,7 +236,7 @@ export const DocumentFormModal = ({
 						control={form.control}
 						render={({ field }) => (
 							<Select
-								options={DOCUMENT_TYPE_OPTIONS}
+								options={allowedTypeOptions}
 								value={field.value}
 								onChange={field.onChange}
 								isError={!!form.formState.errors.type?.message}

@@ -53,10 +53,12 @@ export const Modal = ({
 			{isOpen && (
 				<div
 					className='fixed inset-0 z-50 flex items-center justify-center p-4'
-					style={{
-						paddingTop: 'calc(1rem + env(safe-area-inset-top))',
-						paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))',
-					}}
+					style={
+						{
+							// paddingTop: 'calc(1rem + env(safe-area-inset-top))',
+							// paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))',
+						}
+					}
 				>
 					<motion.div
 						className='absolute inset-0 bg-ink/60 dark:bg-black/80 backdrop-blur-sm'
@@ -72,8 +74,9 @@ export const Modal = ({
 							'relative w-full',
 							sizeStyles[size],
 							'bg-white rounded-xl shadow-2xl',
-							'max-h-[calc(90vh-env(safe-area-inset-top)-env(safe-area-inset-bottom))',
+							// 'max-h-[calc(90vh-env(safe-area-inset-top)-env(safe-area-inset-bottom))',
 							'overflow-y-auto',
+							'max-h-[90vh]',
 						)}
 						initial={{ opacity: 0, scale: 0.95, y: 30 }}
 						animate={{ opacity: 1, scale: 1, y: 0 }}
