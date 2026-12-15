@@ -1,3 +1,8 @@
+import {
+	PAYMENT_DIRECTION_MAP,
+	type PaymentDirection,
+} from '@/entities/payment'
+
 // Date format - (2026-11-25T10:30:00Z - DD.MM.YYYY)
 export const formatDate = (
 	value: string | Date | null | undefined,
@@ -154,6 +159,38 @@ export const getInitials = (person: {
 	const first = person.firstName?.charAt(0)?.toUpperCase() || ''
 	const last = person.lastName?.charAt(0)?.toUpperCase() || ''
 	return `${last}${first}` || '—'
+}
+
+interface CarNameable {
+	make: string
+	model: string
+	year: string | number
+	licensePlate?: string | null
+	vin?: string | null
+}
+
+export const formatCarName = (car: CarNameable, isVin: boolean = false) => {
+	return [car.make, car.model, car.year, car.licensePlate, isVin && car.vin]
+		.filter(Boolean)
+		.join(' ')
+}
+
+interface PaymentNameable {
+	direction: PaymentDirection
+	amount: string | number
+	deal: {
+		contractNumber: string
+	}
+}
+
+export const formatPaymentName = (payment: PaymentNameable) => {
+	return [
+		PAYMENT_DIRECTION_MAP[payment.direction],
+		payment.amount,
+		payment.deal.contractNumber,
+	]
+		.filter(Boolean)
+		.join(' ')
 }
 
 export const getFieldLabel = (key: string): string => {

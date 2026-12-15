@@ -1,10 +1,13 @@
+import { Select } from '@/components/ui'
 import { useCars } from '@/entities/car/hooks'
 import { EXPENSE_TYPE_OPTIONS, type ExpenseType } from '@/entities/expense'
-import { cn } from '@/shared/utils'
+import { useMediaQuery } from '@/shared/hooks'
+import { cn, formatCarName } from '@/shared/utils'
+import { useMemo } from 'react'
 
 interface ExpensesFiltersProps {
 	className?: string
-	type?: string
+	type?: ExpenseType
 	carId?: string
 	onTypeChange: (value: ExpenseType | undefined) => void
 	onCarChange: (value: string | undefined) => void
@@ -19,52 +22,68 @@ export const ExpensesFilters = ({
 	onCarChange,
 	onReset,
 }: ExpensesFiltersProps) => {
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
 	const { data: carsData } = useCars({ limit: 1000 })
-	const cars = carsData?.data ?? []
+
+	const carsOptions = useMemo(
+		() =>
+			(carsData?.data ?? []).map((c) => ({
+				value: c.id,
+				label: formatCarName(c),
+			})),
+		[carsData],
+	)
 
 	const hasActiveFilters = type !== undefined || carId !== undefined
 
 	return (
 		<div
 			className={cn(
-				'flex flex-wrap items-center gap-3 p-3 bg-wash/30 rounded-lg border border-edge',
+				'flex flex-wrap flex-col items-start gap-3 p-3 bg-wash/30 rounded-lg border border-edge',
+				'sm:flex-row sm:items-center',
 				className,
 			)}
 		>
-			<div className='flex items-center gap-2'>
+			<div className='flex items-center gap-2 w-full sm:w-fit'>
 				<span className='text-sm font-medium text-muted'>Тип:</span>
-				<select
+
+				<Select
+					options={[{ value: '', label: 'Все' }, ...EXPENSE_TYPE_OPTIONS]}
 					value={type || ''}
-					onChange={(e) =>
-						onTypeChange((e.target.value as ExpenseType) || undefined)
+					onChange={(value) =>
+						onTypeChange((value as ExpenseType) || undefined)
 					}
-					className='px-3 py-1.5 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:border-muted/50 transition-all'
-				>
-					<option value=''>Все</option>
-
-					{EXPENSE_TYPE_OPTIONS.map(({ label, value }) => (
-						<option key={value} value={value}>
-							{label}
-						</option>
-					))}
-				</select>
+					isClearable={false}
+					isSearchable={false}
+					className={cn(
+						'py-[6.5px] ml-8 min-w-[248px]',
+						'sm:ml-0',
+						'md:min-w-[230px] md:py-0',
+						'max-[360px]:min-w-0',
+					)}
+					useNative={isMobile}
+				/>
 			</div>
 
-			<div className='flex items-center gap-2'>
-				<span className='text-sm font-medium text-muted'>Машина:</span>
-				<select
-					value={carId || ''}
-					onChange={(e) => onCarChange(e.target.value || undefined)}
-					className='px-3 py-1.5 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:border-muted/50 transition-all min-w-[200px]'
-				>
-					<option value=''>Все</option>
-					{cars.map((car) => (
-						<option key={car.id} value={car.id}>
-							{car.make} {car.model} {car.licensePlate || ''}
-						</option>
-					))}
-				</select>
-			</div>
+			{(type === 'CAR' || !type) && (
+				<div className='flex items-center gap-2 w-full sm:w-fit'>
+					<span className='text-sm font-medium text-muted'>Машина:</span>
+					<Select
+						options={[{ value: '', label: 'Все' }, ...carsOptions]}
+						value={carId || ''}
+						onChange={(value) => onCarChange(value || undefined)}
+						isClearable={false}
+						isSearchable={true}
+						className={cn(
+							'py-[6.5px] min-w-[248px] w-full',
+							'md:min-w-[230px] md:py-0',
+							'max-[360px]:min-w-0',
+						)}
+						isMobile={isMobile}
+					/>
+				</div>
+			)}
 
 			{hasActiveFilters && (
 				<button

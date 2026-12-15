@@ -1,14 +1,15 @@
-import { Select } from '@/components/ui'
 import { useDeals } from '@/entities/deal/hooks'
 import {
 	PAYMENT_DIRECTION_OPTIONS,
 	type PaymentDirection,
 } from '@/entities/payment'
 import { useMediaQuery } from '@/shared/hooks'
-import { ArrowIcon } from '@/shared/icons/ArrowIcon'
 import { cn } from '@/shared/utils'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
+
+import { DateInput, Select } from '@/components/ui'
+import { ArrowIcon } from '@/shared/icons/ArrowIcon'
 
 interface PaymentsFiltersProps {
 	className?: string
@@ -155,50 +156,30 @@ export const PaymentsFilters = ({
 							</div>
 
 							<div className='flex flex-col gap-y-2 items-start max-[420px]:w-full'>
-								<div
+								<DateInput
+									label='Дата от'
+									onChange={(e) =>
+										onDateFromChange(e.target.value || undefined)
+									}
+									value={dateFrom || ''}
+									wrapperClassName='max-[420px]:w-full max-[420px]:flex-col max-[420px]:items-start'
 									className={cn(
-										'flex items-center gap-2',
-										'max-[420px]:w-full max-[420px]:flex-col max-[420px]:items-start',
+										'ml-11 min-w-[248px] md:min-w-[230px]',
+										'md:ml-0 max-[420px]:ml-0 max-[420px]:w-full md:py-2.5',
 									)}
-								>
-									<span className='text-sm font-medium text-muted'>
-										Дата от:
-									</span>
-									<input
-										type='date'
-										value={dateFrom || ''}
-										onChange={(e) =>
-											onDateFromChange(e.target.value || undefined)
-										}
-										className={cn(
-											'px-3 py-2 ml-10 min-w-[248px] md:min-w-[230px] text-base md:text-sm bg-white border border-edge rounded-lg focus:outline-none focus:border-muted/50 transition-all',
-											'md:ml-0 max-[420px]:ml-0 max-[420px]:w-full',
-										)}
-									/>
-								</div>
+								/>
 
-								<div
+								<DateInput
+									label='Дата до'
+									value={dateTo || ''}
+									onChange={(e) => onDateToChange(e.target.value || '')}
+									wrapperClassName='max-[420px]:w-full max-[420px]:flex-col max-[420px]:items-start'
 									className={cn(
-										'flex items-center gap-2',
-										'max-[420px]:w-full max-[420px]:flex-col max-[420px]:items-start',
+										'ml-[42px] min-w-[248px]',
+										'md:ml-0 md:min-w-[230px]',
+										'max-[420px]:ml-0 max-[420px]:w-full',
 									)}
-								>
-									<span className='text-sm font-medium text-muted'>
-										Дата до:
-									</span>
-									<input
-										type='date'
-										value={dateTo || ''}
-										onChange={(e) =>
-											onDateToChange(e.target.value || undefined)
-										}
-										className={cn(
-											'px-3 py-2 ml-[37px] min-w-[248px] md:min-w-[230px] text-base md:text-sm bg-white border border-edge rounded-lg focus:outline-none focus:border-muted/50 transition-all',
-											'md:ml-0',
-											'max-[420px]:ml-0 max-[420px]:w-full',
-										)}
-									/>
-								</div>
+								/>
 							</div>
 
 							{hasActiveFilters && (

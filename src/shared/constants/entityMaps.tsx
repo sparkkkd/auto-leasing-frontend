@@ -49,8 +49,8 @@ export const ACTION_COLOR_MAP: Record<AuditAction, string> = {
 	CREATE: 'bg-green-bg text-green',
 	UPDATE: 'bg-blue-bg text-[#375F83]',
 	DELETE: 'bg-red-bg text-red',
-	LOGIN: 'bg-wash text-muted',
-	LOGOUT: 'bg-wash text-muted',
+	LOGIN: 'bg-wash text-muted dark:text-[#fff]/50',
+	LOGOUT: 'bg-wash text-muted dark:text-[#fff]/50',
 }
 
 const ACTION_TITLES: Record<AuditAction, string> = {

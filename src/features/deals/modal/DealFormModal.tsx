@@ -15,7 +15,7 @@ import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useMediaQuery } from '@/shared/hooks'
 import { cn, formatInputDate, formInputClass } from '@/shared/utils'
 
-import { Button, FormField, Modal } from '@/components/ui'
+import { Button, DateInput, FormField, Modal } from '@/components/ui'
 import { Select } from '@/components/ui/Select'
 import type { DealDetails } from '@/entities/deal/types'
 
@@ -275,16 +275,24 @@ export const DealFormModal = ({
 							required
 							error={form.formState.errors.startDate?.message}
 						>
-							<input
-								type='date'
-								{...form.register('startDate')}
-								placeholder='дд.мм.гггг'
-								className={cn(
-									formInputClass(!!form.formState.errors.startDate),
-									'cursor-pointer appearance-none',
-									'dark:[color-scheme:dark]',
+							<Controller
+								control={form.control}
+								name='startDate'
+								render={({ field }) => (
+									<DateInput
+										className='w-full'
+										inputClassName={cn(
+											formInputClass(
+												!!form.formState.errors.startDate?.message,
+											),
+											'py-2',
+										)}
+										value={field.value}
+										onChange={field.onChange}
+										onBlur={field.onBlur}
+										name={field.name}
+									/>
 								)}
-								style={{ width: '100%', boxSizing: 'border-box' }}
 							/>
 						</FormField>
 
@@ -294,14 +302,23 @@ export const DealFormModal = ({
 							required
 							error={form.formState.errors.endDate?.message}
 						>
-							<input
-								type='date'
-								{...form.register('endDate')}
-								placeholder='дд.мм.гггг'
-								className={cn(
-									formInputClass(!!form.formState.errors.endDate),
-									'cursor-pointer appearance-none',
-									'dark:[color-scheme:dark]',
+							<Controller
+								control={form.control}
+								name='endDate'
+								render={({ field }) => (
+									<DateInput
+										className='w-full'
+										inputClassName={cn(
+											formInputClass(
+												!!form.formState.errors.startDate?.message,
+											),
+											'py-2',
+										)}
+										value={field.value}
+										onChange={field.onChange}
+										onBlur={field.onBlur}
+										name={field.name}
+									/>
 								)}
 							/>
 						</FormField>
@@ -325,44 +342,30 @@ export const DealFormModal = ({
 							label='Статус'
 							error={form.formState.errors.status?.message}
 						>
-							{!isMobile ? (
-								<Controller
-									name='status'
-									control={form.control}
-									render={({ field }) => (
-										<Select
-											options={DEAL_STATUS_OPTIONS}
-											value={field.value}
-											onChange={field.onChange}
-											isError={!!form.formState.errors.status?.message}
-											placeholder='Статус сделки'
-											isClearable
-											isSearchable={false}
-										/>
-									)}
-								/>
-							) : (
-								<select
-									{...form.register('status')}
-									className={cn(
-										formInputClass(!!form.formState.errors.status),
-										'cursor-pointer',
-									)}
-								>
-									{DEAL_STATUS_OPTIONS.map(({ label, value }) => (
-										<option key={value} value={value}>
-											{label}
-										</option>
-									))}
-								</select>
-							)}
+							<Controller
+								name='status'
+								control={form.control}
+								render={({ field }) => (
+									<Select
+										options={DEAL_STATUS_OPTIONS}
+										value={field.value}
+										onChange={field.onChange}
+										isError={!!form.formState.errors.status?.message}
+										placeholder='Статус сделки'
+										isClearable
+										isSearchable={false}
+										className='py-2 md:py-0'
+										useNative={isMobile}
+									/>
+								)}
+							/>
 						</FormField>
 					</div>
 				</div>
 
 				<div className='pt-4 border-t border-edge'>
 					<h3 className='font-semibold mb-3'>Связи</h3>
-					<div className='grid grid-cols-1 sm:grid-cols-3 gap-4'>
+					<div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
 						<FormField
 							label='Клиент'
 							required

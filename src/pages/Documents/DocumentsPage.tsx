@@ -87,7 +87,7 @@ export const DocumentsPage = () => {
 			</div>
 
 			<DocumentsFilters
-				className='mt-4'
+				// className='mt-4'
 				type={selectedType}
 				carId={selectedCarId}
 				dealId={selectedDealId}
@@ -99,7 +99,7 @@ export const DocumentsPage = () => {
 
 			{isEmployee && (
 				<Button
-					className='mt-4 text-white text-sm'
+					className='text-white text-sm'
 					onClick={() => setIsFormOpen(true)}
 				>
 					Новый документ

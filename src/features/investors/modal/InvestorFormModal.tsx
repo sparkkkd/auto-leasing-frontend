@@ -133,34 +133,23 @@ export const InvestorFormModal = ({
 						required
 						error={form.formState.errors.type?.message}
 					>
-						{!isMobile ? (
-							<Controller
-								name='type'
-								control={form.control}
-								render={({ field }) => (
-									<Select
-										options={INVESTOR_TYPE_OPTIONS}
-										value={field.value}
-										onChange={field.onChange}
-										isError={!!form.formState.errors.type?.message}
-										placeholder='Физ. лицо'
-										isClearable
-										isSearchable={false}
-									/>
-								)}
-							/>
-						) : (
-							<select
-								{...form.register('type')}
-								className={formInputClass(!!form.formState.errors.type)}
-							>
-								{INVESTOR_TYPE_OPTIONS.map((opt) => (
-									<option key={opt.value} value={opt.value}>
-										{opt.label}
-									</option>
-								))}
-							</select>
-						)}
+						<Controller
+							name='type'
+							control={form.control}
+							render={({ field }) => (
+								<Select
+									options={INVESTOR_TYPE_OPTIONS}
+									value={field.value}
+									onChange={field.onChange}
+									isError={!!form.formState.errors.type?.message}
+									placeholder='Физ. лицо'
+									isClearable={false}
+									className='py-2 md:py-0'
+									isSearchable={false}
+									useNative={isMobile}
+								/>
+							)}
+						/>
 					</FormField>
 				</div>
 

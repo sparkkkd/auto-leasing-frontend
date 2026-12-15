@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
 import { useCars } from '@/entities/car'
@@ -8,6 +8,7 @@ import { useClients } from '@/entities/client'
 import { useDeals } from '@/entities/deal'
 import {
 	buildFormData,
+	DOCUMENT_TYPE_OPTIONS,
 	ENTITY_ALLOWED_DOCUMENT_TYPES,
 	type EntityTypeKey,
 } from '@/entities/document'
@@ -20,11 +21,18 @@ import { useInvestors } from '@/entities/investor'
 import { usePayments } from '@/entities/payment'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { DOCUMENT_TYPE_MAP } from '@/shared/constants'
-import { cn, formatInputDate, formInputClass } from '@/shared/utils'
+import {
+	cn,
+	formatCarName,
+	formatInputDate,
+	formatPaymentName,
+	formInputClass,
+} from '@/shared/utils'
 
-import { Button, FormField, Modal } from '@/components/ui'
+import { Button, DateInput, FormField, Modal, Select } from '@/components/ui'
 
 import type { DocumentListItem } from '@/entities/document/types'
+import { useMediaQuery } from '@/shared/hooks'
 
 interface DocumentFormModalProps {
 	isOpen: boolean
@@ -45,6 +53,8 @@ export const DocumentFormModal = ({
 	preselectedEntity,
 	onSuccess,
 }: DocumentFormModalProps) => {
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
 	const isEdit = !!document
 	const title = isEdit ? 'Редактировать документ' : 'Новый документ'
 
@@ -61,11 +71,50 @@ export const DocumentFormModal = ({
 	const { data: dealsData } = useDeals({ limit: 1000 })
 	const { data: paymentsData } = usePayments({ limit: 1000 })
 
-	const clients = clientsData?.data ?? []
-	const investors = investorsData?.data ?? []
-	const cars = carsData?.data ?? []
-	const deals = dealsData?.data ?? []
-	const payments = paymentsData?.data ?? []
+	const clientOptions = useMemo(
+		() =>
+			(clientsData?.data ?? []).map((c) => ({
+				value: c.id,
+				label: `${c.lastName} ${c.firstName} ${c.middleName || ''}`.trim(),
+			})),
+		[clientsData],
+	)
+
+	const investorsOptions = useMemo(
+		() =>
+			(investorsData?.data ?? []).map((i) => ({
+				value: i.id,
+				label: i.name,
+			})),
+		[investorsData],
+	)
+
+	const carsOptions = useMemo(
+		() =>
+			(carsData?.data ?? []).map((c) => ({
+				value: c.id,
+				label: formatCarName(c),
+			})),
+		[carsData],
+	)
+
+	const dealsOptions = useMemo(
+		() =>
+			(dealsData?.data ?? []).map((d) => ({
+				value: d.id,
+				label: d.contractNumber,
+			})),
+		[dealsData],
+	)
+
+	const paymentsOptions = useMemo(
+		() =>
+			(paymentsData?.data ?? []).map((p) => ({
+				value: p.id,
+				label: formatPaymentName(p),
+			})),
+		[paymentsData],
+	)
 
 	const allowedTypes = useMemo(() => {
 		return preselectedEntity
@@ -179,19 +228,22 @@ export const DocumentFormModal = ({
 					required
 					error={form.formState.errors.type?.message}
 				>
-					<select
-						{...form.register('type')}
-						className={cn(
-							formInputClass(!!form.formState.errors.type),
-							'cursor-pointer',
+					<Controller
+						name='type'
+						control={form.control}
+						render={({ field }) => (
+							<Select
+								options={DOCUMENT_TYPE_OPTIONS}
+								value={field.value}
+								onChange={field.onChange}
+								isError={!!form.formState.errors.type?.message}
+								isClearable={false}
+								isSearchable={false}
+								className='py-2 md:py-0'
+								useNative={isMobile}
+							/>
 						)}
-					>
-						{allowedTypes.map((type) => (
-							<option key={type} value={type}>
-								{DOCUMENT_TYPE_MAP[type].label}
-							</option>
-						))}
-					</select>
+					/>
 				</FormField>
 
 				<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
@@ -213,100 +265,110 @@ export const DocumentFormModal = ({
 								label='Клиент'
 								error={form.formState.errors.clientId?.message}
 							>
-								<select
-									{...form.register('clientId')}
-									className={cn(
-										formInputClass(!!form.formState.errors.clientId),
-										'cursor-pointer',
+								<Controller
+									name='clientId'
+									control={form.control}
+									render={({ field }) => (
+										<Select
+											options={clientOptions}
+											value={field.value}
+											onChange={field.onChange}
+											isError={!!form.formState.errors.clientId?.message}
+											placeholder='Выберите клиента...'
+											isClearable
+											isSearchable
+											isMobile={isMobile}
+										/>
 									)}
-								>
-									<option value=''>Не выбран</option>
-									{clients.map((c) => (
-										<option key={c.id} value={c.id}>
-											{c.lastName} {c.firstName} {c.middleName}
-										</option>
-									))}
-								</select>
+								/>
 							</FormField>
 
 							<FormField
 								label='Инвестор'
 								error={form.formState.errors.investorId?.message}
 							>
-								<select
-									{...form.register('investorId')}
-									className={cn(
-										formInputClass(!!form.formState.errors.investorId),
-										'cursor-pointer',
+								<Controller
+									name='investorId'
+									control={form.control}
+									render={({ field }) => (
+										<Select
+											options={investorsOptions}
+											value={field.value}
+											onChange={field.onChange}
+											isError={!!form.formState.errors.investorId?.message}
+											placeholder='Выберите инвестора...'
+											isClearable
+											isSearchable
+											isMobile={isMobile}
+										/>
 									)}
-								>
-									<option value=''>Не выбран</option>
-									{investors.map((i) => (
-										<option key={i.id} value={i.id}>
-											{i.name}
-										</option>
-									))}
-								</select>
+								/>
 							</FormField>
 
 							<FormField
 								label='Сделка'
 								error={form.formState.errors.dealId?.message}
 							>
-								<select
-									{...form.register('dealId')}
-									className={cn(
-										formInputClass(!!form.formState.errors.dealId),
-										'cursor-pointer',
+								<Controller
+									name='dealId'
+									control={form.control}
+									render={({ field }) => (
+										<Select
+											options={dealsOptions}
+											value={field.value}
+											onChange={field.onChange}
+											isError={!!form.formState.errors.dealId?.message}
+											placeholder='Выберите сделку...'
+											isClearable
+											isSearchable
+											isMobile={isMobile}
+										/>
 									)}
-								>
-									<option value=''>Не выбрана</option>
-									{deals.map((d) => (
-										<option key={d.id} value={d.id}>
-											{d.contractNumber}
-										</option>
-									))}
-								</select>
+								/>
 							</FormField>
 
 							<FormField
 								label='Платеж'
 								error={form.formState.errors.paymentId?.message}
 							>
-								<select
-									{...form.register('paymentId')}
-									className={cn(
-										formInputClass(!!form.formState.errors.paymentId),
-										'cursor-pointer',
+								<Controller
+									name='paymentId'
+									control={form.control}
+									render={({ field }) => (
+										<Select
+											options={paymentsOptions}
+											value={field.value}
+											onChange={field.onChange}
+											isError={!!form.formState.errors.investorId?.message}
+											placeholder='Выберите платеж...'
+											isClearable
+											isSearchable
+											isMobile={isMobile}
+										/>
 									)}
-								>
-									<option value=''>Не выбран</option>
-									{payments.map((p) => (
-										<option key={p.id} value={p.id}>
-											{p.deal?.contractNumber}
-										</option>
-									))}
-								</select>
+								/>
 							</FormField>
 
 							<FormField
 								label='Машина'
 								error={form.formState.errors.carId?.message}
 							>
-								<select
-									{...form.register('carId')}
-									className={cn(
-										formInputClass(!!form.formState.errors.carId),
-										'cursor-pointer',
+								<Controller
+									name='carId'
+									control={form.control}
+									render={({ field }) => (
+										<Select
+											options={carsOptions}
+											value={field.value}
+											onChange={field.onChange}
+											isError={!!form.formState.errors.carId?.message}
+											placeholder='Выберите машину...'
+											isClearable
+											isSearchable
+											isMobile={isMobile}
+										/>
 									)}
-								>
-									<option value=''>Не выбрана</option>
-									{cars.map((c) => (
-										<option key={c.id} value={c.id}>
-											{c.make} {c.model} {c.licensePlate || ''}
-										</option>
-									))}
-								</select>
+								/>
 							</FormField>
 						</>
 					)}
@@ -316,12 +378,21 @@ export const DocumentFormModal = ({
 					label='Срок действия'
 					error={form.formState.errors.expiresAt?.message}
 				>
-					<input
-						type='date'
-						{...form.register('expiresAt')}
-						className={cn(
-							formInputClass(!!form.formState.errors.expiresAt),
-							'cursor-pointer',
+					<Controller
+						control={form.control}
+						name='expiresAt'
+						render={({ field }) => (
+							<DateInput
+								className='w-full'
+								inputClassName={cn(
+									formInputClass(!!form.formState.errors.expiresAt),
+									'py-2',
+								)}
+								value={field.value || ''}
+								onChange={field.onChange}
+								onBlur={field.onBlur}
+								name={field.name}
+							/>
 						)}
 					/>
 				</FormField>
@@ -385,7 +456,7 @@ export const DocumentFormModal = ({
 						rows={4}
 						className={cn(
 							formInputClass(!!form.formState.errors.notes),
-							'resize-none font-mono text-sm',
+							'resize-none font-mono text-base',
 						)}
 						placeholder='Заметка 1&#10;Заметка 2'
 					/>

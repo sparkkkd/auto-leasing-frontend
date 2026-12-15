@@ -130,36 +130,24 @@ export const ExpenseFormModal = ({
 						required
 						error={form.formState.errors.type?.message}
 					>
-						{!isMobile ? (
-							<Controller
-								name='type'
-								control={form.control}
-								render={({ field }) => (
-									<Select
-										options={EXPENSE_TYPE_OPTIONS}
-										value={field.value}
-										onChange={field.onChange}
-										isError={!!form.formState.errors.type?.message}
-										placeholder='Выберите тип расхода...'
-										isClearable
-										isSearchable={false}
-										isDisabled={!!preselectedCarValues}
-									/>
-								)}
-							/>
-						) : (
-							<select
-								{...form.register('type')}
-								className={formInputClass(!!form.formState.errors.type)}
-								disabled={!!preselectedCarValues}
-							>
-								{EXPENSE_TYPE_OPTIONS.map(({ label, value }) => (
-									<option key={value} value={value}>
-										{label}
-									</option>
-								))}
-							</select>
-						)}
+						<Controller
+							name='type'
+							control={form.control}
+							render={({ field }) => (
+								<Select
+									options={EXPENSE_TYPE_OPTIONS}
+									value={field.value}
+									onChange={field.onChange}
+									isError={!!form.formState.errors.type?.message}
+									placeholder='Выберите тип расхода...'
+									isClearable={false}
+									isSearchable={false}
+									isDisabled={!!preselectedCarValues}
+									useNative={isMobile}
+									className='py-2'
+								/>
+							)}
+						/>
 					</FormField>
 
 					<FormField

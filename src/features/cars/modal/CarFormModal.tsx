@@ -237,34 +237,23 @@ export const CarFormModal = ({ isOpen, onClose, car }: CarFormModalProps) => {
 						label='Статус'
 						error={form.formState.errors.status?.message}
 					>
-						{!isMobile ? (
-							<Controller
-								name='status'
-								control={form.control}
-								render={({ field }) => (
-									<Select
-										options={CAR_STATUS_OPTIONS}
-										value={field.value}
-										onChange={field.onChange}
-										isError={!!form.formState.errors.status?.message}
-										placeholder='Статус'
-										isClearable
-										isSearchable={false}
-									/>
-								)}
-							/>
-						) : (
-							<select
-								{...form.register('status')}
-								className={formInputClass(!!form.formState.errors.status)}
-							>
-								{CAR_STATUS_OPTIONS.map(({ value, label }) => (
-									<option key={value} value={value}>
-										{label}
-									</option>
-								))}
-							</select>
-						)}
+						<Controller
+							name='status'
+							control={form.control}
+							render={({ field }) => (
+								<Select
+									options={CAR_STATUS_OPTIONS}
+									value={field.value}
+									onChange={field.onChange}
+									isError={!!form.formState.errors.status?.message}
+									placeholder='Статус'
+									isClearable={false}
+									isSearchable={false}
+									useNative={isMobile}
+									className='py-2 md:py-0'
+								/>
+							)}
+						/>
 					</FormField>
 				</div>
 

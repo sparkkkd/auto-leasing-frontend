@@ -1,4 +1,5 @@
 export * from './AuditIcon'
+export * from './CalendarIcon'
 export * from './CarsIcon'
 export * from './ClientsIcon'
 export * from './CrossIcon'

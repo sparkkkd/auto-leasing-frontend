@@ -118,7 +118,7 @@ export const LoginPage = () => {
 					<button
 						type='submit'
 						disabled={isSubmitting}
-						className='w-full py-2 font-semibold rounded hover:opacity-90 disabled:opacity-50 transition cursor-pointer text-white bg-accent'
+						className='w-full py-2 font-semibold rounded hover:opacity-90 disabled:opacity-50 transition cursor-pointer text-white dark:text-[#fff] bg-accent'
 					>
 						{isSubmitting ? 'Вход...' : 'Войти'}
 					</button>

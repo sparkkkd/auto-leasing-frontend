@@ -96,50 +96,32 @@ export const DealsFilters = ({
 							<div
 								className={cn(
 									'flex flex-wrap items-center gap-3 bg-wash/30',
+									'max-[620px]:flex-col max-[620px]:w-full',
 									className,
 								)}
 							>
-								<div className='flex items-center gap-2'>
+								<div className='flex items-center gap-2 max-[620px]:w-full'>
 									<span className='text-sm font-medium text-muted'>
 										Статус:
 									</span>
-									{!isMobile ? (
-										<Select
-											options={[
-												{ value: '', label: 'Все' },
-												...DEAL_STATUS_OPTIONS,
-											]}
-											value={status || ''}
-											onChange={(value) =>
-												onStatusChange((value as DealStatus) || undefined)
-											}
-											placeholder='Выберите статус...'
-											isClearable={false}
-											isSearchable={false}
-											usePortal={true}
-											className='min-w-[151px]'
-										/>
-									) : (
-										<select
-											value={status || ''}
-											onChange={(e) =>
-												onStatusChange(
-													(e.target.value as DealStatus) || undefined,
-												)
-											}
-											className='px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:border-muted/50 transition-all'
-										>
-											<option value=''>Все</option>
-											{DEAL_STATUS_OPTIONS.map(({ label, value }) => (
-												<option key={value} value={value}>
-													{label}
-												</option>
-											))}
-										</select>
-									)}
+									<Select
+										options={[
+											{ value: '', label: 'Все' },
+											...DEAL_STATUS_OPTIONS,
+										]}
+										value={status || ''}
+										onChange={(value) =>
+											onStatusChange((value as DealStatus) || undefined)
+										}
+										isClearable={false}
+										isSearchable={false}
+										usePortal={true}
+										className='min-w-[151px] py-1.5 md:py-0 max-[620px]:w-full max-[620px]:min-w-0'
+										useNative={isMobile}
+									/>
 								</div>
 
-								<div className='flex items-center gap-2'>
+								<div className='flex items-center gap-2 max-[620px]:w-full'>
 									<span className='text-sm font-medium text-muted'>
 										Клиент:
 									</span>
@@ -151,12 +133,13 @@ export const DealsFilters = ({
 										placeholder='Выберите клиента...'
 										isClearable={false}
 										isSearchable={true}
-										className='min-w-[305px] max-[430px]:min-w-[200px]'
+										className='min-w-[305px] max-[620px]:w-full max-[620px]:min-w-0'
 										usePortal={true}
+										isMobile={isMobile}
 									/>
 								</div>
 
-								<div className='flex items-center gap-2'>
+								<div className='flex items-center gap-2 max-[620px]:w-full'>
 									<span className='text-sm font-medium text-muted'>
 										Инвестор:
 									</span>
@@ -168,8 +151,10 @@ export const DealsFilters = ({
 										placeholder='Выберите инвестора...'
 										isClearable={false}
 										isSearchable={true}
-										className='min-w-[305px] max-[430px]:min-w-[200px]'
+										// max-[430px]:min-w-[200px]
+										className='min-w-[305px] max-[620px]:w-full max-[620px]:min-w-0'
 										usePortal={true}
+										isMobile={isMobile}
 									/>
 								</div>
 

@@ -1,12 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
+import { DateInput, Select } from '@/components/ui'
 import {
 	AUDIT_ACTION_OPTIONS,
 	ENTITY_TYPE_OPTIONS,
 	type AuditLogFilterState,
 } from '@/entities/audit-log'
 import { useUsers } from '@/entities/user/hooks'
+import { useMediaQuery } from '@/shared/hooks'
 import { ArrowIcon } from '@/shared/icons/ArrowIcon'
 import { cn } from '@/shared/utils'
 
@@ -23,11 +25,21 @@ export const AuditLogFilters = ({
 	onApply,
 	onReset,
 }: AuditLogFiltersProps) => {
+	const isMobile = useMediaQuery('(max-width: 768px)')
+
 	const [filters, setFilters] = useState<AuditLogFilterState>(initialFilters)
 	const [isFiltersVisible, setIsFiltersVisible] = useState(false)
 
 	const { data: usersData } = useUsers({ limit: 100 })
-	const users = usersData?.data || []
+
+	const usersOptions = useMemo(
+		() =>
+			(usersData?.data ?? []).map((u) => ({
+				value: u.id,
+				label: u.name,
+			})),
+		[usersData],
+	)
 
 	const handleChange = (key: keyof AuditLogFilterState, value: string) => {
 		setFilters((prev) => ({ ...prev, [key]: value || undefined }))
@@ -76,83 +88,75 @@ export const AuditLogFilters = ({
 							)}
 						>
 							<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4'>
-								<div className='space-y-1.5'>
-									<label className='text-xs font-medium text-muted'>
+								<div className='flex flex-col gap-2 justify-center'>
+									<label className='text-sm font-medium text-muted'>
 										Пользователь
 									</label>
-									<select
+									<Select
+										options={[{ value: '', label: 'Все' }, ...usersOptions]}
 										value={filters.userId || ''}
-										onChange={(e) => handleChange('userId', e.target.value)}
-										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-transparent focus:border-muted/50 transition-all'
-									>
-										<option value=''>Все</option>
-										{users.map((user) => (
-											<option key={user.id} value={user.id}>
-												{user.name}
-											</option>
-										))}
-									</select>
+										onChange={(value) => handleChange('userId', value)}
+										isClearable={false}
+										isSearchable={true}
+										usePortal={true}
+										className={cn('py-[6.5px]', 'md:max-w-full md:py-0')}
+										isMobile={isMobile}
+									/>
 								</div>
 
-								<div className='space-y-1.5'>
-									<label className='text-xs font-medium text-muted'>
+								<div className='flex flex-col gap-2 justify-center'>
+									<label className='text-sm font-medium text-muted'>
 										Сущность
 									</label>
-									<select
+									<Select
+										options={[
+											{ value: '', label: 'Все' },
+											...ENTITY_TYPE_OPTIONS,
+										]}
 										value={filters.entityType || ''}
-										onChange={(e) => handleChange('entityType', e.target.value)}
-										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-transparent focus:border-muted/50 transition-all'
-									>
-										<option value=''>Все</option>
-										{ENTITY_TYPE_OPTIONS.map((option) => (
-											<option key={option.value} value={option.value}>
-												{option.label}
-											</option>
-										))}
-									</select>
+										onChange={(value) => handleChange('entityType', value)}
+										isClearable={false}
+										isSearchable={false}
+										usePortal={true}
+										className={cn('py-[6.5px]', 'md:max-w-full md:py-0')}
+										useNative={isMobile}
+									/>
 								</div>
 
-								<div className='space-y-1.5'>
-									<label className='text-xs font-medium text-muted'>
+								<div className='flex flex-col gap-2 justify-center'>
+									<label className='text-sm font-medium text-muted'>
 										Действие
 									</label>
-									<select
+									<Select
+										options={[
+											{ value: '', label: 'Все' },
+											...AUDIT_ACTION_OPTIONS,
+										]}
 										value={filters.action || ''}
-										onChange={(e) => handleChange('action', e.target.value)}
-										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-transparent focus:border-muted/50 transition-all'
-									>
-										<option value=''>Все</option>
-										{AUDIT_ACTION_OPTIONS.map((option) => (
-											<option key={option.value} value={option.value}>
-												{option.label}
-											</option>
-										))}
-									</select>
-								</div>
-
-								<div className='space-y-1.5'>
-									<label className='text-xs font-medium text-muted'>
-										Дата от
-									</label>
-									<input
-										type='date'
-										value={filters.dateFrom || ''}
-										onChange={(e) => handleChange('dateFrom', e.target.value)}
-										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-transparent focus:border-muted/50 transition-all'
+										onChange={(value) => handleChange('action', value)}
+										isClearable={false}
+										isSearchable={false}
+										usePortal={true}
+										className={cn('py-[6.5px]', 'md:max-w-full md:py-0')}
+										useNative={isMobile}
 									/>
 								</div>
 
-								<div className='space-y-1.5'>
-									<label className='text-xs font-medium text-muted'>
-										Дата до
-									</label>
-									<input
-										type='date'
-										value={filters.dateTo || ''}
-										onChange={(e) => handleChange('dateTo', e.target.value)}
-										className='w-full px-3 py-2 text-sm bg-white border border-edge rounded-lg focus:outline-none focus:ring-transparent focus:border-muted/50 transition-all'
-									/>
-								</div>
+								<DateInput
+									wrapperClassName='flex-col items-start justify-center'
+									className='w-full py-2'
+									label='Дата от'
+									onChange={(e) => handleChange('dateFrom', e.target.value)}
+									value={filters.dateFrom || ''}
+								/>
+
+								<DateInput
+									wrapperClassName='flex-col items-start justify-center'
+									className='w-full py-2'
+									label='Дата до'
+									onChange={(e) => handleChange('dateTo', e.target.value)}
+									value={filters.dateTo || ''}
+								/>
 							</div>
 
 							<div className='flex items-center justify-end gap-x-3 pt-3 border-t border-edge'>
@@ -167,7 +171,7 @@ export const AuditLogFilters = ({
 								<button
 									type='button'
 									onClick={handleApply}
-									className='px-4 py-2 text-sm font-semibold text-white bg-accent rounded-lg hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer'
+									className='px-4 py-2 text-sm font-semibold text-white dark:text-[#fff] bg-accent rounded-lg hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer'
 								>
 									Применить фильтры
 								</button>

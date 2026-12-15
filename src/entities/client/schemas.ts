@@ -15,10 +15,8 @@ export const clientFormSchema = z.object({
 		.max(100, 'Максимум 100 символов'),
 	middleName: z
 		.string()
-		.min(1, 'Фамилия обязательна')
-		.max(100, 'Максимум 100 символов')
-		.optional()
-		.or(z.literal('')),
+		.min(1, 'Отчество обязательно')
+		.max(100, 'Максимум 100 символов'),
 	phone: z
 		.string()
 		.min(1, 'Телефон обязателен')

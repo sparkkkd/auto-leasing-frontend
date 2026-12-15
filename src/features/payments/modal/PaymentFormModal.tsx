@@ -12,7 +12,7 @@ import {
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { cn, formatInputDate, formInputClass } from '@/shared/utils'
 
-import { Button, FormField, Modal } from '@/components/ui'
+import { Button, DateInput, FormField, Modal } from '@/components/ui'
 import { PAYMENT_DIRECTION_OPTIONS } from '@/entities/payment'
 
 import { Select } from '@/components/ui/Select'
@@ -143,41 +143,27 @@ export const PaymentFormModal = ({
 				<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 					<FormField
 						label='Направление'
-						className='dark:[color-scheme:dark]'
 						required
 						error={form.formState.errors.direction?.message}
 					>
-						{!isMobile ? (
-							<Controller
-								name='direction'
-								control={form.control}
-								render={({ field }) => (
-									<Select
-										options={PAYMENT_DIRECTION_OPTIONS}
-										value={field.value}
-										onChange={field.onChange}
-										isError={!!form.formState.errors.direction?.message}
-										placeholder='Направление'
-										isClearable
-										isSearchable
-										isMobile={isMobile}
-										isDisabled={isDirectionLocked || !!dealId}
-									/>
-								)}
-							/>
-						) : (
-							<select
-								{...form.register('direction')}
-								className={formInputClass(!!form.formState.errors.direction)}
-								disabled={isDirectionLocked || !!dealId}
-							>
-								{PAYMENT_DIRECTION_OPTIONS.map(({ label, value }) => (
-									<option key={value} value={value}>
-										{label}
-									</option>
-								))}
-							</select>
-						)}
+						<Controller
+							name='direction'
+							control={form.control}
+							render={({ field }) => (
+								<Select
+									options={PAYMENT_DIRECTION_OPTIONS}
+									value={field.value}
+									onChange={field.onChange}
+									isError={!!form.formState.errors.direction?.message}
+									placeholder='Направление'
+									isClearable={false}
+									isSearchable={false}
+									useNative={isMobile}
+									isDisabled={isDirectionLocked || !!dealId}
+									className='py-1.5 md:py-0'
+								/>
+							)}
+						/>
 					</FormField>
 
 					<FormField
@@ -188,7 +174,10 @@ export const PaymentFormModal = ({
 						<input
 							type='number'
 							{...form.register('amount')}
-							className={formInputClass(!!form.formState.errors.amount)}
+							className={cn(
+								formInputClass(!!form.formState.errors.amount),
+								'py-1.5 md:py-2 ',
+							)}
 							placeholder='100000'
 							min={0.01}
 							step={0.01}
@@ -201,14 +190,22 @@ export const PaymentFormModal = ({
 						label='Дата платежа'
 						required
 						error={form.formState.errors.paymentDate?.message}
-						className='dark:[color-scheme:dark]'
 					>
-						<input
-							type='date'
-							{...form.register('paymentDate')}
-							className={cn(
-								formInputClass(!!form.formState.errors.paymentDate),
-								'cursor-pointer, appearance-none',
+						<Controller
+							control={form.control}
+							name='paymentDate'
+							render={({ field }) => (
+								<DateInput
+									className='w-full'
+									inputClassName={cn(
+										formInputClass(!!form.formState.errors.paymentDate),
+										'py-1.5 md:py-2 ',
+									)}
+									value={field.value}
+									onChange={field.onChange}
+									onBlur={field.onBlur}
+									name={field.name}
+								/>
 							)}
 						/>
 					</FormField>

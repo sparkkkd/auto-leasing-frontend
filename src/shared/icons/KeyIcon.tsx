@@ -2,7 +2,7 @@ interface KeyIconProps {
 	color?: string
 }
 
-export const KeyIcon = ({ color = '#566157' }: KeyIconProps) => {
+export const KeyIcon = ({ color }: KeyIconProps) => {
 	return (
 		<svg
 			width='16'
@@ -16,7 +16,7 @@ export const KeyIcon = ({ color = '#566157' }: KeyIconProps) => {
 				strokeWidth='1.13333'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color}
+				stroke={color || 'currentColor'}
 			/>
 			<path
 				d='M11 5.33335C11.1841 5.33335 11.3333 5.18412 11.3333 5.00002C11.3333 4.81593 11.1841 4.66669 11 4.66669C10.8159 4.66669 10.6666 4.81593 10.6666 5.00002C10.6666 5.18412 10.8159 5.33335 11 5.33335Z'
@@ -24,7 +24,7 @@ export const KeyIcon = ({ color = '#566157' }: KeyIconProps) => {
 				strokeWidth='1.13333'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-				stroke={color}
+				stroke={color || 'currentColor'}
 			/>
 		</svg>
 	)
