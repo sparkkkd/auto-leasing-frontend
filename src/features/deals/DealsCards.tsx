@@ -89,7 +89,7 @@ const DealCard = ({ deal, isFetching, onClick }: DealCardProps) => {
 					Платежей: {deal._count.payments}
 				</div>
 				<div className='text-sm font-medium'>
-					{formatCurrency(deal.clientTotalAmount)}
+					{formatCurrency(deal.finalCarPrice)}
 				</div>
 			</div>
 		</Card>

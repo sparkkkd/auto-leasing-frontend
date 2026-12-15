@@ -121,7 +121,7 @@ const DealRow = ({ deal, isFetching, onClick }: DealRowProps) => {
 				</div>
 			</td>
 			<td className='py-3 px-4 text-sm font-medium'>
-				{formatCurrency(deal.clientTotalAmount)}
+				{formatCurrency(deal.finalCarPrice)}
 			</td>
 			<td className='py-3 px-4'>
 				<Badge variant={DEAL_STATUS_MAP[deal.status]?.variant || 'default'}>

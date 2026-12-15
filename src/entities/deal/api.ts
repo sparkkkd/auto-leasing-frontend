@@ -6,12 +6,16 @@ import type {
 	DealDetails,
 	DealListItem,
 	DealQueryParams,
+	DealsActiveParties,
 	OverduePayment,
 	UpdateDealInput,
 } from './types'
 
 export const getDealsApi = (params?: DealQueryParams) =>
 	api.get<PaginatedResponse<DealListItem>>('/deals', { params })
+
+export const getDealsActivePartiesApi = () =>
+	api.get<DealsActiveParties>('/deals/active-parties')
 
 export const getDealByIdApi = (id: string) =>
 	api.get<DealDetails>(`/deals/${id}`)

@@ -1,9 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 
-import { useClients } from '@/entities/client/hooks'
-import { DEAL_STATUS_OPTIONS } from '@/entities/deal'
-import { useInvestors } from '@/entities/investor/hooks'
+import { DEAL_STATUS_OPTIONS, useDealsActiveParties } from '@/entities/deal'
 import { cn } from '@/shared/utils'
 
 import { ArrowIcon } from '@/shared/icons/ArrowIcon'
@@ -35,25 +33,24 @@ export const DealsFilters = ({
 
 	const isMobile = useMediaQuery('(max-width: 768px)')
 
-	const { data: clientsData } = useClients({ limit: 1000 })
-	const { data: investorsData } = useInvestors({ limit: 1000 })
+	const { data: dealActiveParties } = useDealsActiveParties()
 
 	const clientOptions = useMemo(
 		() =>
-			(clientsData?.data ?? []).map((c) => ({
+			(dealActiveParties?.clients ?? []).map((c) => ({
 				value: c.id,
 				label: `${c.lastName} ${c.firstName} ${c.middleName || ''}`.trim(),
 			})),
-		[clientsData],
+		[dealActiveParties],
 	)
 
 	const investorsOptions = useMemo(
 		() =>
-			(investorsData?.data ?? []).map((i) => ({
+			(dealActiveParties?.investors ?? []).map((i) => ({
 				value: i.id,
 				label: i.name,
 			})),
-		[investorsData],
+		[dealActiveParties],
 	)
 
 	const hasActiveFilters =

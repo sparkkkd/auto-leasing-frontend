@@ -42,6 +42,7 @@ export const queryKeys = {
 			[...queryKeys.deals.lists(), params] as const,
 		details: () => [...queryKeys.deals.all, 'detail'] as const,
 		detail: (id: string) => [...queryKeys.deals.details(), id] as const,
+		activeParties: () => [...queryKeys.deals.all, 'active-parties'] as const,
 	},
 	payments: {
 		all: ['payments'] as const,

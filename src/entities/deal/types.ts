@@ -139,6 +139,17 @@ export type CreateDealInput = {
 
 export type UpdateDealInput = Omit<CreateDealInput, 'clientId' | 'carId'>
 
+export interface DealsActiveParties {
+	clients: {
+		id: string
+		lastName: string
+		firstName: string
+		middleName: string
+	}[]
+
+	investors: { id: string; name: string }[]
+}
+
 export interface DealQueryParams {
 	page?: number
 	limit?: number

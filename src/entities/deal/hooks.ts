@@ -16,6 +16,7 @@ import {
 	createDealApi,
 	deleteDealApi,
 	getDealByIdApi,
+	getDealsActivePartiesApi,
 	getDealsApi,
 	getOverduePaymentsApi,
 	updateDealApi,
@@ -82,6 +83,14 @@ export const useDeals = (params?: DealQueryParams) => {
 	})
 }
 
+export const useDealsActiveParties = () => {
+	return useQuery({
+		queryKey: queryKeys.deals.activeParties(),
+		queryFn: () => getDealsActivePartiesApi().then((res) => res.data),
+		placeholderData: keepPreviousData,
+	})
+}
+
 export const useDealById = (id: string) => {
 	return useQuery({
 		queryKey: queryKeys.deals.detail(id),
@@ -98,6 +107,9 @@ export const useCreateDeal = () => {
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: queryKeys.deals.lists() })
 			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.deals.activeParties(),
+			})
 		},
 	})
 }
@@ -125,6 +137,9 @@ export const useDeleteDeal = () => {
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: queryKeys.deals.lists() })
 			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.deals.activeParties(),
+			})
 		},
 	})
 }
