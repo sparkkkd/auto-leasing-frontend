@@ -11,7 +11,7 @@ import { Card, Spinner } from '@/components/ui'
 import { useAuth } from '@/features/auth/useAuth'
 import { routes } from '@/shared/routes'
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 const loginSchema = z.object({
 	login: z
@@ -28,6 +28,9 @@ type LoginFormData = z.infer<typeof loginSchema>
 export const LoginPage = () => {
 	const { isAuthenticated } = useAuth()
 	const navigate = useNavigate()
+	const location = useLocation()
+
+	const from = location.state?.from || routes.dashboard
 
 	const {
 		register,
@@ -41,9 +44,9 @@ export const LoginPage = () => {
 
 	useEffect(() => {
 		if (isAuthenticated) {
-			navigate(routes.dashboard, { replace: true })
+			navigate(from, { replace: true })
 		}
-	}, [isAuthenticated, navigate])
+	}, [isAuthenticated, navigate, from])
 
 	const onSubmit = (data: LoginFormData) => {
 		toast.promise(
