@@ -95,16 +95,22 @@ export const MobileMenu = ({
 							'fixed top-0 left-0 bottom-0 w-[280px] flex flex-col h-full bg-white z-50 shadow-2xl overflow-y-auto lg:hidden',
 						)}
 						initial={{
-							x: '-50%',
-							opacity: 0.3,
+							x: '-100%',
+							opacity: 0,
+							filter: 'blur(10px)',
 						}}
 						animate={{
 							x: '0%',
 							opacity: 1,
+							filter: 'blur(0px)',
 						}}
 						exit={{
 							x: '-100%',
 							opacity: 0,
+							filter: 'blur(10px)',
+							transition: {
+								duration: 0.3,
+							},
 						}}
 						transition={{
 							duration: 0.3,

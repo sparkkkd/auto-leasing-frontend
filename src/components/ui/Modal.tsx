@@ -76,10 +76,16 @@ export const Modal = ({
 							'bg-white rounded-xl shadow-2xl',
 							'overflow-y-auto',
 						)}
-						initial={{ opacity: 0, scale: 0.95, y: 30 }}
-						animate={{ opacity: 1, scale: 1, y: 0 }}
-						exit={{ opacity: 0, scale: 0.95, y: 30 }}
-						transition={{ duration: 0.2 }}
+						initial={{ opacity: 0, scale: 0.95, y: 30, filter: 'blur(2px)' }}
+						animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+						exit={{
+							opacity: 0,
+							scale: 0.95,
+							y: 30,
+							filter: 'blur(2px)',
+							transition: { duration: 0.3 },
+						}}
+						transition={{ duration: 0.3 }}
 						style={{ maxHeight: 'var(--modal-max-height)' }}
 					>
 						{title && (
