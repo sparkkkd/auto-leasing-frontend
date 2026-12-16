@@ -10,6 +10,7 @@ import { AuditLogFilters } from '@/features/audit-log/AuditLogFilters'
 import { AuditLogsCards } from '@/features/audit-log/AuditLogsCards'
 import { AuditLogsTable } from '@/features/audit-log/AuditLogsTable'
 
+import { RefreshButton } from '@/components/ui/RefreshButton'
 import type { AuditLogFilterState } from '@/entities/audit-log'
 
 const LIMIT = 15
@@ -20,7 +21,7 @@ export const AuditLogsPage = () => {
 	const [filters, setFilters] = useState<AuditLogFilterState>({})
 	const isMobile = useMediaQuery('(max-width: 768px)')
 
-	const { data, isLoading, isFetching } = useAuditLogs({
+	const { data, isLoading, isFetching, refetch } = useAuditLogs({
 		page: currentPage,
 		limit: LIMIT,
 		...filters,
@@ -65,6 +66,14 @@ export const AuditLogsPage = () => {
 				onApply={handleApplyFilters}
 				onReset={handleResetFilters}
 			/>
+
+			<div className='mb-2 flex'>
+				<RefreshButton
+					className='ml-auto'
+					onClick={() => refetch()}
+					isLoading={isLoading}
+				/>
+			</div>
 
 			<Card padding='none' isClean={isMobile}>
 				<AuditLogsTable

@@ -12,6 +12,7 @@ import { CarsFilters } from '@/features/cars/CarsFilters'
 import { CarsTable } from '@/features/cars/CarsTable'
 import { CarFormModal } from '@/features/cars/modal/CarFormModal'
 
+import { RefreshButton } from '@/components/ui/RefreshButton'
 import type { CarStatus } from '@/entities/car'
 
 const LIMIT = 15
@@ -32,7 +33,7 @@ export const CarsPage = () => {
 
 	const debouncedSearch = useDebounce(searchInput, 400)
 
-	const { data, isLoading, isFetching } = useCars({
+	const { data, isLoading, isFetching, refetch } = useCars({
 		page: currentPage,
 		limit: LIMIT,
 		search: debouncedSearch || undefined,
@@ -92,14 +93,22 @@ export const CarsPage = () => {
 				onStatusChange={handleStatusChange}
 			/>
 
-			{isEmployee && (
-				<Button
-					className='mt-4 text-white text-sm'
-					onClick={() => setIsFormOpen(true)}
-				>
-					Новая машина
-				</Button>
-			)}
+			<div className='mt-4 flex items-end justify-between'>
+				{isEmployee && (
+					<Button
+						className='text-white text-sm'
+						onClick={() => setIsFormOpen(true)}
+					>
+						Новая машина
+					</Button>
+				)}
+
+				<RefreshButton
+					className='ml-auto'
+					onClick={() => refetch()}
+					isLoading={isLoading}
+				/>
+			</div>
 
 			<Card padding='none' className='mt-4' isClean={isMobile}>
 				<CarsTable

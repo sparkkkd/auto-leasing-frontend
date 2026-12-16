@@ -12,6 +12,7 @@ import { PaymentsFilters } from '@/features/payments/PaymentsFilters'
 import { PaymentsTable } from '@/features/payments/PaymentsTable'
 import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
 
+import { RefreshButton } from '@/components/ui/RefreshButton'
 import type { PaymentDirection } from '@/entities/payment'
 
 const LIMIT = 15
@@ -32,14 +33,15 @@ export const PaymentsPage = () => {
 	const [dateFrom, setDateFrom] = useState<string | undefined>()
 	const [dateTo, setDateTo] = useState<string | undefined>()
 
-	const { data, isLoading, isFetching, isPlaceholderData } = usePayments({
-		page: currentPage,
-		limit: LIMIT,
-		direction: selectedDirection,
-		dealId: selectedDealId,
-		dateFrom,
-		dateTo,
-	})
+	const { data, isLoading, isFetching, isPlaceholderData, refetch } =
+		usePayments({
+			page: currentPage,
+			limit: LIMIT,
+			direction: selectedDirection,
+			dealId: selectedDealId,
+			dateFrom,
+			dateTo,
+		})
 
 	const payments = data?.data ?? []
 	const totalItems = data?.total ?? 0
@@ -105,14 +107,22 @@ export const PaymentsPage = () => {
 				onReset={handleReset}
 			/>
 
-			{isEmployee && (
-				<Button
-					className='mb-4 text-white text-sm'
-					onClick={() => setIsFormOpen(true)}
-				>
-					Новый платеж
-				</Button>
-			)}
+			<div className='mb-4 flex items-end justify-between'>
+				{isEmployee && (
+					<Button
+						className='text-white text-sm'
+						onClick={() => setIsFormOpen(true)}
+					>
+						Новый платеж
+					</Button>
+				)}
+
+				<RefreshButton
+					className='ml-auto'
+					onClick={() => refetch()}
+					isLoading={isLoading}
+				/>
+			</div>
 
 			<Card padding='none' isClean={isMobile}>
 				<PaymentsTable

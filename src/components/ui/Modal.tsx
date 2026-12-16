@@ -74,14 +74,13 @@ export const Modal = ({
 							'relative w-full',
 							sizeStyles[size],
 							'bg-white rounded-xl shadow-2xl',
-							// 'max-h-[calc(90vh-env(safe-area-inset-top)-env(safe-area-inset-bottom))',
 							'overflow-y-auto',
-							'max-h-[90vh]',
 						)}
 						initial={{ opacity: 0, scale: 0.95, y: 30 }}
 						animate={{ opacity: 1, scale: 1, y: 0 }}
 						exit={{ opacity: 0, scale: 0.95, y: 30 }}
 						transition={{ duration: 0.2 }}
+						style={{ maxHeight: 'var(--modal-max-height)' }}
 					>
 						{title && (
 							<div className='flex items-center justify-between px-6 py-4 border-b border-edge'>

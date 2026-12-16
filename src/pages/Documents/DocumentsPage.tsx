@@ -12,6 +12,7 @@ import { DocumentsFilters } from '@/features/documents/DocumentsFilters'
 import { DocumentsTable } from '@/features/documents/DocumentsTable'
 import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
 
+import { RefreshButton } from '@/components/ui/RefreshButton'
 import type { DocumentType } from '@/entities/document'
 
 const LIMIT = 15
@@ -32,7 +33,7 @@ export const DocumentsPage = () => {
 	const [selectedCarId, setSelectedCarId] = useState<string | undefined>()
 	const [selectedDealId, setSelectedDealId] = useState<string | undefined>()
 
-	const { data, isLoading, isFetching } = useDocuments({
+	const { data, isLoading, isFetching, refetch } = useDocuments({
 		page: currentPage,
 		limit: LIMIT,
 		type: selectedType,
@@ -96,14 +97,22 @@ export const DocumentsPage = () => {
 				onReset={handleReset}
 			/>
 
-			{isEmployee && (
-				<Button
-					className='text-white text-sm'
-					onClick={() => setIsFormOpen(true)}
-				>
-					Новый документ
-				</Button>
-			)}
+			<div className='flex items-end justify-between'>
+				{isEmployee && (
+					<Button
+						className='text-white text-sm'
+						onClick={() => setIsFormOpen(true)}
+					>
+						Новый документ
+					</Button>
+				)}
+
+				<RefreshButton
+					className='ml-auto'
+					onClick={() => refetch()}
+					isLoading={isLoading}
+				/>
+			</div>
 
 			<Card padding='none' className='mt-4' isClean={isMobile}>
 				<DocumentsTable

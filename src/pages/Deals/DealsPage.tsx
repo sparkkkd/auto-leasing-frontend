@@ -12,6 +12,7 @@ import { DealsFilters } from '@/features/deals/DealsFilters'
 import { DealsTable } from '@/features/deals/DealsTable'
 import { DealFormModal } from '@/features/deals/modal/DealFormModal'
 
+import { RefreshButton } from '@/components/ui/RefreshButton'
 import type { DealStatus } from '@/entities/deal'
 
 const LIMIT = 15
@@ -37,7 +38,7 @@ export const DealsPage = () => {
 
 	const debouncedSearch = useDebounce(searchInput, 400)
 
-	const { data, isLoading, isFetching } = useDeals({
+	const { data, isLoading, isFetching, refetch } = useDeals({
 		page: currentPage,
 		limit: LIMIT,
 		search: debouncedSearch || undefined,
@@ -112,14 +113,22 @@ export const DealsPage = () => {
 				onInvestorChange={handleInvestorChange}
 			/>
 
-			{isEmployee && (
-				<Button
-					className='mb-4 text-white text-sm'
-					onClick={() => setIsFormOpen(true)}
-				>
-					Новая сделка
-				</Button>
-			)}
+			<div className='mb-4 flex items-end justify-between'>
+				{isEmployee && (
+					<Button
+						className='text-white text-sm'
+						onClick={() => setIsFormOpen(true)}
+					>
+						Новая сделка
+					</Button>
+				)}
+
+				<RefreshButton
+					className='ml-auto'
+					onClick={() => refetch()}
+					isLoading={isLoading}
+				/>
+			</div>
 
 			<Card padding='none' isClean={isMobile}>
 				<DealsTable

@@ -12,6 +12,7 @@ import { ExpensesFilters } from '@/features/expenses/ExpensesFilters'
 import { ExpensesTable } from '@/features/expenses/ExpensesTable'
 import { ExpenseFormModal } from '@/features/expenses/modal/ExpenseFormModal'
 
+import { RefreshButton } from '@/components/ui/RefreshButton'
 import type { ExpenseType } from '@/entities/expense'
 
 const LIMIT = 15
@@ -31,7 +32,7 @@ export const ExpensesPage = () => {
 	const [selectedType, setSelectedType] = useState<ExpenseType | undefined>()
 	const [selectedCarId, setSelectedCarId] = useState<string | undefined>()
 
-	const { data, isLoading, isFetching } = useExpenses({
+	const { data, isLoading, isFetching, refetch } = useExpenses({
 		page: currentPage,
 		limit: LIMIT,
 		type: selectedType,
@@ -87,14 +88,22 @@ export const ExpensesPage = () => {
 				onReset={handleReset}
 			/>
 
-			{isEmployee && (
-				<Button
-					className='mt-4 text-white text-sm'
-					onClick={() => setIsFormOpen(true)}
-				>
-					Новый расход
-				</Button>
-			)}
+			<div className='mt-4 flex items-end justify-between'>
+				{isEmployee && (
+					<Button
+						className='mt-4 text-white text-sm'
+						onClick={() => setIsFormOpen(true)}
+					>
+						Новый расход
+					</Button>
+				)}
+
+				<RefreshButton
+					className='ml-auto'
+					onClick={() => refetch()}
+					isLoading={isLoading}
+				/>
+			</div>
 
 			<Card padding='none' className='mt-4' isClean={isMobile}>
 				<ExpensesTable

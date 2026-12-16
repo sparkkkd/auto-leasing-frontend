@@ -13,6 +13,7 @@ import { InvestorsFilters } from '@/features/investors/InvestorsFilters'
 import { InvestorsTable } from '@/features/investors/InvestorsTable'
 import { InvestorFormModal } from '@/features/investors/modal/InvestorFormModal'
 
+import { RefreshButton } from '@/components/ui/RefreshButton'
 import type { InvestorType } from '@/entities/investor'
 
 const LIMIT = 15
@@ -32,7 +33,7 @@ export const InvestorsPage = () => {
 	const { can } = useCan()
 	const isEmployee = can(['MANAGER', 'ADMIN'])
 
-	const { data, isLoading, isFetching } = useInvestors({
+	const { data, isLoading, isFetching, refetch } = useInvestors({
 		page: currentPage,
 		limit: LIMIT,
 		search: debouncedSearch || undefined,
@@ -92,14 +93,22 @@ export const InvestorsPage = () => {
 				onTypeChange={handleTypeChange}
 			/>
 
-			{isEmployee && (
-				<Button
-					className='mt-4 text-white text-sm'
-					onClick={() => setIsFormOpen(true)}
-				>
-					Новый инвестор
-				</Button>
-			)}
+			<div className='mt-4 flex items-end justify-between'>
+				{isEmployee && (
+					<Button
+						className='text-white text-sm'
+						onClick={() => setIsFormOpen(true)}
+					>
+						Новый инвестор
+					</Button>
+				)}
+
+				<RefreshButton
+					className='ml-auto'
+					onClick={() => refetch()}
+					isLoading={isLoading}
+				/>
+			</div>
 
 			<Card padding='none' className='mt-4' isClean={isMobile}>
 				<InvestorsTable

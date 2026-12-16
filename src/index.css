@@ -1,5 +1,15 @@
 @import 'tailwindcss';
 
+:root {
+  --modal-max-height: 90vh;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --modal-max-height: calc(90vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {

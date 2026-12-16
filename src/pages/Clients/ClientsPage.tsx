@@ -8,6 +8,7 @@ import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { cn } from '@/shared/utils'
 
 import { Badge, Button, Card, Pagination } from '@/components/ui'
+import { RefreshButton } from '@/components/ui/RefreshButton'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { ClientsCards } from '@/features/clients/ClientsCards'
 import { ClientsTable } from '@/features/clients/ClientsTable'
@@ -30,7 +31,7 @@ export const ClientsPage = () => {
 
 	const debouncedSearch = useDebounce(searchInput, 400)
 
-	const { data, isLoading, isFetching } = useClients({
+	const { data, isLoading, isFetching, refetch } = useClients({
 		page: currentPage,
 		limit: LIMIT,
 		search: debouncedSearch || undefined,
@@ -78,14 +79,22 @@ export const ClientsPage = () => {
 				placeholder='Поиск по ФИО или телефону'
 			/>
 
-			{isEmployee && (
-				<Button
-					className='mt-4 text-white text-sm'
-					onClick={() => setIsFormOpen(true)}
-				>
-					Новый клиент
-				</Button>
-			)}
+			<div className='mt-4 w-full flex items-end justify-between'>
+				{isEmployee && (
+					<Button
+						className='text-white text-sm'
+						onClick={() => setIsFormOpen(true)}
+					>
+						Новый клиент
+					</Button>
+				)}
+
+				<RefreshButton
+					className='ml-auto'
+					onClick={() => refetch()}
+					isLoading={isLoading}
+				/>
+			</div>
 
 			<Card padding='none' isClean={isMobile} className='mt-4'>
 				<ClientsTable
