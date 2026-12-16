@@ -110,7 +110,7 @@ export const CarsPage = () => {
 				/>
 			</div>
 
-			<Card padding='none' className='mt-4' isClean={isMobile}>
+			<Card padding='none' className='mt-2' isClean={isMobile}>
 				<CarsTable
 					className='hidden md:table'
 					cars={cars}

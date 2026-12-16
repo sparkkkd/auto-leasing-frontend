@@ -110,7 +110,7 @@ export const InvestorsPage = () => {
 				/>
 			</div>
 
-			<Card padding='none' className='mt-4' isClean={isMobile}>
+			<Card padding='none' className='mt-2' isClean={isMobile}>
 				<InvestorsTable
 					className='hidden md:table'
 					investors={investors}

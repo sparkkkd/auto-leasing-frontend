@@ -107,7 +107,7 @@ export const PaymentsPage = () => {
 				onReset={handleReset}
 			/>
 
-			<div className='mb-4 flex items-end justify-between'>
+			<div className='mb-2 flex items-end justify-between'>
 				{isEmployee && (
 					<Button
 						className='text-white text-sm'

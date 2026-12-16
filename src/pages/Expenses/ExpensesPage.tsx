@@ -105,7 +105,7 @@ export const ExpensesPage = () => {
 				/>
 			</div>
 
-			<Card padding='none' className='mt-4' isClean={isMobile}>
+			<Card padding='none' className='mt-2' isClean={isMobile}>
 				<ExpensesTable
 					className='hidden md:table'
 					expenses={expenses}

@@ -33,6 +33,7 @@ export interface ClientListItem {
 	cars: ClientCar[]
 	deals: Pick<ClientDeal, 'id' | 'contractNumber' | 'status'>[]
 	documents: DocumentInfo[]
+	createdAt: string
 	_count: {
 		cars: number
 		deals: number
@@ -96,6 +97,9 @@ export interface ClientsQueryParams {
 	search?: string
 	page?: number
 	limit?: number
+	hasActiveDeal?: string
+	dateFrom?: string
+	dateTo?: string
 }
 
 export interface PaymentScheduleItem {

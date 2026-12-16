@@ -11,6 +11,7 @@ import { Badge, Button, Card, Pagination } from '@/components/ui'
 import { RefreshButton } from '@/components/ui/RefreshButton'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { ClientsCards } from '@/features/clients/ClientsCards'
+import { ClientsFilters } from '@/features/clients/ClientsFilters'
 import { ClientsTable } from '@/features/clients/ClientsTable'
 import { ClientFormModal } from '@/features/clients/modal/ClientFormModal'
 
@@ -27,6 +28,10 @@ export const ClientsPage = () => {
 	const [currentPage, setCurrentPage] = useState(1)
 	const [searchInput, setSearchInput] = useState('')
 
+	const [hasActiveDeal, setHasActiveDeal] = useState<string | undefined>()
+	const [dateFrom, setDateFrom] = useState<string | undefined>()
+	const [dateTo, setDateTo] = useState<string | undefined>()
+
 	const isMobile = useMediaQuery('(max-width: 768px)')
 
 	const debouncedSearch = useDebounce(searchInput, 400)
@@ -35,6 +40,9 @@ export const ClientsPage = () => {
 		page: currentPage,
 		limit: LIMIT,
 		search: debouncedSearch || undefined,
+		dateFrom,
+		dateTo,
+		hasActiveDeal,
 	})
 
 	const clients = data?.data ?? []
@@ -53,6 +61,21 @@ export const ClientsPage = () => {
 
 	const handleClearSearch = () => {
 		setSearchInput('')
+		setCurrentPage(1)
+	}
+
+	const handleHasActiveDealChange = (value: string | undefined) => {
+		setHasActiveDeal(value)
+		setCurrentPage(1)
+	}
+
+	const handleDateFromChange = (value: string | undefined) => {
+		setDateFrom(value)
+		setCurrentPage(1)
+	}
+
+	const handleDateToChange = (value: string | undefined) => {
+		setDateTo(value)
 		setCurrentPage(1)
 	}
 
@@ -79,7 +102,16 @@ export const ClientsPage = () => {
 				placeholder='Поиск по ФИО или телефону'
 			/>
 
-			<div className='mt-4 w-full flex items-end justify-between'>
+			<ClientsFilters
+				hasActiveDeal={hasActiveDeal}
+				dateFrom={dateFrom}
+				dateTo={dateTo}
+				onHasActiveDealChange={handleHasActiveDealChange}
+				onDateFromChange={handleDateFromChange}
+				onDateToChange={handleDateToChange}
+			/>
+
+			<div className='mb-2 w-full flex items-end justify-between'>
 				{isEmployee && (
 					<Button
 						className='text-white text-sm'
@@ -96,7 +128,7 @@ export const ClientsPage = () => {
 				/>
 			</div>
 
-			<Card padding='none' isClean={isMobile} className='mt-4'>
+			<Card padding='none' isClean={isMobile}>
 				<ClientsTable
 					className='hidden md:table'
 					clients={clients}

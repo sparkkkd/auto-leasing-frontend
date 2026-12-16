@@ -114,7 +114,7 @@ export const DocumentsPage = () => {
 				/>
 			</div>
 
-			<Card padding='none' className='mt-4' isClean={isMobile}>
+			<Card padding='none' className='mt-2' isClean={isMobile}>
 				<DocumentsTable
 					className='hidden md:table'
 					documents={documents}
