@@ -130,6 +130,10 @@ export const useUpdateDeal = () => {
 			queryClient.invalidateQueries({ queryKey: queryKeys.deals.lists() })
 			queryClient.invalidateQueries({ queryKey: queryKeys.deals.detail(id) })
 			queryClient.invalidateQueries({ queryKey: queryKeys.cars.lists() })
+			queryClient.invalidateQueries({ queryKey: queryKeys.overduePayments.all })
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.investorOverduePayments.all,
+			})
 			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
 	})

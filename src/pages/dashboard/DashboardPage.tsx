@@ -9,6 +9,7 @@ import {
 	StatsGrid,
 	WelcomeBanner,
 } from '@/features/dashboard'
+import { OverdueInvestorWidget } from '@/features/dashboard/OverdueInvestorWidget'
 
 interface DashboardProps {
 	className?: string
@@ -31,6 +32,7 @@ export const DashboardPage = ({ className }: DashboardProps) => {
 				<div className='flex flex-col gap-y-4 w-full'>
 					<RecentDeals />
 					<OverdueWidget onClick={navigate} />
+					<OverdueInvestorWidget onClick={navigate} />
 				</div>
 				<div className='w-full flex flex-col gap-y-4'>
 					<InsuranceExpiryWidget onClick={navigate} />

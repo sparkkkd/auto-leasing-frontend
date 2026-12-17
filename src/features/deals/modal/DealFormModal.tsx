@@ -559,9 +559,6 @@ export const DealFormModal = ({
 									/>
 								)}
 							/>
-							{/* <p className='text-xs text-muted mt-1'>
-								Если не указано, будет использоваться дата начала сделки
-							</p> */}
 						</FormField>
 					</div>
 				</div>
