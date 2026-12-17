@@ -32,6 +32,8 @@ export const useThemeStore = create<ThemeState>()(
 					meta.setAttribute('content', theme === 'dark' ? '#1C1C1C' : '#FFFFFF')
 				}
 
+				localStorage.setItem('theme', theme)
+
 				set({ theme })
 			},
 
