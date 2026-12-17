@@ -126,8 +126,13 @@ const OverdueWidgetItem = ({
 					{config.label}
 				</Badge>
 			</div>
-			<div className='text-sm font-medium'>
-				{formatCurrency(payment.monthlyPayment)}
+			<div className='flex items-center justify-between gap-y-2'>
+				<div className='text-sm font-medium'>
+					{formatCurrency(payment.monthlyPayment)}
+				</div>
+				<span className='text-sm text-muted'>
+					{config.desc(payment.daysUntilDue)}
+				</span>
 			</div>
 		</Card>
 	)
