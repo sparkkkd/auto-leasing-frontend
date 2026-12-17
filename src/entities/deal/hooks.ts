@@ -18,6 +18,7 @@ import {
 	getDealByIdApi,
 	getDealsActivePartiesApi,
 	getDealsApi,
+	getInvestorOverduePaymentsApi,
 	getOverduePaymentsApi,
 	updateDealApi,
 } from './api'
@@ -45,6 +46,8 @@ const formValuesToCreatePayload = (values: DealFormValues): CreateDealInput => {
 		clientTotalAmount: Number(values.clientTotalAmount),
 		investorTotalAmount: Number(values.investorTotalAmount),
 		notes: normalizeNotes(values.notes),
+		investorFirstPaymentDate:
+			formatDateForApi(values.investorFirstPaymentDate) || undefined,
 	} as CreateDealInput
 }
 
@@ -72,6 +75,8 @@ const formValuesToUpdatePayload = (values: DealFormValues): UpdateDealInput => {
 		clientTotalAmount: Number(values.clientTotalAmount),
 		investorTotalAmount: Number(values.investorTotalAmount),
 		notes: normalizeNotes(values.notes),
+		investorFirstPaymentDate:
+			formatDateForApi(values.investorFirstPaymentDate) || undefined,
 	} as UpdateDealInput
 }
 
@@ -148,6 +153,14 @@ export const useOverduePayments = () => {
 	return useQuery({
 		queryKey: queryKeys.overduePayments.all,
 		queryFn: () => getOverduePaymentsApi().then((res) => res.data),
+		refetchInterval: 10 * 60 * 1000,
+	})
+}
+
+export const useInvestorOverduePayments = () => {
+	return useQuery({
+		queryKey: queryKeys.investorOverduePayments.all,
+		queryFn: () => getInvestorOverduePaymentsApi().then((res) => res.data),
 		refetchInterval: 10 * 60 * 1000,
 	})
 }

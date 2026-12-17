@@ -66,6 +66,7 @@ export interface DealDetails extends Omit<
 	'client' | 'investor' | 'car'
 > {
 	firstPayment: string | number
+	investorFirstPaymentDate?: string
 	status: DealStatus
 	comments: string | null
 	notes: string[]
@@ -135,6 +136,7 @@ export type CreateDealInput = {
 	investorContractScanId?: string
 	comments?: string
 	notes?: string[]
+	investorFirstPaymentDate?: string
 }
 
 export type UpdateDealInput = Omit<CreateDealInput, 'clientId' | 'carId'>

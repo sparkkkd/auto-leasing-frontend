@@ -90,6 +90,7 @@ export const DealFormModal = ({
 			investorContractScanId: '',
 			comments: '',
 			notes: '',
+			investorFirstPaymentDate: '',
 		},
 	})
 
@@ -200,6 +201,9 @@ export const DealFormModal = ({
 				investorContractScanId: deal.investorContractScanId || '',
 				comments: deal.comments || '',
 				notes: (deal.notes || []).join('\n'),
+				investorFirstPaymentDate: deal.investorFirstPaymentDate
+					? formatInputDate(deal.investorFirstPaymentDate)
+					: '',
 			})
 		} else {
 			form.reset({
@@ -220,6 +224,7 @@ export const DealFormModal = ({
 				investorContractScanId: '',
 				comments: '',
 				notes: '',
+				investorFirstPaymentDate: '',
 			})
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -528,6 +533,35 @@ export const DealFormModal = ({
 								min={0}
 								step={1000}
 							/>
+						</FormField>
+
+						<FormField
+							label='Дата первого платежа инвестору'
+							error={form.formState.errors.investorFirstPaymentDate?.message}
+							hint='Если не указано, будет использоваться дата начала сделки'
+						>
+							<Controller
+								name='investorFirstPaymentDate'
+								control={form.control}
+								render={({ field }) => (
+									<DateInput
+										className='w-full'
+										inputClassName={cn(
+											formInputClass(
+												!!form.formState.errors.investorFirstPaymentDate,
+											),
+											'py-2',
+										)}
+										value={field.value || ''}
+										onChange={field.onChange}
+										onBlur={field.onBlur}
+										name={field.name}
+									/>
+								)}
+							/>
+							{/* <p className='text-xs text-muted mt-1'>
+								Если не указано, будет использоваться дата начала сделки
+							</p> */}
 						</FormField>
 					</div>
 				</div>

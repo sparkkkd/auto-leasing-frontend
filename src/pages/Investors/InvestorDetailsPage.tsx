@@ -1,16 +1,23 @@
 import { useNavigate, useParams } from 'react-router-dom'
 
-import { useInvestorById } from '@/entities/investor/hooks'
+import {
+	useInvestorById,
+	useInvestorPaymentSchedule,
+} from '@/entities/investor/hooks'
 import { useBreadcrumbs } from '@/shared/hooks'
 import { routes } from '@/shared/routes'
 
 import { Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
+import type { InvestorPaymentScheduleItem } from '@/entities/investor'
+
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
 import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
 import { InvestorDetailsDeals } from '@/features/investors/investor-details/InvestorDetailsDeals'
 import { InvestorDetailsHeader } from '@/features/investors/investor-details/InvestorDetailsHeader'
 import { InvestorDetailsInfo } from '@/features/investors/investor-details/InvestorDetailsInfo'
+import { InvestorDetailsPaymentSchedule } from '@/features/investors/investor-details/InvestorDetailsPaymentSchedule'
+import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
 import { useCan } from '@/shared/hooks/useCan'
 import { queryKeys } from '@/shared/lib/queryKeys'
 import { useQueryClient } from '@tanstack/react-query'
@@ -28,6 +35,42 @@ export const InvestorDetailsPage = () => {
 
 	const { id } = useParams<{ id: string }>()
 	const { data: investor, isLoading } = useInvestorById(id || '')
+
+	const { data: scheduleData, isLoading: isLoadingSchedule } =
+		useInvestorPaymentSchedule(id || '')
+
+	const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false)
+	const [initialPaymentValues, setInitialPaymentValues] = useState<{
+		paymentDate: string
+		amount: string
+		direction?: 'CLIENT_TO_COMPANY' | 'COMPANY_TO_INVESTOR'
+	} | null>(null)
+	const [selectedDealId, setSelectedDealId] = useState<string | null>(null)
+
+	const handlePaymentClick = (
+		payment: InvestorPaymentScheduleItem,
+		dealId: string,
+	) => {
+		if (!payment.paymentId && payment.status !== 'paid' && isEmployee) {
+			setSelectedDealId(dealId)
+			setInitialPaymentValues({
+				paymentDate: payment.dueDate,
+				amount: payment.amount?.toString() || '',
+				direction: 'COMPANY_TO_INVESTOR',
+			})
+			setIsPaymentModalOpen(true)
+		} else if (payment.paymentId && payment.status === 'paid') {
+			navigate(routes.payments.details(payment.paymentId))
+		}
+	}
+
+	const handlePaymentSuccess = () => {
+		if (id) {
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.investors.paymentSchedule(id),
+			})
+		}
+	}
 
 	useBreadcrumbs([
 		'Рабочее пространство',
@@ -73,6 +116,28 @@ export const InvestorDetailsPage = () => {
 
 			{investor.deals.length > 0 && (
 				<InvestorDetailsDeals deals={investor.deals} />
+			)}
+
+			{scheduleData && scheduleData.schedules.length > 0 && (
+				<InvestorDetailsPaymentSchedule
+					schedules={scheduleData.schedules}
+					isLoading={isLoadingSchedule}
+					onPaymentClick={handlePaymentClick}
+				/>
+			)}
+
+			{isEmployee && (
+				<PaymentFormModal
+					isOpen={isPaymentModalOpen && !!selectedDealId}
+					onClose={() => {
+						setIsPaymentModalOpen(false)
+						setInitialPaymentValues(null)
+						setSelectedDealId(null)
+					}}
+					dealId={selectedDealId}
+					initialValues={initialPaymentValues}
+					onSuccess={handlePaymentSuccess}
+				/>
 			)}
 
 			{isEmployee && (

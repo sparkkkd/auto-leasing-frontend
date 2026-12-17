@@ -73,6 +73,11 @@ export const dealFormSchema = z
 			.optional()
 			.or(z.literal('')),
 		notes: z.string().optional().or(z.literal('')),
+		investorFirstPaymentDate: z
+			.string()
+			.optional()
+			.or(z.literal(''))
+			.refine((val) => !val || !isNaN(Date.parse(val)), 'Некорректная дата'),
 	})
 	.superRefine((data, ctx) => {
 		if (data.startDate && data.endDate) {

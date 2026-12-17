@@ -26,6 +26,8 @@ export const queryKeys = {
 			[...queryKeys.investors.lists(), params] as const,
 		details: () => [...queryKeys.investors.all, 'detail'] as const,
 		detail: (id: string) => [...queryKeys.investors.details(), id] as const,
+		paymentSchedule: (id: string) =>
+			[...queryKeys.investors.all, 'payment-schedule', id] as const,
 	},
 	cars: {
 		all: ['cars'] as const,
@@ -88,5 +90,9 @@ export const queryKeys = {
 	},
 	overduePayments: {
 		all: ['overdue-payments'] as const,
+	},
+
+	investorOverduePayments: {
+		all: ['overdue-investor-payments'] as const,
 	},
 } as const

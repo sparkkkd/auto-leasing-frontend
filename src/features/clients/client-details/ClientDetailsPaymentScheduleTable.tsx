@@ -25,12 +25,12 @@ export const ClientDetailsPaymentScheduleTable = ({
 		<table className={cn('w-full text-sm rounded-2xl', className)}>
 			<thead>
 				<tr className='bg-wash rounded-2xl'>
-					<th className='text-left py-2 px-3 font-medium text-muted'>Месяц</th>
-					<th className='text-left py-2 px-3 font-medium text-muted'>
+					<th className='text-left py-3 px-4 font-medium text-muted'>Месяц</th>
+					<th className='text-left py-3 px-4 font-medium text-muted'>
 						Дата платежа
 					</th>
-					<th className='text-left py-2 px-3 font-medium text-muted'>Сумма</th>
-					<th className='text-left py-2 px-3 font-medium text-muted'>Статус</th>
+					<th className='text-left py-3 px-4 font-medium text-muted'>Сумма</th>
+					<th className='text-left py-3 px-4 font-medium text-muted'>Статус</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -63,14 +63,14 @@ const ScheduleRow = ({
 			className='border-b border-edge/50 last:border-b-0 cursor-pointer transition-colors duration-200 hover:bg-wash/50'
 			onClick={() => onPaymentClick?.(payment)}
 		>
-			<td className='py-2 px-3'>{payment.month - 1}</td>
-			<td className='py-2 px-3'>{formatDate(payment.dueDate)}</td>
-			<td className='py-2 px-3'>
+			<td className='py-3 px-4'>{payment.month - 1}</td>
+			<td className='py-3 px-4'>{formatDate(payment.dueDate)}</td>
+			<td className='py-3 px-4'>
 				{payment.amount
 					? formatCurrency(payment.amount)
 					: formatCurrency(monthlyPayment)}
 			</td>
-			<td className='py-2 px-3'>
+			<td className='py-3 px-4'>
 				<Badge variant={PAYMENTS_STATUS_MAP[payment.status].variant}>
 					{PAYMENTS_STATUS_MAP[payment.status].label}
 				</Badge>

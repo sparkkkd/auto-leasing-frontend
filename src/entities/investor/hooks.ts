@@ -15,6 +15,7 @@ import {
 	createInvestorApi,
 	deleteInvestorApi,
 	getInvestorByIdApi,
+	getInvestorPaymentScheduleApi,
 	getInvestorsApi,
 	updateInvestorApi,
 } from './api'
@@ -93,5 +94,13 @@ export const useDeleteInvestor = () => {
 			queryClient.invalidateQueries({ queryKey: queryKeys.investors.lists() })
 			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
+	})
+}
+
+export const useInvestorPaymentSchedule = (id: string) => {
+	return useQuery({
+		queryKey: queryKeys.investors.paymentSchedule(id),
+		queryFn: () => getInvestorPaymentScheduleApi(id).then((res) => res.data),
+		enabled: !!id,
 	})
 }

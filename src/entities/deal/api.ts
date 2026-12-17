@@ -1,6 +1,7 @@
 import api from '@/shared/api/axios'
 
 import type { PaginatedResponse } from '@/shared/types'
+import type { OverdueInvestorPayment } from '../investor'
 import type {
 	CreateDealInput,
 	DealDetails,
@@ -30,3 +31,6 @@ export const deleteDealApi = (id: string) => api.delete(`/deals/${id}`)
 
 export const getOverduePaymentsApi = () =>
 	api.get<OverduePayment[]>('/deals/overdue')
+
+export const getInvestorOverduePaymentsApi = () =>
+	api.get<OverdueInvestorPayment[]>('/deals/overdue-investor-payments')

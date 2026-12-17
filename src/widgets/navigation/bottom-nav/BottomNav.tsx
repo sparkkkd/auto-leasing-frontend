@@ -13,7 +13,6 @@ export const BottomNav = ({ className }: BottomNavProps) => {
 		<nav
 			className={cn(
 				'fixed bottom-[10px] left-[8px] right-[8px] z-40 lg:hidden',
-				// 'pb-[env(safe-area-inset-bottom)]',
 				className,
 			)}
 		>

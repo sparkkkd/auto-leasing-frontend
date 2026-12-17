@@ -1,6 +1,8 @@
 import { Toaster } from 'react-hot-toast'
 import { Navigate, Route, Routes } from 'react-router-dom'
 
+import { ScrollToTop } from '@/shared/components/ScrollToTop'
+import { useTheme } from '@/shared/hooks/useTheme'
 import { routes } from '@/shared/routes'
 
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute'
@@ -13,8 +15,6 @@ import { CarsPage } from '@/pages/Cars/CarsPage'
 import { ClientDetailsPage } from '@/pages/Clients/ClientDetailsPage'
 import { ClientsPage } from '@/pages/Clients/ClientsPage'
 import { DashboardPage } from '@/pages/Dashboard/DashboardPage'
-import { DealDetailsPage } from '@/pages/Deals/DealDetailsPage'
-import { DealsPage } from '@/pages/Deals/DealsPage'
 import { DocumentDetailsPage } from '@/pages/Documents/DocumentDetailsPage'
 import { DocumentsPage } from '@/pages/Documents/DocumentsPage'
 import { EmployeesPage } from '@/pages/Employees/EmployeesPage'
@@ -27,8 +27,8 @@ import { NotFound } from '@/pages/NotFound/NotFound'
 import { OverduePage } from '@/pages/Overdue/OverduePage'
 import { PaymentDetailsPage } from '@/pages/Payments/PaymentDetailsPage'
 import { PaymentsPage } from '@/pages/Payments/PaymentsPage'
-import { ScrollToTop } from '@/shared/components/ScrollToTop'
-import { useTheme } from '@/shared/hooks/useTheme'
+import { DealDetailsPage } from './pages/Deals/DealDetailsPage'
+import { DealsPage } from './pages/Deals/DealsPage'
 
 function App() {
 	const { theme } = useTheme()

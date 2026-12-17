@@ -46,6 +46,48 @@ export type CreateInvestorInput = Omit<
 
 export type UpdateInvestorInput = Partial<CreateInvestorInput>
 
+export interface InvestorPaymentScheduleItem {
+	id: string
+	month: number
+	dueDate: string
+	status: 'paid' | 'pending' | 'overdue'
+	paymentId?: string
+	paidAt?: string
+	amount: number
+}
+
+export interface InvestorDealPaymentSchedule {
+	dealId: string
+	dealStatus: DealStatus
+	dealContractNumber: string
+	investorName: string
+	monthlyPayment: number
+	term: number
+	startDate: string
+	endDate: string
+	payments: InvestorPaymentScheduleItem[]
+}
+
+export interface InvestorPaymentSchedules {
+	investorId: string
+	investorName: string
+	schedules: InvestorDealPaymentSchedule[]
+}
+
+export interface OverdueInvestorPayment {
+	dealId: string
+	dealContractNumber: string
+	investorId: string
+	investorName: string
+	investorContactPerson?: string
+	investorPhone?: string
+	nextPaymentDate: string
+	monthlyPayment: number
+	status: 'warning' | 'critical' | 'overdue'
+	daysUntilDue: number
+	currentMonth: number
+}
+
 export interface InvestorQueryParams {
 	page?: number
 	limit?: number

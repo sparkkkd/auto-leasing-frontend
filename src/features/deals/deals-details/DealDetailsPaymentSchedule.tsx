@@ -34,7 +34,7 @@ export const DealDetailsPaymentSchedule = ({
 	if (isLoading) {
 		return (
 			<Card>
-				<h2 className='text-lg font-semibold mb-4'>График платежей</h2>
+				<h2 className='text-lg font-semibold mb-4'>График платежей клиента</h2>
 				<div className='text-sm text-muted'>Загрузка...</div>
 			</Card>
 		)
@@ -43,7 +43,7 @@ export const DealDetailsPaymentSchedule = ({
 	return (
 		<Card padding='none'>
 			<div className='p-4'>
-				<h2 className='text-lg font-semibold mb-2'>График платежей</h2>
+				<h2 className='text-lg font-semibold mb-2'>График платежей клиента</h2>
 				<div className='text-xs text-muted'>
 					Ежемесячный платеж: {formatCurrency(schedule.monthlyPayment)} · Срок:{' '}
 					{schedule.term} мес. · Период: {formatDate(schedule.startDate)} —{' '}

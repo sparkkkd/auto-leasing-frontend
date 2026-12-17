@@ -51,15 +51,7 @@ export const Modal = ({
 	return createPortal(
 		<AnimatePresence>
 			{isOpen && (
-				<div
-					className='fixed inset-0 z-50 flex items-center justify-center p-4'
-					style={
-						{
-							// paddingTop: 'calc(1rem + env(safe-area-inset-top))',
-							// paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))',
-						}
-					}
-				>
+				<div className='fixed inset-0 z-50 flex items-center justify-center p-4'>
 					<motion.div
 						className='absolute inset-0 bg-ink/60 dark:bg-black/80 backdrop-blur-sm'
 						initial={{ opacity: 0 }}

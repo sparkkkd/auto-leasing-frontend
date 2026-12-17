@@ -93,15 +93,6 @@ export interface ClientPaymentSchedules {
 	schedules: DealPaymentSchedule[]
 }
 
-export interface ClientsQueryParams {
-	search?: string
-	page?: number
-	limit?: number
-	hasActiveDeal?: string
-	dateFrom?: string
-	dateTo?: string
-}
-
 export interface PaymentScheduleItem {
 	id?: string
 	month: number
@@ -123,4 +114,13 @@ export interface OverduePayment {
 	status: OverdueStatus
 	daysUntilDue: number
 	currentMonth: number
+}
+
+export interface ClientsQueryParams {
+	search?: string
+	page?: number
+	limit?: number
+	hasActiveDeal?: string
+	dateFrom?: string
+	dateTo?: string
 }

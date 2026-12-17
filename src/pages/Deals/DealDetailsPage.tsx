@@ -12,18 +12,26 @@ import { useCan } from '@/shared/hooks/useCan'
 import { queryKeys } from '@/shared/lib/queryKeys'
 import { routes } from '@/shared/routes'
 
+import {
+	useInvestorPaymentSchedule,
+	type InvestorPaymentScheduleItem,
+} from '@/entities/investor'
+
 import { Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
-import type { PaymentDirection } from '@/entities/payment'
+
 import { DealDetailsContractScans } from '@/features/deals/deals-details/DealDetailsContractScans'
 import { DealDetailsFinance } from '@/features/deals/deals-details/DealDetailsFinance'
 import { DealDetailsHeader } from '@/features/deals/deals-details/DealDetailsHeader'
+import { DealDetailsInvestorPaymentSchedule } from '@/features/deals/deals-details/DealDetailsInvestorPaymentSchedule'
 import { DealDetailsParties } from '@/features/deals/deals-details/DealDetailsParties'
 import { DealDetailsPayments } from '@/features/deals/deals-details/DealDetailsPayments'
 import { DealDetailsPaymentSchedule } from '@/features/deals/deals-details/DealDetailsPaymentSchedule'
 import { DocumentsSection } from '@/features/documents/DocumentsSection'
 import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
 import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
+
+import type { PaymentDirection } from '@/entities/payment'
 
 export const DealDetailsPage = () => {
 	const navigate = useNavigate()
@@ -41,7 +49,14 @@ export const DealDetailsPage = () => {
 	const { data: scheduleData, isLoading: isLoadingSchedule } =
 		useClientPaymentSchedule(deal?.client.id || '')
 
+	const { data: investorScheduleData, isLoading: isLoadingInvestorSchedule } =
+		useInvestorPaymentSchedule(deal?.investor.id || '')
+
 	const dealSchedule = scheduleData?.schedules.find(
+		(s) => s.dealId === deal!.id,
+	)
+
+	const investorDealSchedule = investorScheduleData?.schedules.find(
 		(s) => s.dealId === deal!.id,
 	)
 
@@ -80,11 +95,29 @@ export const DealDetailsPage = () => {
 		}
 	}
 
+	const handleInvestorPaymentClick = (payment: InvestorPaymentScheduleItem) => {
+		if (!payment.paymentId && payment.status !== 'paid' && isEmployee) {
+			setInitialPaymentValues({
+				paymentDate: payment.dueDate,
+				amount:
+					payment.amount?.toString() ||
+					investorDealSchedule?.monthlyPayment.toString() ||
+					'',
+				direction: 'COMPANY_TO_INVESTOR',
+			})
+			setIsPaymentModalOpen(true)
+		} else if (payment.paymentId && payment.status === 'paid') {
+			navigate(routes.payments.details(payment.paymentId))
+		}
+	}
+
 	const handleAddInvestorOrClientPayment = (direction: PaymentDirection) => {
 		setInitialPaymentValues({
 			direction: direction,
 			amount:
-				direction === 'CLIENT_TO_COMPANY' ? String(deal.monthlyPayment) : '',
+				direction === 'CLIENT_TO_COMPANY'
+					? String(deal.monthlyPayment)
+					: String(investorDealSchedule?.monthlyPayment || ''),
 			paymentDate: '',
 		})
 		setIsPaymentModalOpen(true)
@@ -106,6 +139,15 @@ export const DealDetailsPage = () => {
 			})
 			queryClient.invalidateQueries({
 				queryKey: queryKeys.clients.detail(deal.id),
+			})
+		}
+
+		if (deal?.investor.id) {
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.investors.paymentSchedule(deal.investor.id),
+			})
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.investors.detail(deal.investor.id),
 			})
 		}
 	}
@@ -142,6 +184,14 @@ export const DealDetailsPage = () => {
 					schedule={dealSchedule}
 					isLoading={isLoadingSchedule}
 					onPaymentClick={handlePaymentClick}
+				/>
+			)}
+
+			{investorDealSchedule && (
+				<DealDetailsInvestorPaymentSchedule
+					schedule={investorDealSchedule}
+					isLoading={isLoadingInvestorSchedule}
+					onPaymentClick={handleInvestorPaymentClick}
 				/>
 			)}
 

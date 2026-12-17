@@ -5,6 +5,7 @@ import type {
 	CreateInvestorInput,
 	InvestorDetails,
 	InvestorListItem,
+	InvestorPaymentSchedules,
 	InvestorQueryParams,
 	UpdateInvestorInput,
 } from './types'
@@ -22,3 +23,6 @@ export const updateInvestorApi = (id: string, data: UpdateInvestorInput) =>
 	api.patch<InvestorDetails>(`/investors/${id}`, data)
 
 export const deleteInvestorApi = (id: string) => api.delete(`/investors/${id}`)
+
+export const getInvestorPaymentScheduleApi = (id: string) =>
+	api.get<InvestorPaymentSchedules>(`/investors/${id}/payments/schedule`)
