@@ -152,12 +152,33 @@ export const DealDetailsPage = () => {
 		}
 	}
 
+	const handleDealUpdateSuccess = () => {
+		if (deal.client.id) {
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.clients.paymentSchedule(deal.client.id),
+			})
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.clients.detail(deal.client.id),
+			})
+		}
+
+		if (deal.investor.id) {
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.investors.paymentSchedule(deal.investor.id),
+			})
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.investors.detail(deal.investor.id),
+			})
+		}
+	}
+
 	return (
 		<div className='space-y-6'>
 			<BackButton onClick={() => navigate(routes.deals.list)} />
 			<DealDetailsHeader
 				deal={deal}
 				navigate={() => navigate(routes.deals.list)}
+				onDealUpdateSuccess={handleDealUpdateSuccess}
 			/>
 			<DealDetailsFinance deal={deal} />
 			<DealDetailsParties deal={deal} />

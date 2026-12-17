@@ -24,12 +24,14 @@ interface DealFormModalProps {
 	isOpen: boolean
 	onClose: () => void
 	deal?: DealDetails | null
+	onSuccess?: () => void
 }
 
 export const DealFormModal = ({
 	isOpen,
 	onClose,
 	deal,
+	onSuccess,
 }: DealFormModalProps) => {
 	const isEdit = !!deal
 	const title = isEdit ? 'Редактировать сделку' : 'Новая сделка'
@@ -250,6 +252,7 @@ export const DealFormModal = ({
 
 		promise
 			.then(() => {
+				onSuccess?.()
 				onClose()
 			})
 			.catch(() => {})

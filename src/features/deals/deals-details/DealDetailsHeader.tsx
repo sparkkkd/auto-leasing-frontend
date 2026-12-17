@@ -15,11 +15,13 @@ import type { DealDetails } from '@/entities/deal/types'
 interface DealDetailsHeaderProps {
 	deal: DealDetails
 	navigate: () => void
+	onDealUpdateSuccess?: () => void
 }
 
 export const DealDetailsHeader = ({
 	deal,
 	navigate,
+	onDealUpdateSuccess,
 }: DealDetailsHeaderProps) => {
 	const [isEditOpen, setIsEditOpen] = useState(false)
 
@@ -87,6 +89,7 @@ export const DealDetailsHeader = ({
 					isOpen={isEditOpen}
 					onClose={() => setIsEditOpen(false)}
 					deal={deal}
+					onSuccess={onDealUpdateSuccess}
 				/>
 			)}
 
