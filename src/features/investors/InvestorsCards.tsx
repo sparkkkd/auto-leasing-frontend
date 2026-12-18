@@ -1,6 +1,6 @@
 import { INVESTOR_TYPE_MAP } from '@/entities/investor'
 import { routes } from '@/shared/routes'
-import { cn, formatPhone } from '@/shared/utils'
+import { cn, formatFullName, formatPhone } from '@/shared/utils'
 
 import { Badge, Card } from '@/components/ui'
 import { InvestorCardSkeleton } from './skeleton/InvestorCardSkeleton'
@@ -66,8 +66,14 @@ const InvestorCard = ({ investor, isFetching, onClick }: InvestorCardProps) => {
 		>
 			<div className='flex items-start justify-between gap-x-3'>
 				<div className='min-w-0'>
-					<div className='flex items-center gap-x-2 text-base font-semibold truncate'>
-						{investor.name}
+					<div className='flex gap-x-2 text-base font-semibold truncate'>
+						<div className='flex flex-wrap'>
+							{formatFullName(
+								investor.lastName,
+								investor.firstName,
+								investor.middleName,
+							)}
+						</div>
 						<Badge
 							variant={INVESTOR_TYPE_MAP[investor.type].variant}
 							className='text-[10px] translate-y-[1.7px]'
@@ -82,9 +88,11 @@ const InvestorCard = ({ investor, isFetching, onClick }: InvestorCardProps) => {
 								{formatPhone(investor.phone)}
 							</span>
 						)}
-						<span className='text-sm text-muted truncate'>
-							{investor.contactPerson}
-						</span>
+						{investor.contactPerson && (
+							<span className='text-sm text-muted truncate'>
+								{investor.contactPerson}
+							</span>
+						)}
 					</div>
 				</div>
 				<svg
@@ -105,7 +113,7 @@ const InvestorCard = ({ investor, isFetching, onClick }: InvestorCardProps) => {
 			</div>
 			<div className='mt-3 pt-3 border-t border-edge/50 flex items-center gap-x-2'>
 				<Badge variant='default' className='text-[11px]'>
-					Сделки: {investor._count.deals}
+					Сделки: {investor._count.dealInvestors}
 				</Badge>
 			</div>
 		</Card>

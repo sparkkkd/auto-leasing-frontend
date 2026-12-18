@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useMemo } from 'react'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
 import { useDeals } from '@/entities/deal/hooks'
@@ -29,6 +29,7 @@ interface PaymentFormModalProps {
 		paymentDate: string
 		amount: string
 		direction?: PaymentDirection
+		investorId?: string
 	} | null
 	onSuccess?: () => void
 }
@@ -69,10 +70,31 @@ export const PaymentFormModal = ({
 			amount: '',
 			paymentDate: '',
 			dealId: '',
+			investorId: '',
 			comments: '',
 			notes: '',
 		},
 	})
+
+	const watchedDirection = useWatch({
+		control: form.control,
+		name: 'direction',
+	})
+	const watchedDealId = useWatch({ control: form.control, name: 'dealId' })
+
+	const selectedDeal = useMemo(() => {
+		return dealsData?.data?.find((d) => d.id === watchedDealId)
+	}, [dealsData, watchedDealId])
+
+	const investorOptions = useMemo(() => {
+		if (!selectedDeal?.dealInvestors) return []
+		return selectedDeal.dealInvestors.map((di) => ({
+			value: di.investor.id,
+			label: `${di.investor.lastName} ${di.investor.firstName}`,
+		}))
+	}, [selectedDeal])
+
+	const showInvestorSelect = watchedDirection === 'COMPANY_TO_INVESTOR'
 
 	useEffect(() => {
 		if (!isOpen) return
@@ -83,6 +105,7 @@ export const PaymentFormModal = ({
 				amount: String(payment.amount),
 				paymentDate: formatInputDate(payment.paymentDate),
 				dealId: payment.deal.id,
+				investorId: payment.investorId || '',
 				comments: payment.comments || '',
 				notes: (payment.notes || []).join('\n'),
 			})
@@ -92,6 +115,7 @@ export const PaymentFormModal = ({
 				amount: initialValues.amount,
 				paymentDate: formatInputDate(initialValues.paymentDate),
 				dealId: dealId,
+				investorId: initialValues.investorId || '',
 				comments: '',
 				notes: '',
 			})
@@ -101,19 +125,34 @@ export const PaymentFormModal = ({
 				amount: '',
 				paymentDate: '',
 				dealId: '',
+				investorId: '',
 				comments: '',
 				notes: '',
 			})
 		}
 	}, [isOpen, payment, dealId, initialValues, form])
 
+	useEffect(() => {
+		if (watchedDirection === 'CLIENT_TO_COMPANY') {
+			form.setValue('investorId', '')
+		}
+	}, [watchedDirection, form])
+
 	const isSubmitting = createMutation.isPending || updateMutation.isPending
 
 	const onSubmit = async (values: PaymentFormValues) => {
+		const payload = {
+			...values,
+			investorId:
+				values.direction === 'COMPANY_TO_INVESTOR'
+					? values.investorId
+					: undefined,
+		}
+
 		const promise =
 			isEdit && payment
-				? updateMutation.mutateAsync({ id: payment.id, values })
-				: createMutation.mutateAsync(values)
+				? updateMutation.mutateAsync({ id: payment.id, values: payload })
+				: createMutation.mutateAsync(payload)
 
 		toast.promise(
 			promise,
@@ -234,6 +273,35 @@ export const PaymentFormModal = ({
 						/>
 					</FormField>
 				</div>
+
+				{showInvestorSelect && (
+					<FormField
+						label='Инвестор'
+						required
+						error={form.formState.errors.investorId?.message}
+					>
+						<Controller
+							name='investorId'
+							control={form.control}
+							render={({ field }) => (
+								<Select
+									options={investorOptions}
+									value={field.value}
+									onChange={field.onChange}
+									isError={!!form.formState.errors.investorId?.message}
+									placeholder='Выберите инвестора...'
+									isClearable={false}
+									isSearchable
+									isMobile={isMobile}
+									isDisabled={!watchedDealId || !!initialValues?.investorId}
+								/>
+							)}
+						/>
+						{!watchedDealId && (
+							<p className='text-xs text-muted mt-1'>Сначала выберите сделку</p>
+						)}
+					</FormField>
+				)}
 
 				<FormField
 					label='Комментарий'

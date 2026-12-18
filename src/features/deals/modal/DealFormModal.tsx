@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useMemo, useRef } from 'react'
-import { Controller, useForm, useWatch } from 'react-hook-form'
+import { Controller, useFieldArray, useForm, useWatch } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
 import { useCars } from '@/entities/car/hooks'
@@ -13,12 +13,18 @@ import { dealFormSchema, type DealFormValues } from '@/entities/deal/schemas'
 import { useInvestors } from '@/entities/investor/hooks'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useMediaQuery } from '@/shared/hooks'
-import { cn, formatInputDate, formInputClass } from '@/shared/utils'
+import {
+	cn,
+	formatFullName,
+	formatInputDate,
+	formInputClass,
+} from '@/shared/utils'
 
 import { Button, DateInput, FormField, Modal } from '@/components/ui'
 import { Select } from '@/components/ui/Select'
 
 import type { DealDetails } from '@/entities/deal/types'
+import { DeleteIcon, PlusIcon } from '@/shared/icons'
 
 interface DealFormModalProps {
 	isOpen: boolean
@@ -58,7 +64,7 @@ export const DealFormModal = ({
 		() =>
 			(investorsData?.data ?? []).map((i) => ({
 				value: i.id,
-				label: i.name,
+				label: formatFullName(i.lastName, i.firstName, i.middleName),
 			})),
 		[investorsData],
 	)
@@ -83,17 +89,20 @@ export const DealFormModal = ({
 			monthlyPayment: '',
 			finalCarPrice: '',
 			clientTotalAmount: '',
-			investorTotalAmount: '',
 			status: 'DRAFT',
 			clientId: '',
-			investorId: '',
 			carId: '',
 			contractScanId: '',
 			investorContractScanId: '',
 			comments: '',
 			notes: '',
-			investorFirstPaymentDate: '',
+			investors: [],
 		},
+	})
+
+	const { fields, append, remove } = useFieldArray({
+		control: form.control,
+		name: 'investors',
 	})
 
 	const isUpdatingEndDate = useRef(false)
@@ -194,18 +203,20 @@ export const DealFormModal = ({
 				monthlyPayment: String(deal.monthlyPayment),
 				finalCarPrice: String(deal.finalCarPrice),
 				clientTotalAmount: String(deal.clientTotalAmount),
-				investorTotalAmount: String(deal.investorTotalAmount),
 				status: deal.status || 'DRAFT',
 				clientId: deal.client.id,
-				investorId: deal.investor.id,
 				carId: deal.car.id,
 				contractScanId: deal.contractScanId || '',
 				investorContractScanId: deal.investorContractScanId || '',
 				comments: deal.comments || '',
 				notes: (deal.notes || []).join('\n'),
-				investorFirstPaymentDate: deal.investorFirstPaymentDate
-					? formatInputDate(deal.investorFirstPaymentDate)
-					: '',
+				investors: deal.dealInvestors.map((di) => ({
+					investorId: di.investor.id,
+					investorTotalAmount: String(di.investorTotalAmount),
+					investorFirstPaymentDate: di.investorFirstPaymentDate
+						? formatInputDate(di.investorFirstPaymentDate)
+						: '',
+				})),
 			})
 		} else {
 			form.reset({
@@ -217,16 +228,14 @@ export const DealFormModal = ({
 				monthlyPayment: '',
 				finalCarPrice: '',
 				clientTotalAmount: '',
-				investorTotalAmount: '',
 				status: 'DRAFT',
 				clientId: '',
-				investorId: '',
 				carId: '',
 				contractScanId: '',
 				investorContractScanId: '',
 				comments: '',
 				notes: '',
-				investorFirstPaymentDate: '',
+				investors: [],
 			})
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -265,6 +274,7 @@ export const DealFormModal = ({
 				noValidate
 				className='space-y-6'
 			>
+				{/* Блок 1: Основная информация */}
 				<div>
 					<h3 className='text-sm font-semibold mb-3'>Основная информация</h3>
 					<div className='grid grid-cols-1 sm:grid-cols-3 gap-4'>
@@ -322,9 +332,7 @@ export const DealFormModal = ({
 									<DateInput
 										className='w-full'
 										inputClassName={cn(
-											formInputClass(
-												!!form.formState.errors.startDate?.message,
-											),
+											formInputClass(!!form.formState.errors.endDate?.message),
 											'py-2',
 										)}
 										value={field.value}
@@ -376,9 +384,10 @@ export const DealFormModal = ({
 					</div>
 				</div>
 
+				{/* Блок 2: Связи (Клиент и Машина) */}
 				<div className='pt-4 border-t border-edge'>
 					<h3 className='font-semibold mb-3'>Связи</h3>
-					<div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
+					<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
 						<FormField
 							label='Клиент'
 							required
@@ -394,29 +403,6 @@ export const DealFormModal = ({
 										onChange={field.onChange}
 										isError={!!form.formState.errors.clientId?.message}
 										placeholder='Выберите клиента...'
-										isClearable
-										isSearchable
-										isMobile={isMobile}
-									/>
-								)}
-							/>
-						</FormField>
-
-						<FormField
-							label='Инвестор'
-							required
-							error={form.formState.errors.investorId?.message}
-						>
-							<Controller
-								name='investorId'
-								control={form.control}
-								render={({ field }) => (
-									<Select
-										options={investorsOptions}
-										value={field.value}
-										onChange={field.onChange}
-										isError={!!form.formState.errors.investorId?.message}
-										placeholder='Выберите инвестора...'
 										isClearable
 										isSearchable
 										isMobile={isMobile}
@@ -450,8 +436,153 @@ export const DealFormModal = ({
 					</div>
 				</div>
 
+				{/* Блок 3: Инвесторы (Динамический массив) */}
 				<div className='pt-4 border-t border-edge'>
-					<h3 className='text-sm font-semibold mb-3'>Финансы</h3>
+					<div className='flex items-center justify-between mb-3'>
+						<h3 className='text-sm font-semibold'>Инвесторы в сделке</h3>
+						<Button
+							type='button'
+							variant='outline'
+							size='sm'
+							onClick={() =>
+								append({
+									investorId: '',
+									investorTotalAmount: '',
+									investorFirstPaymentDate: '',
+								})
+							}
+							className='flex items-center gap-1'
+						>
+							<PlusIcon className='w-4 h-4' />
+						</Button>
+					</div>
+
+					{form.formState.errors.investors?.message && (
+						<p className='text-sm text-red-500 mb-2'>
+							{form.formState.errors.investors.message}
+						</p>
+					)}
+
+					<div className='space-y-3'>
+						{fields.map((field, index) => (
+							<div
+								key={field.id}
+								className='grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 border border-edge rounded-lg bg-wash/30 relative group'
+							>
+								{/* Выбор инвестора */}
+								<div className='md:col-span-4'>
+									<FormField
+										label='Инвестор'
+										required
+										error={
+											form.formState.errors.investors?.[index]?.investorId
+												?.message
+										}
+									>
+										<Controller
+											name={`investors.${index}.investorId`}
+											control={form.control}
+											render={({ field }) => (
+												<Select
+													options={investorsOptions}
+													value={field.value}
+													onChange={field.onChange}
+													isError={
+														!!form.formState.errors.investors?.[index]
+															?.investorId?.message
+													}
+													placeholder='Выберите...'
+													isClearable
+													isSearchable
+													isMobile={isMobile}
+												/>
+											)}
+										/>
+									</FormField>
+								</div>
+
+								{/* Сумма инвестора */}
+								<div className='md:col-span-3'>
+									<FormField
+										label='Сумма'
+										required
+										error={
+											form.formState.errors.investors?.[index]
+												?.investorTotalAmount?.message
+										}
+									>
+										<input
+											type='number'
+											{...form.register(
+												`investors.${index}.investorTotalAmount`,
+											)}
+											className={formInputClass(
+												!!form.formState.errors.investors?.[index]
+													?.investorTotalAmount?.message,
+											)}
+											placeholder='0'
+											min={0}
+											step={1000}
+										/>
+									</FormField>
+								</div>
+
+								<div className='md:col-span-4'>
+									<FormField
+										label='Дата первого платежа'
+										// hint='По умолчанию = дата начала'
+										error={
+											form.formState.errors.investors?.[index]
+												?.investorFirstPaymentDate?.message
+										}
+									>
+										<Controller
+											name={`investors.${index}.investorFirstPaymentDate`}
+											control={form.control}
+											render={({ field }) => (
+												<DateInput
+													className='w-full'
+													inputClassName={cn(
+														formInputClass(
+															!!form.formState.errors.investors?.[index]
+																?.investorFirstPaymentDate?.message,
+														),
+														'py-2',
+													)}
+													value={field.value || ''}
+													onChange={field.onChange}
+													onBlur={field.onBlur}
+													name={field.name}
+												/>
+											)}
+										/>
+									</FormField>
+								</div>
+
+								{/* Кнопка удаления */}
+								<div className='md:col-span-1 flex items-center justify-center pb-2'>
+									<Button
+										type='button'
+										variant='ghost'
+										size='sm'
+										className='text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-300'
+										onClick={() => remove(index)}
+										disabled={fields.length === 1}
+										title='Удалить инвестора'
+									>
+										<DeleteIcon className='w-4.5 h-4.5' />
+									</Button>
+								</div>
+							</div>
+						))}
+					</div>
+				</div>
+
+				{/* Блок 4: Финансы (только клиентские, инвесторские перенесены выше) */}
+				<div className='pt-4 border-t border-edge'>
+					<h3 className='text-sm font-semibold mb-3'>
+						Финансы (Клиентская часть)
+					</h3>
 					<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 						<FormField
 							label='Первый взнос'
@@ -520,52 +651,10 @@ export const DealFormModal = ({
 								placeholder='Рассчитывается автоматически'
 							/>
 						</FormField>
-
-						<FormField
-							label='Итоговая сумма инвестора'
-							required
-							error={form.formState.errors.investorTotalAmount?.message}
-						>
-							<input
-								type='number'
-								{...form.register('investorTotalAmount')}
-								className={formInputClass(
-									!!form.formState.errors.investorTotalAmount,
-								)}
-								placeholder='2900000'
-								min={0}
-								step={1000}
-							/>
-						</FormField>
-
-						<FormField
-							label='Дата первого платежа инвестору'
-							error={form.formState.errors.investorFirstPaymentDate?.message}
-							hint='Если не указано, будет использоваться дата начала сделки'
-						>
-							<Controller
-								name='investorFirstPaymentDate'
-								control={form.control}
-								render={({ field }) => (
-									<DateInput
-										className='w-full'
-										inputClassName={cn(
-											formInputClass(
-												!!form.formState.errors.investorFirstPaymentDate,
-											),
-											'py-2',
-										)}
-										value={field.value || ''}
-										onChange={field.onChange}
-										onBlur={field.onBlur}
-										name={field.name}
-									/>
-								)}
-							/>
-						</FormField>
 					</div>
 				</div>
 
+				{/* Блок 5: Дополнительно */}
 				<div className='pt-4 border-t border-edge'>
 					<FormField
 						label='Комментарий'
@@ -599,6 +688,7 @@ export const DealFormModal = ({
 					</FormField>
 				</div>
 
+				{/* Кнопки действий */}
 				<div className='flex items-center justify-end gap-2 pt-4 border-t border-edge'>
 					<Button
 						className='text-sm'

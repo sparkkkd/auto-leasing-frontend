@@ -4,7 +4,7 @@ import { Card } from '@/components/ui'
 import { INVESTOR_TYPE_MAP } from '@/entities/investor'
 import type { PaymentDetails } from '@/entities/payment/types'
 import { routes } from '@/shared/routes'
-import { formatCurrency, formatPhone } from '@/shared/utils'
+import { formatCurrency, formatFullName, formatPhone } from '@/shared/utils'
 
 interface PaymentDetailsDealProps {
 	payment: PaymentDetails
@@ -41,21 +41,6 @@ export const PaymentDetailsDeal = ({ payment }: PaymentDetailsDealProps) => {
 				</Link>
 
 				<Link
-					to={routes.investors.details(deal.investor.id)}
-					className='p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors group'
-				>
-					<div className='text-xs font-medium text-muted uppercase mb-1'>
-						Инвестор
-					</div>
-					<div className='text-sm font-semibold text-accent group-hover:underline'>
-						{deal.investor.name}
-					</div>
-					<div className='text-xs text-muted mt-1'>
-						{INVESTOR_TYPE_MAP[deal.investor.type].label}
-					</div>
-				</Link>
-
-				<Link
 					to={routes.cars.details(deal.car.id)}
 					className='p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors group'
 				>
@@ -70,6 +55,28 @@ export const PaymentDetailsDeal = ({ payment }: PaymentDetailsDealProps) => {
 						{deal.car.vin || 'Без VIN'}
 					</div>
 				</Link>
+
+				<div className='p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors group'>
+					<div className='text-xs font-medium text-muted uppercase mb-1'>
+						{deal.dealInvestors.length > 1 ? 'Инвесторы' : 'Инвестор'}
+					</div>
+					<div className='flex flex-col gap-y-1'>
+						{deal.dealInvestors.map((i) => (
+							<Link to={routes.investors.details(i.investor.id)}>
+								<div className='text-sm font-semibold text-accent hover:underline'>
+									{formatFullName(
+										i.investor.lastName,
+										i.investor.firstName,
+										i.investor.middleName,
+									)}
+								</div>
+								<div className='text-xs text-muted mt-0.5'>
+									{INVESTOR_TYPE_MAP[i.investor.type].label}
+								</div>
+							</Link>
+						))}
+					</div>
+				</div>
 			</div>
 
 			<div className='mt-4 pt-4 border-t border-edge grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm'>

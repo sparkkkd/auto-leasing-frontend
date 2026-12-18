@@ -44,10 +44,14 @@ const formValuesToCreatePayload = (values: DealFormValues): CreateDealInput => {
 		monthlyPayment: Number(values.monthlyPayment),
 		finalCarPrice: Number(values.finalCarPrice),
 		clientTotalAmount: Number(values.clientTotalAmount),
-		investorTotalAmount: Number(values.investorTotalAmount),
 		notes: normalizeNotes(values.notes),
-		investorFirstPaymentDate:
-			formatDateForApi(values.investorFirstPaymentDate) || undefined,
+		// ✅ Маппим массив инвесторов
+		investors: values.investors.map((inv) => ({
+			investorId: inv.investorId,
+			investorTotalAmount: Number(inv.investorTotalAmount),
+			investorFirstPaymentDate:
+				formatDateForApi(inv.investorFirstPaymentDate) || undefined,
+		})),
 	} as CreateDealInput
 }
 
@@ -61,7 +65,7 @@ const formValuesToUpdatePayload = (values: DealFormValues): UpdateDealInput => {
 	])
 
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const { clientId, carId, investorId, ...rest } = cleaned
+	const { clientId, carId, ...rest } = cleaned
 
 	return {
 		...rest,
@@ -73,10 +77,13 @@ const formValuesToUpdatePayload = (values: DealFormValues): UpdateDealInput => {
 		monthlyPayment: Number(values.monthlyPayment),
 		finalCarPrice: Number(values.finalCarPrice),
 		clientTotalAmount: Number(values.clientTotalAmount),
-		investorTotalAmount: Number(values.investorTotalAmount),
 		notes: normalizeNotes(values.notes),
-		investorFirstPaymentDate:
-			formatDateForApi(values.investorFirstPaymentDate) || undefined,
+		investors: values.investors.map((inv) => ({
+			investorId: inv.investorId,
+			investorTotalAmount: Number(inv.investorTotalAmount),
+			investorFirstPaymentDate:
+				formatDateForApi(inv.investorFirstPaymentDate) || undefined,
+		})),
 	} as UpdateDealInput
 }
 

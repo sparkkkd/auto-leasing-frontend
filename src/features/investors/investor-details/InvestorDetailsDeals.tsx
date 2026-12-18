@@ -17,16 +17,16 @@ export const InvestorDetailsDeals = ({ deals }: InvestorDetailsDealsProps) => {
 			<div className='space-y-3'>
 				{deals.map((deal) => (
 					<Link
-						key={deal.id}
-						to={routes.deals.details(deal.id)}
+						key={deal.deal.id}
+						to={routes.deals.details(deal.deal.id)}
 						className='block p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors'
 					>
 						<div className='flex items-center gap-2 mb-1'>
 							<span className='text-sm font-semibold text-accent hover:underline'>
-								{deal.contractNumber}
+								{deal.deal.contractNumber}
 							</span>
-							<Badge variant={DEAL_STATUS_MAP[deal.status].variant}>
-								{DEAL_STATUS_MAP[deal.status].label}
+							<Badge variant={DEAL_STATUS_MAP[deal.deal.status].variant}>
+								{DEAL_STATUS_MAP[deal.deal.status].label}
 							</Badge>
 						</div>
 					</Link>

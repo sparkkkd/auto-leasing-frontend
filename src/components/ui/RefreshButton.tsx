@@ -1,5 +1,9 @@
-import { RefreshIcon } from '@/shared/icons' // Твоя иконка
+import { motion } from 'framer-motion'
+
 import { cn } from '@/shared/utils'
+
+import { RefreshIcon } from '@/shared/icons'
+import { useState } from 'react'
 
 interface RefreshButtonProps {
 	onClick: () => void
@@ -12,9 +16,18 @@ export const RefreshButton = ({
 	isLoading,
 	className,
 }: RefreshButtonProps) => {
+	const [rotation, setRotation] = useState(0)
+
+	const handleClick = () => {
+		if (isLoading) return
+		setRotation((prev) => prev + 360)
+
+		onClick()
+	}
+
 	return (
-		<button
-			onClick={onClick}
+		<motion.button
+			onClick={handleClick}
 			disabled={isLoading}
 			className={cn(
 				'p-2 rounded-lg hover:opacity-50 transition-all duration-200 cursor-pointer',
@@ -22,8 +35,10 @@ export const RefreshButton = ({
 				className,
 			)}
 			aria-label='Обновить'
+			animate={{ rotateZ: rotation }}
+			transition={{ duration: 0.3, ease: 'easeInOut' }}
 		>
 			<RefreshIcon className={cn('w-5 h-5', isLoading && 'animate-spin')} />
-		</button>
+		</motion.button>
 	)
 }

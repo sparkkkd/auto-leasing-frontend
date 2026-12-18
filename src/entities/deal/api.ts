@@ -1,7 +1,10 @@
 import api from '@/shared/api/axios'
 
 import type { PaginatedResponse } from '@/shared/types'
-import type { OverdueInvestorPayment } from '../investor'
+import type {
+	InvestorPaymentSchedules,
+	OverdueInvestorPayment,
+} from '../investor'
 import type {
 	CreateDealInput,
 	DealDetails,
@@ -34,3 +37,6 @@ export const getOverduePaymentsApi = () =>
 
 export const getInvestorOverduePaymentsApi = () =>
 	api.get<OverdueInvestorPayment[]>('/deals/overdue-investor-payments')
+
+export const getDealInvestorSchedulesApi = (dealId: string) =>
+	api.get<InvestorPaymentSchedules[]>(`/deals/${dealId}/investor-schedules`)

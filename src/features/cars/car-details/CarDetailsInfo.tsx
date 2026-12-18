@@ -59,7 +59,7 @@ export const CarDetailsInfo = ({ car }: CarDetailsInfoProps) => {
 									key={index}
 									className='text-sm bg-wash/50 p-2 rounded border border-edge'
 								>
-									{note}
+									<span className='text-muted'>{index + 1}.</span> {note}
 								</li>
 							))}
 						</ul>

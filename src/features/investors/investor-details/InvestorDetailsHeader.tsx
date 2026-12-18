@@ -5,7 +5,7 @@ import { useDeleteInvestor } from '@/entities/investor'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useConfirmDialog } from '@/shared/hooks'
 import { useCan } from '@/shared/hooks/useCan'
-import { formatPhone } from '@/shared/utils'
+import { formatFullName, formatPhone } from '@/shared/utils'
 
 import { Button, Card, ConfirmDialog } from '@/components/ui'
 import { InvestorFormModal } from '@/features/investors/modal/InvestorFormModal'
@@ -48,7 +48,13 @@ export const InvestorDetailsHeader = ({
 		<Card className='p-4 md:p-6'>
 			<div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4'>
 				<div>
-					<h1 className='text-2xl font-bold'>{investor.name}</h1>
+					<h1 className='text-2xl font-bold'>
+						{formatFullName(
+							investor.lastName,
+							investor.firstName,
+							investor.middleName,
+						)}
+					</h1>
 					<div className='mt-2 space-y-1'>
 						{investor.phone && (
 							<div className='text-sm text-muted'>
@@ -100,7 +106,7 @@ export const InvestorDetailsHeader = ({
 					onClose={confirmDialog.close}
 					onConfirm={confirmDialog.handleConfirm}
 					title='Удалить инвестора?'
-					message={`Инвестор «${investor.name}»  будет удален. Это действие нельзя отменить.`}
+					message={`Инвестор «${formatFullName(investor.lastName, investor.firstName, investor.middleName)}»  будет удален. Это действие нельзя отменить.`}
 					confirmText='Удалить'
 					variant='danger'
 					isLoading={confirmDialog.isLoading}

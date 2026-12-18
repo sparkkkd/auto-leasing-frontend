@@ -1,5 +1,5 @@
 import { Badge, BaseSkeleton } from '@/components/ui'
-import { cn, formatPhone } from '@/shared/utils'
+import { cn, formatFullName, formatPhone } from '@/shared/utils'
 
 import { INVESTOR_TYPE_MAP } from '@/entities/investor'
 import type { InvestorListItem } from '@/entities/investor/types'
@@ -93,7 +93,13 @@ const InvestorRow = ({ investor, onClick, isFetching }: InvestorRowProps) => {
 			onClick={() => onClick(routes.investors.details(investor.id))}
 		>
 			<td className='py-3 px-4'>
-				<div className='text-sm font-medium'>{investor.name}</div>
+				<div className='text-sm font-medium'>
+					{formatFullName(
+						investor.lastName,
+						investor.firstName,
+						investor.middleName,
+					)}
+				</div>
 			</td>
 			<td className='py-3 px-4'>
 				<Badge variant={INVESTOR_TYPE_MAP[investor.type].variant}>
@@ -104,7 +110,7 @@ const InvestorRow = ({ investor, onClick, isFetching }: InvestorRowProps) => {
 				{investor.contactPerson && <div>{investor.contactPerson}</div>}
 				{investor.phone && <div>{formatPhone(investor.phone)}</div>}
 			</td>
-			<td className='py-3 px-4 text-sm'>{investor._count.deals}</td>
+			<td className='py-3 px-4 text-sm'>{investor._count.dealInvestors}</td>
 		</tr>
 	)
 }

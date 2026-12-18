@@ -8,7 +8,9 @@ import {
 import { queryKeys } from '@/shared/lib/queryKeys'
 import {
 	cleanEmptyStrings,
+	formatDateForApi,
 	normalizeNotes,
+	normalizePassport,
 	normalizePhone,
 } from '@/shared/utils'
 import {
@@ -21,12 +23,20 @@ import {
 } from './api'
 
 import type { InvestorFormValues } from '@/entities/investor/schemas'
+import { getDealInvestorSchedulesApi } from '../deal/api'
 import type { CreateInvestorInput, InvestorQueryParams } from './types'
 
 const formValuesToPayload = (
 	values: InvestorFormValues,
 ): CreateInvestorInput => {
 	const cleaned = cleanEmptyStrings(values, [
+		'middleName',
+		'birthDate',
+		'address',
+		'passportData',
+		'passportIssuer',
+		'passportIssueDate',
+		'passportCode',
 		'contactPerson',
 		'phone',
 		'email',
@@ -34,10 +44,13 @@ const formValuesToPayload = (
 		'comments',
 		'notes',
 	])
+
 	return {
 		...cleaned,
 		phone: values.phone ? normalizePhone(values.phone) : undefined,
 		notes: normalizeNotes(values.notes),
+		passportData: normalizePassport(values.passportData),
+		passportIssueDate: formatDateForApi(values.passportIssueDate),
 	} as CreateInvestorInput
 }
 
@@ -102,5 +115,13 @@ export const useInvestorPaymentSchedule = (id: string) => {
 		queryKey: queryKeys.investors.paymentSchedule(id),
 		queryFn: () => getInvestorPaymentScheduleApi(id).then((res) => res.data),
 		enabled: !!id,
+	})
+}
+
+export const useDealInvestorSchedules = (dealId: string) => {
+	return useQuery({
+		queryKey: queryKeys.deals.investorSchedules(dealId),
+		queryFn: () => getDealInvestorSchedulesApi(dealId).then((res) => res.data),
+		enabled: !!dealId,
 	})
 }

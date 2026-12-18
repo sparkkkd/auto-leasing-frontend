@@ -1,3 +1,4 @@
+// src/features/investors/modal/InvestorFormModal.tsx
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
@@ -8,9 +9,16 @@ import {
 	investorFormSchema,
 	type InvestorFormValues,
 } from '@/entities/investor/schemas'
-import { cn, formatPhoneInput, formInputClass } from '@/shared/utils'
+import {
+	cn,
+	formatDepartmentCodeInput,
+	formatInputDate,
+	formatPassportInput,
+	formatPhoneInput,
+	formInputClass,
+} from '@/shared/utils'
 
-import { Button, FormField, Modal } from '@/components/ui'
+import { Button, DateInput, FormField, Modal } from '@/components/ui'
 import { Select } from '@/components/ui/Select'
 import type { InvestorDetails } from '@/entities/investor/types'
 import { getApiErrorMessage } from '@/shared/api/api-error'
@@ -44,11 +52,19 @@ export const InvestorFormModal = ({
 	const form = useForm<InvestorFormValues>({
 		resolver: zodResolver(investorFormSchema),
 		defaultValues: {
-			name: '',
+			lastName: '',
+			firstName: '',
+			middleName: '',
 			type: 'INDIVIDUAL',
 			contactPerson: '',
 			phone: '',
 			email: '',
+			birthDate: '',
+			address: '',
+			passportData: '',
+			passportIssuer: '',
+			passportIssueDate: '',
+			passportCode: '',
 			bankDetails: '',
 			comments: '',
 			notes: '',
@@ -56,28 +72,56 @@ export const InvestorFormModal = ({
 	})
 
 	const phoneValue = useWatch({ control: form.control, name: 'phone' })
+	const passportCodeValue = useWatch({
+		control: form.control,
+		name: 'passportCode',
+	})
+	const passportDataValue = useWatch({
+		control: form.control,
+		name: 'passportData',
+	})
 
 	useEffect(() => {
 		if (!isOpen) return
 
 		if (investor) {
 			form.reset({
-				name: investor.name,
+				lastName: investor.lastName || '',
+				firstName: investor.firstName || '',
+				middleName: investor.middleName || '',
 				type: investor.type,
 				contactPerson: investor.contactPerson || '',
 				phone: investor.phone ? formatPhoneInput(investor.phone) : '',
 				email: investor.email || '',
+				birthDate: investor.birthDate
+					? formatInputDate(investor.birthDate)
+					: '',
+				address: investor.address || '',
+				passportData: formatPassportInput(investor.passportData) || '',
+				passportIssuer: investor.passportIssuer || '',
+				passportIssueDate: investor.passportIssueDate
+					? formatInputDate(investor.passportIssueDate)
+					: '',
+				passportCode: investor.passportCode || '',
 				bankDetails: investor.bankDetails || '',
 				comments: investor.comments || '',
 				notes: (investor.notes || []).join('\n'),
 			})
 		} else {
 			form.reset({
-				name: '',
+				lastName: '',
+				firstName: '',
+				middleName: '',
 				type: 'INDIVIDUAL',
 				contactPerson: '',
 				phone: '',
 				email: '',
+				birthDate: '',
+				address: '',
+				passportData: '',
+				passportIssuer: '',
+				passportIssueDate: '',
+				passportCode: '',
 				bankDetails: '',
 				comments: '',
 				notes: '',
@@ -114,20 +158,49 @@ export const InvestorFormModal = ({
 				noValidate
 				className='space-y-4'
 			>
-				<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+				{/* Блок 1: ФИО и Тип */}
+				<div className='grid grid-cols-1 sm:grid-cols-3 gap-4'>
 					<FormField
-						label='Название / ФИО'
+						label='Фамилия'
 						required
-						error={form.formState.errors.name?.message}
+						error={form.formState.errors.lastName?.message}
 					>
 						<input
 							type='text'
-							{...form.register('name')}
-							className={formInputClass(!!form.formState.errors.name)}
-							placeholder='Компания, банк или ФИО'
+							{...form.register('lastName')}
+							className={formInputClass(!!form.formState.errors.lastName)}
+							placeholder='Иванов'
 						/>
 					</FormField>
 
+					<FormField
+						label='Имя'
+						required
+						error={form.formState.errors.firstName?.message}
+					>
+						<input
+							type='text'
+							{...form.register('firstName')}
+							className={formInputClass(!!form.formState.errors.firstName)}
+							placeholder='Иван'
+						/>
+					</FormField>
+
+					<FormField
+						label='Отчество'
+						required
+						error={form.formState.errors.middleName?.message}
+					>
+						<input
+							type='text'
+							{...form.register('middleName')}
+							className={formInputClass(!!form.formState.errors.middleName)}
+							placeholder='Иванович'
+						/>
+					</FormField>
+				</div>
+
+				<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 					<FormField
 						label='Тип инвестора'
 						required
@@ -151,9 +224,7 @@ export const InvestorFormModal = ({
 							)}
 						/>
 					</FormField>
-				</div>
 
-				<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 					<FormField
 						label='Контактное лицо'
 						error={form.formState.errors.contactPerson?.message}
@@ -165,9 +236,13 @@ export const InvestorFormModal = ({
 							placeholder='Петр Петров'
 						/>
 					</FormField>
+				</div>
 
+				{/* Блок 2: Контакты и Дата рождения */}
+				<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 					<FormField
 						label='Телефон'
+						required
 						error={form.formState.errors.phone?.message}
 					>
 						<input
@@ -185,18 +260,147 @@ export const InvestorFormModal = ({
 							maxLength={18}
 						/>
 					</FormField>
+
+					<FormField label='Email' error={form.formState.errors.email?.message}>
+						<input
+							type='email'
+							{...form.register('email')}
+							className={formInputClass(!!form.formState.errors.email)}
+							placeholder='investor@example.com'
+						/>
+					</FormField>
 				</div>
 
-				<FormField label='Email' error={form.formState.errors.email?.message}>
-					<input
-						type='email'
-						{...form.register('email')}
-						className={formInputClass(!!form.formState.errors.email)}
-						placeholder='investor@example.com'
-					/>
-				</FormField>
+				{/* Блок 3: Паспортные данные */}
+				<div className='pt-2 border-t border-edge'>
+					<h3 className='text-sm font-semibold text-muted tracking-wider mb-3'>
+						Паспортные данные
+					</h3>
+					<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+						<FormField
+							label='Дата рождения'
+							error={form.formState.errors.birthDate?.message}
+						>
+							<Controller
+								control={form.control}
+								name='birthDate'
+								render={({ field }) => (
+									<DateInput
+										className='w-full'
+										inputClassName={cn(
+											formInputClass(!!form.formState.errors.birthDate),
+											'py-1.5 md:py-2',
+										)}
+										value={field.value || ''}
+										onChange={field.onChange}
+										onBlur={field.onBlur}
+										name={field.name}
+									/>
+								)}
+							/>
+						</FormField>
 
+						<FormField
+							label='Адрес регистрации'
+							required
+							error={form.formState.errors.address?.message}
+						>
+							<input
+								type='text'
+								{...form.register('address')}
+								className={formInputClass(!!form.formState.errors.address)}
+								placeholder='г. Москва, ул. Примерная, д. 1'
+							/>
+						</FormField>
+
+						<FormField
+							label='Серия и номер паспорта'
+							required
+							error={form.formState.errors.passportData?.message}
+						>
+							<input
+								type='text'
+								value={passportDataValue}
+								onChange={(e) => {
+									const formatted = formatPassportInput(e.target.value)
+									form.setValue('passportData', formatted, {
+										shouldDirty: true,
+										shouldValidate: true,
+									})
+								}}
+								className={formInputClass(!!form.formState.errors.passportData)}
+								placeholder='4510 123456'
+								maxLength={11}
+							/>
+						</FormField>
+
+						<FormField
+							label='Код подразделения'
+							required
+							error={form.formState.errors.passportCode?.message}
+						>
+							<input
+								type='text'
+								value={passportCodeValue}
+								onChange={(e) => {
+									const formatted = formatDepartmentCodeInput(e.target.value)
+									form.setValue('passportCode', formatted, {
+										shouldDirty: true,
+										shouldValidate: true,
+									})
+								}}
+								className={formInputClass(!!form.formState.errors.passportCode)}
+								placeholder='123-456'
+								maxLength={7}
+							/>
+						</FormField>
+
+						<FormField
+							label='Дата выдачи'
+							required
+							error={form.formState.errors.passportIssueDate?.message}
+							className='sm:col-span-1'
+						>
+							<Controller
+								control={form.control}
+								name='passportIssueDate'
+								render={({ field }) => (
+									<DateInput
+										className='w-full'
+										inputClassName={cn(
+											formInputClass(!!form.formState.errors.passportIssueDate),
+											'py-1.5 md:py-2',
+										)}
+										value={field.value || ''}
+										onChange={field.onChange}
+										onBlur={field.onBlur}
+										name={field.name}
+									/>
+								)}
+							/>
+						</FormField>
+
+						<FormField
+							label='Кем выдан'
+							required
+							error={form.formState.errors.passportIssuer?.message}
+							className='sm:col-span-1'
+						>
+							<input
+								type='text'
+								{...form.register('passportIssuer')}
+								className={formInputClass(
+									!!form.formState.errors.passportIssuer,
+								)}
+								placeholder='УФМС России по г. Москве'
+							/>
+						</FormField>
+					</div>
+				</div>
+
+				{/* Блок 4: Дополнительно */}
 				<FormField
+					className='pt-2 border-t border-edge/50'
 					label='Банковские реквизиты'
 					error={form.formState.errors.bankDetails?.message}
 				>

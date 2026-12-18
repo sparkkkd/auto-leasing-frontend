@@ -45,6 +45,11 @@ export const queryKeys = {
 		details: () => [...queryKeys.deals.all, 'detail'] as const,
 		detail: (id: string) => [...queryKeys.deals.details(), id] as const,
 		activeParties: () => [...queryKeys.deals.all, 'active-parties'] as const,
+		investorSchedules: (dealId: string) => [
+			'deals',
+			dealId,
+			'investor-schedules',
+		],
 	},
 	payments: {
 		all: ['payments'] as const,

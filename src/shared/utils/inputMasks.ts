@@ -49,3 +49,13 @@ export const normalizePassport = (value: string): string => {
 
 	return value
 }
+
+export const formatDepartmentCodeInput = (value: string) => {
+	const digits = value.replace(/\D/g, '').slice(0, 6)
+
+	if (digits.length > 3) {
+		return `${digits.slice(0, 3)}-${digits.slice(3)}`
+	}
+
+	return digits
+}

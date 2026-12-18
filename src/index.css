@@ -64,6 +64,10 @@
 			background-color 0.2s,
 			color 0.2s;
 	}
+
+	button {
+		cursor: pointer
+	}
 }
 
 ::-webkit-scrollbar {

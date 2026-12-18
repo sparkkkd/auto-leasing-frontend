@@ -11,6 +11,7 @@ import { queryKeys } from '@/shared/lib/queryKeys'
 import {
 	deleteDocumentApi,
 	downloadDocumentApi,
+	generateDocumentApi,
 	getDocumentByIdApi,
 	getDocumentsApi,
 	getExpiringInsuranceApi,
@@ -18,7 +19,7 @@ import {
 	uploadDocumentApi,
 } from './api'
 
-import type { DocumentQueryParams } from './types'
+import type { DocumentQueryParams, DocumentTemplateType } from './types'
 
 export const useDocuments = (params?: DocumentQueryParams) => {
 	return useQuery({
@@ -123,3 +124,41 @@ export const useExpiringInsurance = (days?: number) =>
 		queryKey: queryKeys.documents.expiringInsurance(days),
 		queryFn: () => getExpiringInsuranceApi(days).then((res) => res.data),
 	})
+
+export const useGenerateDocument = (options?: {
+	onSuccess?: () => void
+	onError?: () => void
+}) => {
+	return useMutation({
+		mutationFn: async ({
+			dealId,
+			template,
+			contractNumber,
+		}: {
+			dealId: string
+			template: DocumentTemplateType
+			contractNumber?: string
+		}) => {
+			const blob = await generateDocumentApi({ dealId, template })
+
+			const url = window.URL.createObjectURL(blob)
+			const link = document.createElement('a')
+			link.href = url
+			link.download = `${template}-${contractNumber || dealId.slice(0, 8)}.docx`
+			document.body.appendChild(link)
+			link.click()
+			link.remove()
+			window.URL.revokeObjectURL(url)
+
+			return { dealId, template }
+		},
+		onSuccess: () => {
+			toast.success('Документ успешно сгенерирован')
+			options?.onSuccess?.()
+		},
+		onError: () => {
+			toast.error('Ошибка генерации документа')
+			options?.onError?.()
+		},
+	})
+}

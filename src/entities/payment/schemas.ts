@@ -16,6 +16,7 @@ export const paymentFormSchema = z.object({
 		.min(1, 'Дата платежа обязательна')
 		.refine((val) => !isNaN(Date.parse(val)), 'Некорректная дата'),
 	dealId: z.string().min(1, 'Выберите сделку'),
+	investorId: z.string().optional(),
 	comments: z
 		.string()
 		.max(2000, 'Максимум 2000 символов')

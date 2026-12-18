@@ -20,6 +20,7 @@ import { InvestorDetailsPaymentSchedule } from '@/features/investors/investor-de
 import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
 import { useCan } from '@/shared/hooks/useCan'
 import { queryKeys } from '@/shared/lib/queryKeys'
+import { formatFullName } from '@/shared/utils'
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 
@@ -43,9 +44,30 @@ export const InvestorDetailsPage = () => {
 	const [initialPaymentValues, setInitialPaymentValues] = useState<{
 		paymentDate: string
 		amount: string
-		direction?: 'CLIENT_TO_COMPANY' | 'COMPANY_TO_INVESTOR'
+		investorId: string
+		direction: 'CLIENT_TO_COMPANY' | 'COMPANY_TO_INVESTOR'
 	} | null>(null)
 	const [selectedDealId, setSelectedDealId] = useState<string | null>(null)
+
+	useBreadcrumbs([
+		'Рабочее пространство',
+		'Инвесторы',
+		investor
+			? formatFullName(
+					investor.lastName,
+					investor.firstName,
+					investor.middleName,
+				)
+			: '',
+	])
+
+	if (isLoading || !investor) {
+		return (
+			<div className='flex items-center justify-center min-h-[400px]'>
+				<Spinner />
+			</div>
+		)
+	}
 
 	const handlePaymentClick = (
 		payment: InvestorPaymentScheduleItem,
@@ -57,6 +79,7 @@ export const InvestorDetailsPage = () => {
 				paymentDate: payment.dueDate,
 				amount: payment.amount?.toString() || '',
 				direction: 'COMPANY_TO_INVESTOR',
+				investorId: investor?.id,
 			})
 			setIsPaymentModalOpen(true)
 		} else if (payment.paymentId && payment.status === 'paid') {
@@ -70,20 +93,6 @@ export const InvestorDetailsPage = () => {
 				queryKey: queryKeys.investors.paymentSchedule(id),
 			})
 		}
-	}
-
-	useBreadcrumbs([
-		'Рабочее пространство',
-		'Инвесторы',
-		investor ? `${investor.name}` : '',
-	])
-
-	if (isLoading || !investor) {
-		return (
-			<div className='flex items-center justify-center min-h-[400px]'>
-				<Spinner />
-			</div>
-		)
 	}
 
 	const handleDocumentSuccess = () => {
@@ -114,8 +123,8 @@ export const InvestorDetailsPage = () => {
 				/>
 			)}
 
-			{investor.deals.length > 0 && (
-				<InvestorDetailsDeals deals={investor.deals} />
+			{investor.dealInvestors.length > 0 && (
+				<InvestorDetailsDeals deals={investor.dealInvestors} />
 			)}
 
 			{scheduleData && scheduleData.schedules.length > 0 && (
@@ -147,7 +156,11 @@ export const InvestorDetailsPage = () => {
 					preselectedEntity={{
 						type: 'investor',
 						id: investor.id,
-						displayName: investor.name,
+						displayName: formatFullName(
+							investor.lastName,
+							investor.firstName,
+							investor.middleName,
+						),
 					}}
 					onSuccess={handleDocumentSuccess}
 				/>

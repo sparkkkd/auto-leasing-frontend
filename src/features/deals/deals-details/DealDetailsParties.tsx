@@ -32,20 +32,6 @@ export const DealDetailsParties = ({ deal }: DealDetailsPartiesProps) => {
 				</Link>
 
 				<Link
-					to={routes.investors.details(deal.investor.id)}
-					className='p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors group'
-				>
-					<div className='text-xs font-medium text-muted uppercase mb-1'>
-						Инвестор
-					</div>
-					<div className='text-sm font-semibold text-accent group-hover:underline'>
-						{deal.investor.name}
-					</div>
-					<div className='text-xs text-muted mt-1'>
-						{INVESTOR_TYPE_MAP[deal.investor.type].label}
-					</div>
-				</Link>
-				<Link
 					to={routes.cars.details(deal.car.id)}
 					className='p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors group'
 				>
@@ -60,6 +46,29 @@ export const DealDetailsParties = ({ deal }: DealDetailsPartiesProps) => {
 						{deal.car.vin || 'Без VIN'}
 					</div>
 				</Link>
+
+				<div className='p-4 border border-edge rounded-lg hover:bg-wash/50 transition-colors'>
+					<div className='text-xs font-medium text-muted uppercase mb-2'>
+						Инвесторы ({deal.dealInvestors.length})
+					</div>
+					<div className='space-y-2'>
+						{deal.dealInvestors.map((di) => (
+							<Link
+								key={di.investor.id}
+								to={routes.investors.details(di.investor.id)}
+								className='block group'
+							>
+								<div className='text-sm font-semibold text-accent group-hover:underline'>
+									{di.investor.lastName} {di.investor.firstName}
+								</div>
+								<div className='text-xs text-muted mt-0.5'>
+									{INVESTOR_TYPE_MAP[di.investor.type]?.label ||
+										di.investor.type}
+								</div>
+							</Link>
+						))}
+					</div>
+				</div>
 			</div>
 		</Card>
 	)

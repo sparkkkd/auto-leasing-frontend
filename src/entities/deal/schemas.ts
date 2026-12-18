@@ -1,3 +1,4 @@
+// src/entities/deal/schemas.ts
 import { z } from 'zod'
 
 export const dealFormSchema = z
@@ -49,13 +50,6 @@ export const dealFormSchema = z
 				(val) => !isNaN(Number(val)) && Number(val) >= 0,
 				'Должно быть >= 0',
 			),
-		investorTotalAmount: z
-			.string()
-			.min(1, 'Итоговая сумма инвестора обязательна')
-			.refine(
-				(val) => !isNaN(Number(val)) && Number(val) >= 0,
-				'Должно быть >= 0',
-			),
 		status: z
 			.enum(['DRAFT', 'ACTIVE', 'COMPLETED', 'CANCELLED', 'TERMINATED'], {
 				error: () => ({ message: 'Выберите статус' }),
@@ -63,8 +57,31 @@ export const dealFormSchema = z
 			.optional()
 			.or(z.literal('')),
 		clientId: z.string().min(1, 'Выберите клиента'),
-		investorId: z.string().min(1, 'Выберите инвестора'),
 		carId: z.string().min(1, 'Выберите машину'),
+
+		investors: z
+			.array(
+				z.object({
+					investorId: z.string().min(1, 'Выберите инвестора'),
+					investorTotalAmount: z
+						.string()
+						.min(1, 'Сумма обязательна')
+						.refine(
+							(val) => !isNaN(Number(val)) && Number(val) >= 0,
+							'Должно быть >= 0',
+						),
+					investorFirstPaymentDate: z
+						.string()
+						.optional()
+						.or(z.literal(''))
+						.refine(
+							(val) => !val || !isNaN(Date.parse(val)),
+							'Некорректная дата',
+						),
+				}),
+			)
+			.min(1, 'Добавьте хотя бы одного инвестора'),
+
 		contractScanId: z.string().optional().or(z.literal('')),
 		investorContractScanId: z.string().optional().or(z.literal('')),
 		comments: z
@@ -73,11 +90,6 @@ export const dealFormSchema = z
 			.optional()
 			.or(z.literal('')),
 		notes: z.string().optional().or(z.literal('')),
-		investorFirstPaymentDate: z
-			.string()
-			.optional()
-			.or(z.literal(''))
-			.refine((val) => !val || !isNaN(Date.parse(val)), 'Некорректная дата'),
 	})
 	.superRefine((data, ctx) => {
 		if (data.startDate && data.endDate) {

@@ -10,10 +10,18 @@ export interface PaymentDealClient {
 	middleName: string | null
 }
 
-export interface PaymentDealInvestor {
+export interface PaymentInvestorInfo {
 	id: string
-	name: string
+	lastName: string
+	firstName: string
+	middleName: string
 	type: InvestorType
+}
+
+export interface PaymentInvestorDetails extends PaymentInvestorInfo {
+	contactPerson: string | null
+	phone: string | null
+	bankDetails: string | null
 }
 
 export interface PaymentDealCar {
@@ -30,7 +38,9 @@ export interface PaymentDealListItem {
 	id: string
 	contractNumber: string
 	client: PaymentDealClient
-	investor: PaymentDealInvestor
+	dealInvestors: {
+		investor: PaymentInvestorInfo
+	}[]
 	car: PaymentDealCar
 }
 
@@ -41,6 +51,8 @@ export interface PaymentListItem {
 	paymentDate: string
 	comments: string | null
 	createdAt: string
+	investorId: string | null
+	investor: PaymentInvestorInfo | null
 	deal: PaymentDealListItem
 }
 
@@ -63,6 +75,7 @@ export interface PaymentDetails extends PaymentListItem {
 	notes: string[]
 	updatedAt: string
 	deal: PaymentDealDetails
+	investor: PaymentInvestorDetails | null
 	documents: Omit<DocumentInfo, 'expiresAt'>[]
 }
 
@@ -71,6 +84,7 @@ export type CreatePaymentInput = {
 	amount: number
 	paymentDate: string
 	dealId: string
+	investorId?: string
 	comments?: string
 	notes?: string[]
 }
@@ -83,5 +97,6 @@ export interface PaymentQueryParams {
 	dateFrom?: string
 	dateTo?: string
 	dealId?: string
+	investorId?: string
 	direction?: PaymentDirection
 }

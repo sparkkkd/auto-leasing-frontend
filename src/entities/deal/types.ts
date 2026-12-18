@@ -17,9 +17,14 @@ export interface DealClient {
 }
 
 export interface DealInvestor {
-	id: string
-	name: string
-	type: InvestorType
+	investorTotalAmount: string | number
+	investor: {
+		id: string
+		lastName: string
+		firstName: string
+		middleName: string
+		type: InvestorType
+	}
 }
 
 export interface DealCar {
@@ -44,7 +49,7 @@ export interface DealListItem {
 	status: DealStatus
 	createdAt: string
 	client: DealClient
-	investor: DealInvestor
+	dealInvestors: DealInvestor[]
 	car: DealCar
 	_count: {
 		payments: number
@@ -58,7 +63,26 @@ export interface DealPayment {
 	paymentDate: string
 	createdAt: string
 	comments: string | null
+	dealId: string | null
+	investorId: string | null
 	documents: Omit<DocumentInfo, 'expiresAt'>[]
+}
+
+export interface DealInvestorDetails {
+	id: string
+	investorTotalAmount: string | number
+	investorFirstPaymentDate: string | null
+	investor: {
+		id: string
+		lastName: string
+		firstName: string
+		middleName: string
+		type: InvestorType
+		contactPerson: string | null
+		phone: string | null
+		bankDetails: string | null
+		comments: string | null
+	}
 }
 
 export interface DealDetails extends Omit<
@@ -87,12 +111,7 @@ export interface DealDetails extends Omit<
 		purchasePrice: string | number
 		sellingPrice: string | number
 	}
-	investor: DealInvestor & {
-		contactPerson: string | null
-		phone: string | null
-		bankDetails: string | null
-		comments: string | null
-	}
+	dealInvestors: DealInvestorDetails[]
 
 	payments: DealPayment[]
 	documents: DocumentInfo[]
@@ -100,7 +119,13 @@ export interface DealDetails extends Omit<
 	investorContractScan: Omit<DocumentInfo, 'type' | 'expiresAt' | 'comments'>
 
 	clientRemaining: number
-	investorRemaining: number
+	investorsRemaining: {
+		investorId: string
+		investorName: string
+		totalAmount: number
+		paid: number
+		remaining: number
+	}[]
 	clientPaid: number
 	investorPaid: number
 }
@@ -130,7 +155,11 @@ export type CreateDealInput = {
 	investorTotalAmount: number
 	status?: 'DRAFT' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' | 'TERMINATED'
 	clientId: string
-	investorId: string
+	investors: {
+		investorId: string
+		investorTotalAmount: number
+		investorFirstPaymentDate?: string
+	}[]
 	carId: string
 	contractScanId?: string
 	investorContractScanId?: string
@@ -149,7 +178,12 @@ export interface DealsActiveParties {
 		middleName: string
 	}[]
 
-	investors: { id: string; name: string }[]
+	investors: {
+		id: string
+		lastName: string
+		firstName: string
+		middleName: string
+	}[]
 }
 
 export interface DealQueryParams {

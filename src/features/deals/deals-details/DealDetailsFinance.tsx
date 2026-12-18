@@ -1,12 +1,14 @@
 import { Card } from '@/components/ui'
 import type { DealDetails } from '@/entities/deal/types'
-import { formatCurrency } from '@/shared/utils'
+import { cn, formatCurrency } from '@/shared/utils'
 
 interface DealDetailsFinanceProps {
 	deal: DealDetails
 }
 
 export const DealDetailsFinance = ({ deal }: DealDetailsFinanceProps) => {
+	const isAlone = deal.dealInvestors.length === 1
+
 	return (
 		<Card className='p-4 md:p-6'>
 			<h2 className='text-lg font-semibold mb-4'>Финансовые показатели</h2>
@@ -50,27 +52,44 @@ export const DealDetailsFinance = ({ deal }: DealDetailsFinanceProps) => {
 
 				<div className='p-4 bg-wash/30 rounded-lg border border-edge'>
 					<h3 className='text-sm font-semibold text-muted uppercase tracking-wider mb-3'>
-						Инвестор
+						Инвесторы
 					</h3>
-					<div className='space-y-2'>
-						<div className='flex justify-between'>
-							<span className='text-sm text-muted'>Общая сумма:</span>
-							<span className='text-sm font-medium'>
-								{formatCurrency(deal.investorTotalAmount)}
-							</span>
-						</div>
-						<div className='flex justify-between'>
-							<span className='text-sm text-muted'>Выплачено:</span>
-							<span className='text-sm font-medium text-green-600'>
-								{formatCurrency(deal.investorPaid)}
-							</span>
-						</div>
-						<div className='flex justify-between pt-2 border-t border-edge'>
-							<span className='text-sm font-semibold'>Остаток:</span>
-							<span className='text-sm font-bold text-red-600'>
-								{formatCurrency(deal.investorRemaining)}
-							</span>
-						</div>
+					<div className='space-y-4'>
+						{deal.investorsRemaining.map((inv, i) => {
+							const isLast = deal.dealInvestors.length - 1 === i
+
+							return (
+								<div key={inv.investorId} className='space-y-2'>
+									<div className='text-sm font-medium text-accent'>
+										{inv.investorName}
+									</div>
+									<div className='flex justify-between'>
+										<span className='text-sm text-muted'>Общая сумма:</span>
+										<span className='text-sm font-medium'>
+											{formatCurrency(inv.totalAmount)}
+										</span>
+									</div>
+									<div className='flex justify-between'>
+										<span className='text-sm text-muted'>Выплачено:</span>
+										<span className='text-sm font-medium text-green-600'>
+											{formatCurrency(inv.paid)}
+										</span>
+									</div>
+									<div
+										className={cn(
+											' flex justify-between pt-2',
+											!isLast && 'pb-2 border-b border-edge',
+											isAlone && 'border-t border-edge',
+										)}
+									>
+										<span className='text-sm font-semibold'>Остаток:</span>
+										<span className='text-sm font-bold text-red-600'>
+											{formatCurrency(inv.remaining)}
+										</span>
+									</div>
+								</div>
+							)
+						})}
 					</div>
 				</div>
 			</div>

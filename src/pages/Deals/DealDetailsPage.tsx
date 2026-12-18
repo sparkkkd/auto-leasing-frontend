@@ -1,3 +1,4 @@
+// src/features/deals/DealDetailsPage.tsx
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -12,10 +13,7 @@ import { useCan } from '@/shared/hooks/useCan'
 import { queryKeys } from '@/shared/lib/queryKeys'
 import { routes } from '@/shared/routes'
 
-import {
-	useInvestorPaymentSchedule,
-	type InvestorPaymentScheduleItem,
-} from '@/entities/investor'
+import { type InvestorPaymentScheduleItem } from '@/entities/investor'
 
 import { Spinner } from '@/components/ui'
 import { BackButton } from '@/components/ui/BackButton'
@@ -32,10 +30,11 @@ import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
 import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
 
 import type { PaymentDirection } from '@/entities/payment'
+import { DealDetailsCommentsNotes } from '@/features/deals/deals-details/DealDetailsCommentsNotes'
+import { DealDetailsContracts } from '@/features/deals/deals-details/DealDetailsContracts'
 
 export const DealDetailsPage = () => {
 	const navigate = useNavigate()
-
 	const queryClient = useQueryClient()
 
 	const { can } = useCan()
@@ -49,14 +48,7 @@ export const DealDetailsPage = () => {
 	const { data: scheduleData, isLoading: isLoadingSchedule } =
 		useClientPaymentSchedule(deal?.client.id || '')
 
-	const { data: investorScheduleData, isLoading: isLoadingInvestorSchedule } =
-		useInvestorPaymentSchedule(deal?.investor.id || '')
-
 	const dealSchedule = scheduleData?.schedules.find(
-		(s) => s.dealId === deal!.id,
-	)
-
-	const investorDealSchedule = investorScheduleData?.schedules.find(
 		(s) => s.dealId === deal!.id,
 	)
 
@@ -65,6 +57,7 @@ export const DealDetailsPage = () => {
 		paymentDate: string
 		amount: string
 		direction?: 'CLIENT_TO_COMPANY' | 'COMPANY_TO_INVESTOR'
+		investorId?: string
 	} | null>(null)
 
 	useBreadcrumbs([
@@ -95,15 +88,17 @@ export const DealDetailsPage = () => {
 		}
 	}
 
-	const handleInvestorPaymentClick = (payment: InvestorPaymentScheduleItem) => {
+	// ✅ Обновлённый обработчик — принимает investorId
+	const handleInvestorPaymentClick = (
+		payment: InvestorPaymentScheduleItem,
+		investorId: string,
+	) => {
 		if (!payment.paymentId && payment.status !== 'paid' && isEmployee) {
 			setInitialPaymentValues({
 				paymentDate: payment.dueDate,
-				amount:
-					payment.amount?.toString() ||
-					investorDealSchedule?.monthlyPayment.toString() ||
-					'',
+				amount: payment.amount?.toString() || '',
 				direction: 'COMPANY_TO_INVESTOR',
+				investorId,
 			})
 			setIsPaymentModalOpen(true)
 		} else if (payment.paymentId && payment.status === 'paid') {
@@ -111,14 +106,17 @@ export const DealDetailsPage = () => {
 		}
 	}
 
-	const handleAddInvestorOrClientPayment = (direction: PaymentDirection) => {
+	// ✅ Обновлённый обработчик — принимает investorId
+	const handleAddInvestorOrClientPayment = (
+		direction: PaymentDirection,
+		investorId?: string,
+	) => {
 		setInitialPaymentValues({
 			direction: direction,
 			amount:
-				direction === 'CLIENT_TO_COMPANY'
-					? String(deal.monthlyPayment)
-					: String(investorDealSchedule?.monthlyPayment || ''),
+				direction === 'CLIENT_TO_COMPANY' ? String(deal.monthlyPayment) : '',
 			paymentDate: '',
+			investorId,
 		})
 		setIsPaymentModalOpen(true)
 	}
@@ -142,14 +140,15 @@ export const DealDetailsPage = () => {
 			})
 		}
 
-		if (deal?.investor.id) {
+		// ✅ Инвалидируем графики всех инвесторов сделки
+		deal.dealInvestors.forEach((di) => {
 			queryClient.invalidateQueries({
-				queryKey: queryKeys.investors.paymentSchedule(deal.investor.id),
+				queryKey: queryKeys.investors.paymentSchedule(di.investor.id),
 			})
 			queryClient.invalidateQueries({
-				queryKey: queryKeys.investors.detail(deal.investor.id),
+				queryKey: queryKeys.investors.detail(di.investor.id),
 			})
-		}
+		})
 	}
 
 	const handleDealUpdateSuccess = () => {
@@ -162,14 +161,15 @@ export const DealDetailsPage = () => {
 			})
 		}
 
-		if (deal.investor.id) {
+		// ✅ Инвалидируем графики всех инвесторов сделки
+		deal.dealInvestors.forEach((di) => {
 			queryClient.invalidateQueries({
-				queryKey: queryKeys.investors.paymentSchedule(deal.investor.id),
+				queryKey: queryKeys.investors.paymentSchedule(di.investor.id),
 			})
 			queryClient.invalidateQueries({
-				queryKey: queryKeys.investors.detail(deal.investor.id),
+				queryKey: queryKeys.investors.detail(di.investor.id),
 			})
-		}
+		})
 	}
 
 	return (
@@ -185,6 +185,11 @@ export const DealDetailsPage = () => {
 
 			<DealDetailsContractScans deal={deal} />
 
+			<DealDetailsContracts
+				dealId={deal.id}
+				contractNumber={deal.contractNumber}
+			/>
+
 			{deal.documents && (
 				<DocumentsSection
 					documents={deal.documents}
@@ -193,6 +198,8 @@ export const DealDetailsPage = () => {
 					onAddDocument={() => setIsDocModalOpen(true)}
 				/>
 			)}
+
+			<DealDetailsCommentsNotes comments={deal.comments} notes={deal.notes} />
 
 			<DealDetailsPayments
 				payments={deal.payments}
@@ -208,13 +215,13 @@ export const DealDetailsPage = () => {
 				/>
 			)}
 
-			{investorDealSchedule && (
-				<DealDetailsInvestorPaymentSchedule
-					schedule={investorDealSchedule}
-					isLoading={isLoadingInvestorSchedule}
-					onPaymentClick={handleInvestorPaymentClick}
-				/>
-			)}
+			<DealDetailsInvestorPaymentSchedule
+				dealId={deal.id}
+				dealInvestors={deal.dealInvestors}
+				onPaymentClick={handleInvestorPaymentClick}
+				onAddPayment={handleAddInvestorOrClientPayment}
+				canAdd={isEmployee}
+			/>
 
 			{isEmployee && (
 				<PaymentFormModal

@@ -30,7 +30,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 	warning: 'bg-red-100 text-red hover:bg-red-200',
 	ghost: 'bg-transparent text-white hover:bg-white/10',
 	outline: 'bg-transparent border border-edge hover:bg-edge',
-	success: 'bg-green-bg text-green hover:bg-green-100',
+	success: 'bg-green-bg text-green hover:bg-green-100 dark:hover:bg-green-900',
 	info: 'bg-blue-200 text-blue-600 hover:bg-blue-200/80',
 }
 
@@ -64,6 +64,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 					'font-semibold rounded-lg cursor-pointer',
 					'transition duration-200',
 					'hover:scale-[99.5%]',
+					'active:scale-[103%]',
 					'disabled:opacity-50 disabled:cursor-not-allowed',
 					variantStyles[variant],
 					sizeStyles[size],
