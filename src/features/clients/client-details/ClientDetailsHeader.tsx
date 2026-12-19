@@ -5,7 +5,7 @@ import { useDeleteClient } from '@/entities/client'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useConfirmDialog } from '@/shared/hooks'
 import { useCan } from '@/shared/hooks/useCan'
-import { formatFullName, formatPhone } from '@/shared/utils'
+import { formatDate, formatFullName, formatPhone } from '@/shared/utils'
 
 import { Button, Card, ConfirmDialog } from '@/components/ui'
 import { ClientFormModal } from '@/features/clients/modal/ClientFormModal'
@@ -65,6 +65,13 @@ export const ClientDetailsHeader = ({
 								<span className='font-medium'>Email:</span> {client.email}
 							</div>
 						)}
+					</div>
+
+					<div className='mt-3 text-xs text-muted/70'>
+						<div>Дата создания: {formatDate(client.createdAt)}</div>
+						<div>
+							Последний раз редактировали: {formatDate(client.updatedAt)}
+						</div>
 					</div>
 				</div>
 

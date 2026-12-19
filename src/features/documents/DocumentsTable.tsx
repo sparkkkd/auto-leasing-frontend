@@ -105,7 +105,11 @@ const DocumentRow = ({ doc, isFetching, onClick }: DocumentRowProps) => {
 							doc.client.middleName,
 						)
 					: doc.investor
-						? doc.investor.name
+						? formatFullName(
+								doc.investor.lastName,
+								doc.investor.firstName,
+								doc.investor.middleName,
+							)
 						: '—'
 
 	return (

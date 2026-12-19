@@ -132,7 +132,7 @@ const ExpenseRow = ({ expense, isFetching, onClick }: ExpenseRowProps) => {
 			<td className='py-3 px-4 text-sm truncate max-w-[200px]'>
 				{expense.comments || '—'}
 			</td>
-			<td className='py-3 px-4 text-sm'>{expense.author.name}</td>
+			<td className='py-3 px-4 text-sm'>{expense.author?.name || '-'}</td>
 			<td className='py-3 px-4 text-sm font-medium'>
 				{formatCurrency(expense.amount)}
 			</td>

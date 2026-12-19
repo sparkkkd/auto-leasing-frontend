@@ -49,11 +49,20 @@ export interface PaymentListItem {
 	direction: PaymentDirection
 	amount: string | number
 	paymentDate: string
-	comments: string | null
-	createdAt: string
-	investorId: string | null
-	investor: PaymentInvestorInfo | null
-	deal: PaymentDealListItem
+	deal: {
+		contractNumber: string
+		client: {
+			firstName: string
+			lastName: string
+		}
+		car: {
+			make: string
+			model: string
+			year: number
+			licensePlate: string | null
+			vin: string | null
+		}
+	}
 }
 
 export interface PaymentDealDetails extends PaymentDealListItem {
@@ -71,11 +80,46 @@ export interface PaymentDealDetails extends PaymentDealListItem {
 	}
 }
 
-export interface PaymentDetails extends PaymentListItem {
+export interface PaymentDetails {
+	id: string
+	direction: PaymentDirection
+	amount: string | number
+	paymentDate: string
+	comments: string | null
 	notes: string[]
+	investorId: string | null
+	createdAt: string
 	updatedAt: string
-	deal: PaymentDealDetails
-	investor: PaymentInvestorDetails | null
+	deal: {
+		id: string
+		contractNumber: string
+		comments: string | null
+		client: {
+			id: string
+			firstName: string
+			lastName: string
+			phone: string
+		}
+		car: {
+			id: string
+			make: string
+			model: string
+			year: number
+			licensePlate: string | null
+			vin: string | null
+			purchasePrice: string | number
+			sellingPrice: string | number
+		}
+		dealInvestors: {
+			investor: {
+				id: string
+				lastName: string
+				firstName: string
+				middleName: string | null
+				type: InvestorType
+			}
+		}[]
+	}
 	documents: Omit<DocumentInfo, 'expiresAt'>[]
 }
 

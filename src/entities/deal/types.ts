@@ -17,13 +17,11 @@ export interface DealClient {
 }
 
 export interface DealInvestor {
-	investorTotalAmount: string | number
 	investor: {
 		id: string
 		lastName: string
 		firstName: string
 		middleName: string
-		type: InvestorType
 	}
 }
 
@@ -39,18 +37,23 @@ export interface DealCar {
 export interface DealListItem {
 	id: string
 	contractNumber: string
-	startDate: string
-	endDate: string
-	term: number
-	monthlyPayment: string | number
 	finalCarPrice: string | number
-	clientTotalAmount: string | number
-	investorTotalAmount: string | number
 	status: DealStatus
-	createdAt: string
-	client: DealClient
+
+	client: {
+		firstName: string
+		lastName: string
+	}
+
+	car: {
+		make: string
+		model: string
+		vin: string | null
+		licensePlate: string | null
+	}
+
 	dealInvestors: DealInvestor[]
-	car: DealCar
+
 	_count: {
 		payments: number
 	}
@@ -63,9 +66,7 @@ export interface DealPayment {
 	paymentDate: string
 	createdAt: string
 	comments: string | null
-	dealId: string | null
 	investorId: string | null
-	documents: Omit<DocumentInfo, 'expiresAt'>[]
 }
 
 export interface DealInvestorDetails {
@@ -76,47 +77,66 @@ export interface DealInvestorDetails {
 		id: string
 		lastName: string
 		firstName: string
-		middleName: string
+		middleName: string | null
 		type: InvestorType
 		contactPerson: string | null
 		phone: string | null
-		bankDetails: string | null
-		comments: string | null
 	}
 }
 
-export interface DealDetails extends Omit<
-	DealListItem,
-	'client' | 'investor' | 'car'
-> {
+export interface DealDetails {
+	id: string
+	contractNumber: string
+	startDate: string
+	endDate: string
+	term: number
 	firstPayment: string | number
-	investorFirstPaymentDate?: string
+	monthlyPayment: string | number
+	finalCarPrice: string | number
+	clientTotalAmount: string | number
 	status: DealStatus
 	comments: string | null
 	notes: string[]
 	contractScanId: string | null
 	investorContractScanId: string | null
+	clientId: string | null
+	carId: string | null
+	createdAt: string
 	updatedAt: string
 
-	client: DealClient & {
+	client: {
+		id: string
+		firstName: string
+		lastName: string
 		middleName: string | null
-		passportData: string
-		address: string
+		phone: string
+		passportData: string | null
+		address: string | null
 		comments: string | null
 	}
-	car: DealCar & {
+
+	car: {
+		id: string
+		make: string
+		model: string
+		year: number
+		vin: string | null
+		licensePlate: string | null
 		color: string | null
 		equipment: string | null
 		showroom: string | null
 		purchasePrice: string | number
 		sellingPrice: string | number
 	}
-	dealInvestors: DealInvestorDetails[]
 
+	dealInvestors: DealInvestorDetails[]
 	payments: DealPayment[]
 	documents: DocumentInfo[]
-	contractScan: Omit<DocumentInfo, 'type' | 'expiresAt' | 'comments'>
-	investorContractScan: Omit<DocumentInfo, 'type' | 'expiresAt' | 'comments'>
+	contractScan: Omit<DocumentInfo, 'type' | 'expiresAt' | 'comments'> | null
+	investorContractScan: Omit<
+		DocumentInfo,
+		'type' | 'expiresAt' | 'comments'
+	> | null
 
 	clientRemaining: number
 	investorsRemaining: {

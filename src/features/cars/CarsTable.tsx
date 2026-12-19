@@ -1,6 +1,6 @@
 import { CAR_STATUS_MAP } from '@/entities/car'
 import { routes } from '@/shared/routes'
-import { cn, formatCurrency } from '@/shared/utils'
+import { cn, formatCurrency, formatFullName } from '@/shared/utils'
 
 import { Badge, BaseSkeleton } from '@/components/ui'
 
@@ -124,7 +124,13 @@ const CarRow = ({ car, isFetching, onClick }: CarRowProps) => {
 				</Badge>
 			</td>
 			<td className='py-3 px-4 text-sm'>
-				{car.client ? `${car.client.lastName} ${car.client.firstName}` : '—'}
+				{car.client
+					? formatFullName(
+							car.client.lastName,
+							car.client.firstName,
+							car.client.middleName,
+						)
+					: '—'}
 			</td>
 			<td className='py-3 px-4 text-sm font-medium'>
 				{formatCurrency(car.sellingPrice)}

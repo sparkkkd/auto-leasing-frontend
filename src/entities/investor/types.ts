@@ -4,16 +4,6 @@ import type { InvestorFormValues } from '@/entities/investor/schemas'
 
 export type InvestorType = 'INDIVIDUAL' | 'COMPANY' | 'BANK'
 
-export interface InvestorDeal {
-	investorTotalAmount: string | number
-	investorFirstPaymentDate: string | null
-	deal: {
-		id: string
-		contractNumber: string
-		status: DealStatus
-	}
-}
-
 export interface InvestorListItem {
 	id: string
 	lastName: string
@@ -31,17 +21,38 @@ export interface InvestorListItem {
 	}
 }
 
-export interface InvestorDetails extends InvestorListItem {
+export interface InvestorDetails {
+	id: string
+	lastName: string
+	firstName: string
+	middleName: string
+	type: InvestorType
+	contactPerson: string | null
+	phone: string | null
+	email: string | null
+	bankDetails: string | null
 	birthDate: string
 	address: string
 	passportData: string
 	passportIssuer: string
 	passportIssueDate: string
 	passportCode: string
-	email: string | null
+	comments: string | null
 	notes: string[]
+	createdAt: string
 	updatedAt: string
+	documents: DocumentInfo[]
 	dealInvestors: InvestorDeal[]
+}
+
+export interface InvestorDeal {
+	investorTotalAmount: string | number
+	investorFirstPaymentDate: string | null
+	deal: {
+		id: string
+		contractNumber: string
+		status: DealStatus
+	}
 }
 
 export type CreateInvestorInput = Omit<

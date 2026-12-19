@@ -53,18 +53,90 @@ export interface DocumentEntities {
 	} | null
 }
 
-export type DocumentsList = DocumentInfo & DocumentEntities
+export interface DocumentsList {
+	id: string
+	originalName: string
+	type: DocumentType | null
+	mimeType: string
+	size: number
+	createdAt: string
+	comments: string | null
 
-export interface DocumentListItem extends DocumentsList {
-	storagePath: string
+	car: {
+		make: string
+		model: string
+		licensePlate: string | null
+	} | null
+
+	deal: {
+		contractNumber: string
+	} | null
+
+	payment: {
+		deal: {
+			contractNumber: string
+		}
+	} | null
+
+	client: {
+		firstName: string
+		lastName: string
+		middleName: string | null
+	} | null
+
+	investor: {
+		id: string
+		firstName: string
+		lastName: string
+		middleName: string
+	} | null
+}
+
+export interface DocumentListItem {
+	id: string
+	originalName: string
+	type: DocumentType | null
+	mimeType: string
+	size: number
+	createdAt: string
+	updatedAt: string
+	comments: string | null
+	expiresAt: string | null
 	fileName: string
-	clientId: string | null
-	investorId: string | null
-	dealId: string | null
-	paymentId: string | null
-	carId: string | null
 	notes: string[]
-	comments?: string
+
+	car: {
+		id: string
+		make: string
+		model: string
+		licensePlate: string | null
+	} | null
+
+	deal: {
+		id: string
+		contractNumber: string
+	} | null
+
+	payment: {
+		id: string
+		deal: {
+			contractNumber: string
+		}
+	} | null
+
+	client: {
+		id: string
+		firstName: string
+		lastName: string
+		middleName: string | null
+	} | null
+
+	investor: {
+		id: string
+		firstName: string
+		lastName: string
+		middleName: string
+	} | null
 }
 
 export type InsuranceExpiryStatus = 'expired' | 'critical' | 'expiring'

@@ -58,7 +58,11 @@ export const DealDetailsHeader = ({
 					</div>
 					<div className='mt-2 text-sm text-muted'>
 						Срок: {formatDate(deal.startDate)} — {formatDate(deal.endDate)} (
-						{deal.term} мес.) &nbsp;·&nbsp; Создан: {formatDate(deal.createdAt)}
+						{deal.term} мес.)
+					</div>
+					<div className='mt-3 text-xs text-muted/70'>
+						<div>Дата создания: {formatDate(deal.createdAt)}</div>
+						<div>Последний раз редактировали: {formatDate(deal.updatedAt)}</div>
 					</div>
 				</div>
 				<div className='flex gap-2 shrink-0'>

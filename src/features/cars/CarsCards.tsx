@@ -1,6 +1,6 @@
 import { CAR_STATUS_MAP } from '@/entities/car'
 import { routes } from '@/shared/routes'
-import { cn, formatCurrency } from '@/shared/utils'
+import { cn, formatCurrency, formatFullName } from '@/shared/utils'
 
 import { Badge, Card } from '@/components/ui'
 import { CarCardSkeleton } from './CarCardSkeleton'
@@ -93,7 +93,11 @@ const CarCard = ({ car, isFetching, onClick }: CarCardProps) => {
 					<span className='text-muted'>Клиент:</span>
 					<span className='truncate max-w-[60%]'>
 						{car.client
-							? `${car.client.lastName} ${car.client.firstName}`
+							? formatFullName(
+									car.client.lastName,
+									car.client.firstName,
+									car.client.middleName,
+								)
 							: '—'}
 					</span>
 				</div>

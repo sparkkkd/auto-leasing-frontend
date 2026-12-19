@@ -5,7 +5,7 @@ import { useDeleteInvestor } from '@/entities/investor'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useConfirmDialog } from '@/shared/hooks'
 import { useCan } from '@/shared/hooks/useCan'
-import { formatFullName, formatPhone } from '@/shared/utils'
+import { formatDate, formatFullName, formatPhone } from '@/shared/utils'
 
 import { Button, Card, ConfirmDialog } from '@/components/ui'
 import { InvestorFormModal } from '@/features/investors/modal/InvestorFormModal'
@@ -67,6 +67,13 @@ export const InvestorDetailsHeader = ({
 								<span className='font-medium'>Email:</span> {investor.email}
 							</div>
 						)}
+					</div>
+
+					<div className='mt-3 text-xs text-muted/70'>
+						<div>Дата создания: {formatDate(investor.createdAt)}</div>
+						<div>
+							Последний раз редактировали: {formatDate(investor.updatedAt)}
+						</div>
 					</div>
 				</div>
 				<div className='flex gap-2'>

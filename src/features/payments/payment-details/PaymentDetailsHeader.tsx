@@ -69,6 +69,13 @@ export const PaymentDetailsHeader = ({
 							{payment.deal.contractNumber}
 						</Link>
 					</div>
+
+					<div className='mt-3 text-xs text-muted/70'>
+						<div>Дата создания: {formatDate(payment.paymentDate)}</div>
+						<div>
+							Последний раз редактировали: {formatDate(payment.updatedAt)}
+						</div>
+					</div>
 				</div>
 				<div className='flex gap-2 shrink-0'>
 					{isEmployee && (

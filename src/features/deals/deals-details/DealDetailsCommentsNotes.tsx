@@ -16,6 +16,11 @@ export const DealDetailsCommentsNotes = ({
 		<Card>
 			<div className={cn(className)}>
 				<h2 className='mb-2 text-lg font-semibold'>Комментарии и заметки</h2>
+
+				{!comments && notes?.length === 0 && (
+					<div className='text-sm text-muted'>Тут пока пусто...</div>
+				)}
+
 				{comments && (
 					<div className='mt-4'>
 						<div className='text-xs font-medium text-muted uppercase tracking-wider mb-1'>

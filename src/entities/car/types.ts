@@ -1,8 +1,15 @@
-import type { CAR_STATUS_VALUES } from '@/entities/car/constants'
 import type { DealStatus } from '@/entities/deal'
-import type { DocumentInfo } from '@/entities/document'
+import type { DocumentInfo } from '@/entities/document/types'
 
-export type CarStatus = (typeof CAR_STATUS_VALUES)[number]
+type CarStatus =
+	| 'IN_STOCK'
+	| 'IN_WORK'
+	| 'RESERVED'
+	| 'SOLD'
+	| 'REPAIR'
+	| 'IN_PURCHASE'
+	| 'FOR_ISSUE'
+	| 'SEIZED'
 
 export interface CarClient {
 	id: string
@@ -11,18 +18,12 @@ export interface CarClient {
 	middleName: string | null
 }
 
-export interface CarDealListItem {
-	id: string
-	contractNumber: string
-}
-
 export interface CarExpense {
 	id: string
 	amount: string
 	comments: string | null
 	createdAt: string
 	author: {
-		id: string
 		name: string
 	} | null
 }
@@ -33,39 +34,35 @@ export interface CarListItem {
 	model: string
 	year: number
 	color: string | null
-	equipment: string | null
 	licensePlate: string | null
 	vin: string | null
-	purchasePrice: string | number
 	sellingPrice: string | number
 	status: CarStatus
-	createdAt: string
 	client: CarClient | null
-	deals: CarDealListItem[]
-	documents: DocumentInfo[]
 }
 
-export interface CarDealDetails extends CarDealListItem {
+export interface CarDealDetails {
+	id: string
+	contractNumber: string
+	status: DealStatus
 	startDate: string
 	endDate: string
-	term: number
-	firstPayment: string | number
 	monthlyPayment: string | number
-	finalCarPrice: string | number
 	clientTotalAmount: string | number
-	investorTotalAmount: string | number
-	status: DealStatus
-	createdAt: string
 }
 
 export interface CarDetails extends CarListItem {
 	showroom: string | null
 	comments: string | null
+	equipment: string | null
 	notes: string[]
-	updatedAt: string
+	purchasePrice: string | number
 	clientId: string | null
+	createdAt: string
+	updatedAt: string
 	deals: CarDealDetails[]
 	expenses: CarExpense[]
+	documents: DocumentInfo[]
 }
 
 export type CreateCarInput = {

@@ -67,8 +67,8 @@ export const ClientFormModal = ({
 				middleName: client.middleName || '',
 				phone: formatPhoneInput(client.phone),
 				email: client.email || '',
-				passportData: formatPassportInput(client.passportData),
-				address: client.address,
+				passportData: formatPassportInput(client.passportData || ''),
+				address: client.address || '',
 				comments: client.comments || '',
 				notes: (client.notes || []).join('\n'),
 			})

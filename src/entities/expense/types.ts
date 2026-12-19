@@ -1,23 +1,23 @@
 export type ExpenseType = 'CAR' | 'RENT' | 'OTHER'
-
-export interface ExpenseCar {
-	id: string
-	make: string
-	model: string
-	year: number
-	vin: string | null
-	licensePlate: string | null
-	color: string | null
-	status: string
-}
-
-export interface ExpenseAuthor {
-	id: string
-	name: string
-	role: string
-}
-
 export interface ExpenseListItem {
+	id: string
+	type: ExpenseType
+	amount: string | number
+	comments: string | null
+	createdAt: string
+	car: {
+		make: string
+		model: string
+		year: number
+		licensePlate: string | null
+		vin: string | null
+	} | null
+	author: {
+		name: string
+	} | null
+}
+
+export interface ExpenseDetails {
 	id: string
 	type: ExpenseType
 	amount: string | number
@@ -25,11 +25,21 @@ export interface ExpenseListItem {
 	notes: string[]
 	createdAt: string
 	updatedAt: string
-	car: ExpenseCar | null
-	author: ExpenseAuthor
-}
 
-export type ExpenseDetails = ExpenseListItem
+	car: {
+		id: string
+		make: string
+		model: string
+		year: number
+		licensePlate: string | null
+		vin: string | null
+		color: string | null
+	} | null
+
+	author: {
+		name: string
+	}
+}
 
 export type CreateExpenseInput = {
 	type: 'CAR' | 'RENT' | 'OTHER'

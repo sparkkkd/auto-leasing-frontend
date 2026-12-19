@@ -84,10 +84,14 @@ export const ExpenseDetailsPage = () => {
 							</h1>
 							<Badge variant={typeConfig.variant}>{typeConfig.label}</Badge>
 						</div>
-						<div className='mt-2 text-sm text-muted'>
-							Создан: {formatDate(expense.createdAt)}
-							&nbsp;·&nbsp; Создал:{' '}
-							<span className='font-medium'>{expense.author.name}</span>
+						<div className='mt-2 text-sm text-muted font-medium'>
+							Создал: {expense.author.name}
+						</div>
+						<div className='mt-3 text-xs text-muted/70'>
+							<div>Дата создания: {formatDate(expense.createdAt)}</div>
+							<div>
+								Последний раз редактировали: {formatDate(expense.updatedAt)}
+							</div>
 						</div>
 					</div>
 					<div className='flex gap-2 shrink-0'>

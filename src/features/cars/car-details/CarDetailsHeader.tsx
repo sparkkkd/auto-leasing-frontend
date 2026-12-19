@@ -10,6 +10,7 @@ import { Badge, Button, Card, ConfirmDialog } from '@/components/ui'
 import { CarFormModal } from '@/features/cars/modal/CarFormModal'
 
 import type { CarDetails } from '@/entities/car/types'
+import { formatDate } from '@/shared/utils'
 
 interface CarDetailsHeaderProps {
 	car: CarDetails
@@ -77,6 +78,11 @@ export const CarDetailsHeader = ({ car, navigate }: CarDetailsHeaderProps) => {
 								{car.equipment}
 							</div>
 						)}
+					</div>
+
+					<div className='mt-3 text-xs text-muted/70'>
+						<div>Дата создания: {formatDate(car.createdAt)}</div>
+						<div>Последний раз редактировали: {formatDate(car.updatedAt)}</div>
 					</div>
 				</div>
 

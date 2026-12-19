@@ -23,6 +23,7 @@ import { DOCUMENT_TYPE_MAP } from '@/shared/constants'
 import {
 	cn,
 	formatCarName,
+	formatFullName,
 	formatInputDate,
 	formatPaymentName,
 	formInputClass,
@@ -83,7 +84,7 @@ export const DocumentFormModal = ({
 		() =>
 			(investorsData?.data ?? []).map((i) => ({
 				value: i.id,
-				label: i.name,
+				label: formatFullName(i.lastName, i.firstName, i.middleName),
 			})),
 		[investorsData],
 	)
@@ -147,11 +148,11 @@ export const DocumentFormModal = ({
 		if (document) {
 			form.reset({
 				type: document.type || 'OTHER',
-				clientId: document.clientId || '',
-				investorId: document.investorId || '',
-				dealId: document.dealId || '',
-				paymentId: document.paymentId || '',
-				carId: document.carId || '',
+				clientId: document.client?.id || '',
+				investorId: document.investor?.id || '',
+				dealId: document.deal?.id || '',
+				paymentId: document.payment?.id || '',
+				carId: document.car?.id || '',
 				expiresAt: formatInputDate(document.expiresAt),
 				comments: document.comments || '',
 				notes: (document.notes || []).join('\n'),

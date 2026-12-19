@@ -117,8 +117,14 @@ export const DocumentDetailsPage = () => {
 						? {
 								label: 'инвестору',
 								labelInCard: 'инвестора',
-								name: document.investor.name,
-								route: routes.clients.details(document.investor.id),
+
+								name: formatFullName(
+									document.investor.lastName,
+									document.investor.firstName,
+									document.investor.middleName,
+								),
+
+								route: routes.investors.details(document.investor.id),
 							}
 						: null
 
@@ -181,8 +187,13 @@ export const DocumentDetailsPage = () => {
 								)}
 							</div>
 							<div className='mt-2 text-sm text-muted'>
-								{formatFileSize(document.size)} · загружен{' '}
-								{formatDate(document.createdAt)}
+								Размер: {formatFileSize(document.size)}
+							</div>
+							<div className='mt-3 text-xs text-muted/70'>
+								<div>Дата создания: {formatDate(document.createdAt)}</div>
+								<div>
+									Последний раз редактировали: {formatDate(document.updatedAt)}
+								</div>
 							</div>
 						</div>
 					</div>

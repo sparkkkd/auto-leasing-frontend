@@ -1,6 +1,53 @@
 import type { ClientFormValues } from '@/entities/client/schemas'
 import type { DealStatus } from '@/entities/deal/types'
-import type { DocumentInfo } from '@/entities/document'
+import type { DocumentInfo } from '../document'
+
+export interface ClientListItem {
+	id: string
+	firstName: string
+	lastName: string
+	middleName: string | null
+	phone: string
+	deals: { status: DealStatus }[]
+	cars: { make: string; model: string }[]
+	_count: { deals: number; cars: number }
+}
+
+export interface ClientDetails {
+	id: string
+	firstName: string
+	lastName: string
+	middleName: string | null
+	phone: string
+	email: string | null
+	passportData: string | null
+	address: string | null
+	comments: string | null
+	notes: string[]
+	createdAt: string
+	updatedAt: string
+	documents: DocumentInfo[]
+	deals: ClientDeal[]
+	cars: ClientCar[]
+}
+
+export interface ClientDeal {
+	id: string
+	contractNumber: string
+	status: DealStatus
+	startDate: string
+	endDate: string
+	term: number
+	monthlyPayment: string | number
+	car: {
+		id: string
+		make: string
+		model: string
+		year: number
+		color: string | null
+		licensePlate: string | null
+	} | null
+}
 
 export interface ClientCar {
 	id: string
@@ -11,45 +58,6 @@ export interface ClientCar {
 	licensePlate: string | null
 	vin: string | null
 	equipment: string | null
-}
-
-export interface ClientDeal {
-	id: string
-	contractNumber: string
-	status: DealStatus
-	startDate: string
-	endDate: string
-	monthlyPayment: number
-	term: number
-	car: ClientCar
-}
-
-export interface ClientListItem {
-	id: string
-	firstName: string
-	lastName: string
-	middleName: string | null
-	phone: string
-	cars: ClientCar[]
-	deals: Pick<ClientDeal, 'id' | 'contractNumber' | 'status'>[]
-	documents: DocumentInfo[]
-	createdAt: string
-	_count: {
-		cars: number
-		deals: number
-	}
-}
-
-export interface ClientDetails extends ClientListItem {
-	email: string | null
-	passportData: string
-	address: string
-	comments: string | null
-	notes: string[]
-	deals: ClientDeal[]
-	cars: ClientCar[]
-	createdAt: string
-	updatedAt: string
 }
 
 export type CreateClientInput = Omit<

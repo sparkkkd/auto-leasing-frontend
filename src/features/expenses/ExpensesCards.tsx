@@ -80,6 +80,10 @@ const ExpenseCard = ({ expense, isFetching, onClick }: ExpenseCardProps) => {
 							<span>{expense.car.vin || 'Без VIN'}</span>
 						</div>
 					)}
+
+					<div className='mt-2 text-sm text-muted'>
+						Создал: {expense.author?.name || '-'}
+					</div>
 				</div>
 				<div className='text-base font-semibold shrink-0'>
 					{formatCurrency(expense.amount)}
