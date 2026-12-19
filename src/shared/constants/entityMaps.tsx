@@ -34,23 +34,14 @@ export const ENTITY_TYPE_MAP: Record<EntityType, string> = {
 	EXPENSE: 'Расход',
 }
 
-export const ENTITY_MAP: Record<EntityType, string> = {
-	CLIENT: 'Клиента',
-	INVESTOR: 'Инвестора',
-	DEAL: 'Сделки',
-	CAR: 'Машины',
-	PAYMENT: 'Платежа',
-	EXPENSE: 'Расхода',
-	DOCUMENT: 'Документа',
-	USER: 'Пользователя',
-}
-
 export const ACTION_COLOR_MAP: Record<AuditAction, string> = {
 	CREATE: 'bg-green-bg text-green',
 	UPDATE: 'bg-blue-bg text-[#375F83]',
 	DELETE: 'bg-red-bg text-red',
 	LOGIN: 'bg-wash text-muted dark:text-[#fff]/50',
 	LOGOUT: 'bg-wash text-muted dark:text-[#fff]/50',
+	ACTIVATE: 'bg-green-bg text-green',
+	DEACTIVATE: 'bg-orange-bg text-orange',
 }
 
 const ACTION_TITLES: Record<AuditAction, string> = {
@@ -59,39 +50,27 @@ const ACTION_TITLES: Record<AuditAction, string> = {
 	DELETE: 'Удаление',
 	LOGIN: 'Вход в систему',
 	LOGOUT: 'Выход из системы',
+	ACTIVATE: 'Активация',
+	DEACTIVATE: 'Деактивация',
 }
 
 export const getActionTitle = (
 	action: AuditAction,
 	entityType: EntityType,
-	changes?: {
-		updated?: Record<string, unknown>
-		created?: Record<string, unknown>
-		deleted?: Record<string, unknown>
-	} | null,
+	_onlyChanges?: unknown,
 	onlyAction?: boolean,
 ): string => {
 	const actionText = ACTION_TITLES[action] || 'Действие'
-	const entityText = ENTITY_TYPE_MAP[entityType] || 'сущности'
 
 	if (action === 'LOGIN' || action === 'LOGOUT') {
 		return actionText
 	}
 
-	if (action === 'UPDATE' && entityType === 'USER' && changes?.updated) {
-		const changedKeys = Object.keys(changes.updated)
-
-		if (changedKeys.length === 1 && changedKeys[0] === 'isActive') {
-			const isActiveValue = changes.updated.isActive
-
-			if (isActiveValue === false) {
-				return onlyAction ? 'Деактивация' : `Деактивация: ${entityText}`
-			}
-			if (isActiveValue === true) {
-				return onlyAction ? 'Активация' : `Активация: ${entityText}`
-			}
-		}
+	if (action === 'ACTIVATE' || action === 'DEACTIVATE') {
+		return actionText
 	}
+
+	const entityText = ENTITY_TYPE_MAP[entityType] || 'сущности'
 
 	if (onlyAction) return actionText
 

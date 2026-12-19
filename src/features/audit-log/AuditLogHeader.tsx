@@ -8,7 +8,7 @@ import {
 import { PlusIcon } from '@/shared/icons'
 import { cn, formatDateTime } from '@/shared/utils'
 
-import { formatEntitySummary, type AuditLogDetails } from '@/entities/audit-log'
+import { type AuditLogDetails } from '@/entities/audit-log'
 
 interface AuditLogHeaderProps {
 	className?: string
@@ -16,13 +16,19 @@ interface AuditLogHeaderProps {
 }
 
 export const AuditLogHeader = ({ className, log }: AuditLogHeaderProps) => {
-	const entityTitle = formatEntitySummary(log.entityType, log.summary)
+	const entityTitle = log.entityDisplayName
+
 	const actionTitle = getActionTitle(
 		log.action,
 		log.entityType,
 		log.changes,
 		true,
 	)
+
+	const fullTitle =
+		entityTitle && entityTitle !== 'Не указано'
+			? `${actionTitle}: ${entityTitle}`
+			: actionTitle
 
 	return (
 		<Card
@@ -42,10 +48,7 @@ export const AuditLogHeader = ({ className, log }: AuditLogHeaderProps) => {
 			</div>
 			<div className='flex-1 space-y-2'>
 				<div className='flex flex-col sm:flex-row sm:items-center gap-2'>
-					<h1 className='text-xl font-bold'>
-						{actionTitle}
-						{entityTitle !== 'Не указано' && `: ${entityTitle}`}
-					</h1>
+					<h1 className='text-xl font-bold'>{fullTitle}</h1>
 					<Badge variant='default' className='w-fit md:translate-y-[2px]'>
 						{ENTITY_TYPE_MAP[log.entityType]}
 					</Badge>
@@ -55,7 +58,13 @@ export const AuditLogHeader = ({ className, log }: AuditLogHeaderProps) => {
 					<div>
 						<div className='text-muted text-xs mb-1'>Автор</div>
 						<div className='font-medium'>
-							{log.user.name} ({log.user.role})
+							{log.user ? (
+								<>
+									{log.user.name} ({log.user.role})
+								</>
+							) : (
+								<span className='text-muted'>Пользователь удален</span>
+							)}
 						</div>
 					</div>
 					<div>

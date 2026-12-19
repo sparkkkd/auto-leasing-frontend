@@ -5,13 +5,13 @@ import {
 	getAuditLogsApi,
 	resolveEntityNamesApi,
 } from './api'
-import { auditLogQueryKeys } from './lib/queryKeys'
 
+import { queryKeys } from '@/shared/lib/queryKeys'
 import type { AuditLogQueryParams } from './types'
 
 export const useAuditLogs = (params?: AuditLogQueryParams) => {
 	return useQuery({
-		queryKey: auditLogQueryKeys.list(params),
+		queryKey: queryKeys.auditLogs.list(params),
 		queryFn: () => getAuditLogsApi(params).then((res) => res.data),
 		placeholderData: keepPreviousData,
 		refetchInterval: 30 * 1000,
@@ -21,7 +21,7 @@ export const useAuditLogs = (params?: AuditLogQueryParams) => {
 
 export const useAuditLogById = (id: string) => {
 	return useQuery({
-		queryKey: auditLogQueryKeys.details(id),
+		queryKey: queryKeys.auditLogs.detail(id),
 		queryFn: () => getAuditLogByIdApi(id).then((res) => res.data),
 		enabled: !!id,
 	})

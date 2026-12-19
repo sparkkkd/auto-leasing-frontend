@@ -1,9 +1,6 @@
 import { Badge } from '@/components/ui'
 import { BaseSkeleton } from '@/components/ui/BaseSkeleton'
-import {
-	formatEntitySummary,
-	type AuditLogListItem,
-} from '@/entities/audit-log'
+import { type AuditLogListItem } from '@/entities/audit-log'
 import { USER_ROLES } from '@/entities/user'
 import {
 	ACTION_COLOR_MAP,
@@ -90,8 +87,6 @@ interface LogRowProps {
 }
 
 const LogRow = ({ log, onClick, isFetching }: LogRowProps) => {
-	const entityTitle = formatEntitySummary(log.entityType, log.summary)
-
 	return (
 		<tr
 			className={cn(
@@ -102,8 +97,16 @@ const LogRow = ({ log, onClick, isFetching }: LogRowProps) => {
 		>
 			<td className='py-3 px-4 text-sm'>{formatDateTime(log.createdAt)}</td>
 			<td className='py-3 px-4 text-sm'>
-				{log.user.name}
-				<span className='text-muted ml-1'>({USER_ROLES[log.user.role]})</span>
+				{log.user ? (
+					<>
+						{log.user.name}
+						<span className='text-muted ml-1'>
+							({USER_ROLES[log.user.role]})
+						</span>
+					</>
+				) : (
+					<span className='text-muted'>Пользователь удален</span>
+				)}
 			</td>
 			<td className='py-3 px-4'>
 				<div className='flex items-center gap-x-2'>
@@ -122,7 +125,9 @@ const LogRow = ({ log, onClick, isFetching }: LogRowProps) => {
 			</td>
 			<td className='py-3 px-4'>
 				<div className='flex items-center gap-x-2'>
-					<span className='text-sm truncate max-w-[200px]'>{entityTitle}</span>
+					<span className='text-sm truncate max-w-[200px]'>
+						{log.entityDisplayName}
+					</span>
 					<Badge variant='default' className='text-[10px] shrink-0'>
 						{ENTITY_TYPE_MAP[log.entityType]}
 					</Badge>

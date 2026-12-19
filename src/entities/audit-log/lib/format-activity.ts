@@ -5,12 +5,8 @@ import {
 	formatPhone,
 	isIsoDateString,
 } from '@/shared/utils'
-import type {
-	AuditAction,
-	AuditSnapshot,
-	EntityType,
-	RecentActivity,
-} from '../types'
+
+import type { AuditAction, EntityType, RecentActivity } from '../types'
 
 const ACTION_TEXT: Record<AuditAction, string> = {
 	CREATE: 'Создал',
@@ -18,6 +14,8 @@ const ACTION_TEXT: Record<AuditAction, string> = {
 	DELETE: 'Удалил',
 	LOGIN: 'Вошел в систему',
 	LOGOUT: 'Вышел из системы',
+	ACTIVATE: 'Активировал',
+	DEACTIVATE: 'Деактивировал',
 }
 
 const ENTITY_TEXT: Record<EntityType, string> = {
@@ -40,6 +38,10 @@ export const getActivityTitle = (log: RecentActivity): string => {
 		return ACTION_TEXT[log.action]
 	}
 
+	if (log.action === 'ACTIVATE' || log.action === 'DEACTIVATE') {
+		return ACTION_TEXT[log.action]
+	}
+
 	const action = ACTION_TEXT[log.action] ?? 'Действие'
 	const entity = ENTITY_TEXT[log.entityType] ?? ''
 
@@ -47,114 +49,11 @@ export const getActivityTitle = (log: RecentActivity): string => {
 }
 
 export const getActivitySubtitle = (log: RecentActivity): string => {
-	const { summary, userName } = log
+	const userName = log.user?.name || 'Пользователь удален'
 
-	if (!summary) {
-		return userName
-	}
+	const entityDetails = log.entityDisplayName
 
-	const details = formatEntityDetails(log.entityType, summary)
-
-	return details ? `${details} · ${userName}` : userName
-}
-
-const formatEntityDetails = (
-	entityType: EntityType,
-	info: AuditSnapshot,
-): string => {
-	switch (entityType) {
-		case 'CAR': {
-			return [info.make, info.model, info.year].filter(Boolean).join(' ')
-		}
-
-		case 'DEAL':
-			return info.contractNumber ?? ''
-
-		case 'CLIENT': {
-			return [info.firstName, info.lastName].filter(Boolean).join(' ')
-		}
-
-		case 'INVESTOR':
-			return info.name ?? ''
-
-		case 'PAYMENT': {
-			const parts: string[] = []
-			if (info.contractNumber) parts.push(info.contractNumber)
-			if (info.amount) parts.push(`${info.amount} ₽`)
-			return parts.join(' · ')
-		}
-
-		case 'EXPENSE': {
-			const parts: string[] = []
-			if (info.amount) parts.push(`${info.amount} ₽`)
-			if (info.carInfo) parts.push(info.carInfo)
-			if (info.expenseType) parts.push(info.expenseType)
-			return parts.join(' · ')
-		}
-
-		case 'DOCUMENT':
-			return info.originalName ?? ''
-
-		case 'USER': {
-			return info.name || info.email || ''
-		}
-
-		default:
-			return ''
-	}
-}
-
-export const formatEntitySummary = (
-	entityType: EntityType,
-	summary: Record<string, string> | null | undefined,
-): string => {
-	if (!summary || Object.keys(summary).length === 0) return 'Не указано'
-
-	switch (entityType) {
-		case 'CAR': {
-			const parts = [
-				summary.make,
-				summary.model,
-				summary.year,
-				summary.licensePlate ? `(${summary.licensePlate})` : '',
-			].filter(Boolean)
-			return parts.join(' ') || 'Автомобиль'
-		}
-		case 'CLIENT': {
-			const parts = [
-				summary.lastName,
-				summary.firstName,
-				summary.middleName,
-			].filter(Boolean)
-			return parts.join(' ') || 'Клиент'
-		}
-		case 'INVESTOR':
-			return summary.name || 'Инвестор'
-		case 'DEAL':
-			return summary.contractNumber
-				? `Договор ${summary.contractNumber}`
-				: 'Сделка'
-		case 'PAYMENT': {
-			const amount = summary.amount ? `${summary.amount} ₽` : ''
-			const deal = summary.contractNumber ? `(${summary.contractNumber})` : ''
-			return `Платеж ${amount} ${deal}`.trim() || 'Платеж'
-		}
-		case 'EXPENSE': {
-			const amount = summary.amount ? `${summary.amount} ₽` : ''
-			const car = summary.carInfo
-				? summary.carInfo
-				: summary.expenseType
-					? `(${summary.expenseType})`
-					: ''
-			return `Расход ${amount} ${car}`.trim() || 'Расход'
-		}
-		case 'USER':
-			return summary.name || summary.email || 'Пользователь'
-		case 'DOCUMENT':
-			return summary.originalName || 'Документ'
-		default:
-			return 'Сущность'
-	}
+	return entityDetails ? `${entityDetails} · ${userName}` : userName
 }
 
 const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
@@ -179,6 +78,9 @@ const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
 	dueDate: formatDateValue,
 	paidAt: formatDateValue,
 	expiresAt: formatDateValue,
+	birthDate: formatDateValue,
+	passportIssueDate: formatDateValue,
+	investorFirstPaymentDate: formatDateValue,
 
 	isActive: (v) => (v === true || v === 'true' ? 'Активен' : 'Неактивен'),
 
@@ -189,7 +91,6 @@ const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
 			CLIENT_TO_COMPANY: 'Оплата клиента',
 			COMPANY_TO_INVESTOR: 'Оплата инвестору',
 		}
-
 		return directionMap[String(v)] || String(v)
 	},
 
@@ -199,7 +100,7 @@ const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
 			COMPLETED: 'Завершена',
 			CANCELLED: 'Отменена',
 			TERMINATED: 'Расторгнута',
-
+			DRAFT: 'Черновик',
 			IN_STOCK: 'На складе',
 			IN_WORK: 'В работе',
 			RESERVED: 'Зарезервирована',
@@ -214,6 +115,7 @@ const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
 
 	type: (v) => {
 		const typeMap: Record<string, string> = {
+			// Документы
 			CLIENT_DOCUMENT: 'Документ клиента',
 			INVESTOR_DOCUMENT: 'Документ инвестора',
 			CONTRACT_SCAN: 'Скан договора',
@@ -224,8 +126,25 @@ const FIELD_FORMATTERS: Record<string, (value: unknown) => string> = {
 			INVESTMENT_CONTRACT: 'Договор инвестирования',
 			DCP: 'Договор купли-продажи',
 			OTHER: 'Другое',
+
+			// Расходы
+			CAR: 'Автомобиль',
+			RENT: 'Аренда',
+
+			// Инвесторы
+			INDIVIDUAL: 'Физ. лицо',
+			LEGAL: 'Юр. лицо',
 		}
 		return typeMap[String(v)] || String(v)
+	},
+
+	role: (v) => {
+		const roleMap: Record<string, string> = {
+			ADMIN: 'Администратор',
+			MANAGER: 'Менеджер',
+			VIEWER: 'Наблюдатель',
+		}
+		return roleMap[String(v)] || String(v)
 	},
 }
 
@@ -264,4 +183,77 @@ export const formatAuditValue = (
 	}
 
 	return String(value)
+}
+
+export const FIELD_LABELS: Record<string, string> = {
+	// Сделки
+	contractNumber: 'Номер договора',
+	startDate: 'Дата начала',
+	endDate: 'Дата окончания',
+	term: 'Срок (мес.)',
+	firstPayment: 'Первый взнос',
+	monthlyPayment: 'Ежемесячный платеж',
+	finalCarPrice: 'Итоговая цена авто',
+	clientTotalAmount: 'Сумма клиента',
+	status: 'Статус',
+	comments: 'Комментарии',
+	notes: 'Заметки',
+	investors: 'Инвесторы',
+	clientId: 'Клиент',
+	carId: 'Автомобиль',
+	contractScanId: 'Скан договора (клиент)',
+	investorContractScanId: 'Скан договора (инвестор)',
+
+	// Клиенты/Инвесторы
+	firstName: 'Имя',
+	lastName: 'Фамилия',
+	middleName: 'Отчество',
+	phone: 'Телефон',
+	email: 'Email',
+	passportData: 'Серия и номер паспорта',
+	passportIssuer: 'Кем выдан',
+	passportIssueDate: 'Дата выдачи',
+	passportCode: 'Код подразделения',
+	birthDate: 'Дата рождения',
+	address: 'Адрес',
+	contactPerson: 'Контактное лицо',
+	bankDetails: 'Банковские реквизиты',
+
+	// Автомобили
+	make: 'Марка',
+	model: 'Модель',
+	year: 'Год',
+	color: 'Цвет',
+	vin: 'VIN',
+	licensePlate: 'Гос. номер',
+	equipment: 'Комплектация',
+	purchasePrice: 'Цена покупки',
+	sellingPrice: 'Цена продажи',
+	showroom: 'Автосалон',
+
+	// Платежи
+	amount: 'Сумма',
+	paymentDate: 'Дата платежа',
+	direction: 'Направление',
+	dealId: 'Сделка',
+	investorId: 'Инвестор',
+
+	// Документы
+	originalName: 'Имя файла',
+	type: 'Тип',
+	expiresAt: 'Действителен до',
+
+	// Расходы
+	expenseType: 'Тип расхода',
+
+	// Пользователи
+	login: 'Логин',
+	name: 'Имя',
+	role: 'Роль',
+	isActive: 'Статус',
+	password: 'Пароль',
+}
+
+export const getFieldLabel = (fieldName: string): string => {
+	return FIELD_LABELS[fieldName] || fieldName
 }

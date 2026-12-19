@@ -45,7 +45,6 @@ const formValuesToCreatePayload = (values: DealFormValues): CreateDealInput => {
 		finalCarPrice: Number(values.finalCarPrice),
 		clientTotalAmount: Number(values.clientTotalAmount),
 		notes: normalizeNotes(values.notes),
-		// ✅ Маппим массив инвесторов
 		investors: values.investors.map((inv) => ({
 			investorId: inv.investorId,
 			investorTotalAmount: Number(inv.investorTotalAmount),

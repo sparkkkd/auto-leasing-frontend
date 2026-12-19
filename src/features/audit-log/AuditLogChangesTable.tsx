@@ -42,6 +42,7 @@ export const AuditLogChangesTable = ({
 								value={field.before}
 								fieldName={field.name}
 								entityNames={entityNames?.[field.name]}
+								isOldValue={true}
 							/>
 						</td>
 						<td className='py-3 px-4 text-sm text-green-600 font-mono break-all'>

@@ -9,7 +9,6 @@ import type {
 import api from '@/shared/api/axios'
 import type { PaginatedResponse } from '@/shared/types'
 
-// === AUTH ===
 export const loginApi = (data: LoginRequest) =>
 	api.post<AuthResponse>('/auth/login', data)
 
@@ -20,7 +19,6 @@ export const refreshApi = () =>
 
 export const getMeApi = () => api.get<User>('/auth/me')
 
-// === USERS ===
 export const getUsersApi = (params?: UserQueryParams) => {
 	return api.get<PaginatedResponse<User>>('/users', { params })
 }

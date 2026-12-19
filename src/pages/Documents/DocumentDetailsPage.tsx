@@ -21,6 +21,7 @@ import {
 import { DocumentFormModal } from '@/features/documents/modal/DocumentFormModal'
 import { DownloadDocumentButton } from '@/shared/components/DownloadDocumentButton'
 
+import { PdfPreview } from '@/features/documents/PdfPreview'
 import type { Meta } from '@/shared/types'
 
 export const DocumentDetailsPage = () => {
@@ -76,7 +77,9 @@ export const DocumentDetailsPage = () => {
 	}
 
 	const typeConfig = DOCUMENT_TYPE_MAP[document.type || 'OTHER']
+
 	const isImage = document.mimeType.startsWith('image/')
+	const isPdf = document.mimeType === 'application/pdf'
 
 	const linkedEntity = document.car
 		? {
@@ -227,6 +230,13 @@ export const DocumentDetailsPage = () => {
 				</Card>
 			)}
 
+			{isPdf && (
+				<Card>
+					<h2 className='text-lg font-semibold mb-4'>Превью документа</h2>
+					<PdfPreview documentId={document.id} />
+				</Card>
+			)}
+
 			<Card>
 				<h2 className='text-lg font-semibold mb-4'>Информация</h2>
 				<div className='space-y-4'>
@@ -277,7 +287,7 @@ export const DocumentDetailsPage = () => {
 										key={index}
 										className='text-sm bg-wash/50 p-2 rounded border border-edge'
 									>
-										{note}
+										<span className='text-muted'>{index + 1}.</span> {note}
 									</li>
 								))}
 							</ul>

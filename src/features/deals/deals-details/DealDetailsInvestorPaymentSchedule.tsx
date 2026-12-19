@@ -148,7 +148,6 @@ export const DealDetailsInvestorPaymentSchedule = ({
 								)}
 							</button>
 
-							{/* Содержимое графика */}
 							{isExpanded && (
 								<div>
 									<DealDetailsInvestorPaymentScheduleTable

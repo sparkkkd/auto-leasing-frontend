@@ -158,7 +158,6 @@ export const InvestorFormModal = ({
 				noValidate
 				className='space-y-4'
 			>
-				{/* Блок 1: ФИО и Тип */}
 				<div className='grid grid-cols-1 sm:grid-cols-3 gap-4'>
 					<FormField
 						label='Фамилия'
@@ -238,7 +237,6 @@ export const InvestorFormModal = ({
 					</FormField>
 				</div>
 
-				{/* Блок 2: Контакты и Дата рождения */}
 				<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 					<FormField
 						label='Телефон'
@@ -271,7 +269,6 @@ export const InvestorFormModal = ({
 					</FormField>
 				</div>
 
-				{/* Блок 3: Паспортные данные */}
 				<div className='pt-2 border-t border-edge'>
 					<h3 className='text-sm font-semibold text-muted tracking-wider mb-3'>
 						Паспортные данные
@@ -398,7 +395,6 @@ export const InvestorFormModal = ({
 					</div>
 				</div>
 
-				{/* Блок 4: Дополнительно */}
 				<FormField
 					className='pt-2 border-t border-edge/50'
 					label='Банковские реквизиты'

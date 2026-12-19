@@ -96,7 +96,7 @@ const DocumentInfo = ({
 	return (
 		<div
 			key={doc.id}
-			className='p-4 flex items-start gap-4 hover:bg-wash/50 transition-colors relative'
+			className='p-4 flex items-start gap-4 hover:bg-wash/50 transition-colors relative cursor-pointer'
 			onClick={() => onClick(routes.documents.details(doc.id))}
 		>
 			<div className='text-2xl shrink-0'>{getFileIcon(doc.mimeType)}</div>

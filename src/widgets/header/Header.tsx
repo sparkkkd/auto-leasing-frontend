@@ -54,7 +54,6 @@ export const Header = ({ className }: headerProps) => {
 					className,
 				)}
 			>
-				{/* Breadcrumbs */}
 				<nav className='flex gap-x-2 items-center text-sm'>
 					{breadcrumbs.map((crumb, index) => {
 						const isLast = index === breadcrumbs.length - 1
@@ -81,7 +80,6 @@ export const Header = ({ className }: headerProps) => {
 				</nav>
 
 				<div className='ml-auto flex items-center gap-x-5 relative'>
-					{/* Calendar */}
 					<div className='flex items-center gap-x-2'>
 						<div>
 							<img src={calendarIcon} alt='calendar' />

@@ -1,4 +1,3 @@
-// src/features/deals/DealDetailsPage.tsx
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -88,7 +87,6 @@ export const DealDetailsPage = () => {
 		}
 	}
 
-	// ✅ Обновлённый обработчик — принимает investorId
 	const handleInvestorPaymentClick = (
 		payment: InvestorPaymentScheduleItem,
 		investorId: string,
@@ -106,7 +104,6 @@ export const DealDetailsPage = () => {
 		}
 	}
 
-	// ✅ Обновлённый обработчик — принимает investorId
 	const handleAddInvestorOrClientPayment = (
 		direction: PaymentDirection,
 		investorId?: string,
@@ -131,6 +128,10 @@ export const DealDetailsPage = () => {
 	}
 
 	const handlePaymentSuccess = () => {
+		queryClient.invalidateQueries({
+			queryKey: queryKeys.deals.investorSchedules(deal.id),
+		})
+
 		if (deal?.client.id) {
 			queryClient.invalidateQueries({
 				queryKey: queryKeys.clients.paymentSchedule(deal.client.id),
@@ -140,7 +141,6 @@ export const DealDetailsPage = () => {
 			})
 		}
 
-		// ✅ Инвалидируем графики всех инвесторов сделки
 		deal.dealInvestors.forEach((di) => {
 			queryClient.invalidateQueries({
 				queryKey: queryKeys.investors.paymentSchedule(di.investor.id),
@@ -161,7 +161,12 @@ export const DealDetailsPage = () => {
 			})
 		}
 
-		// ✅ Инвалидируем графики всех инвесторов сделки
+		if (deal?.client.id) {
+			queryClient.invalidateQueries({
+				queryKey: queryKeys.clients.paymentSchedule(deal.client.id),
+			})
+		}
+
 		deal.dealInvestors.forEach((di) => {
 			queryClient.invalidateQueries({
 				queryKey: queryKeys.investors.paymentSchedule(di.investor.id),

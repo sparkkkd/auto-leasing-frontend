@@ -9,12 +9,25 @@ interface AuditLogChangesProps {
 
 export const AuditLogChanges = ({ changedFields }: AuditLogChangesProps) => {
 	const idsByField: Record<string, string[]> = {}
+
 	for (const field of changedFields) {
 		const ids: string[] = []
-		if (typeof field.before === 'string' && field.before !== '—')
-			ids.push(field.before)
-		if (typeof field.after === 'string' && field.after !== '—')
-			ids.push(field.after)
+
+		const extractIds = (value: unknown) => {
+			if (typeof value === 'string' && value !== '—') {
+				ids.push(value)
+			} else if (Array.isArray(value)) {
+				for (const item of value) {
+					if (item && typeof item === 'object' && 'investorId' in item) {
+						ids.push(item.investorId as string)
+					}
+				}
+			}
+		}
+
+		extractIds(field.before)
+		extractIds(field.after)
+
 		if (ids.length > 0) idsByField[field.name] = ids
 	}
 

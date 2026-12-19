@@ -1,7 +1,4 @@
-import {
-	formatEntitySummary,
-	type AuditLogListItem,
-} from '@/entities/audit-log'
+import { type AuditLogListItem } from '@/entities/audit-log'
 import {
 	ACTION_COLOR_MAP,
 	ENTITY_ICON_MAP,
@@ -14,6 +11,7 @@ import { cn, formatDateTime } from '@/shared/utils'
 import { PlusIcon } from '@/shared/icons'
 
 import { Badge, Card } from '@/components/ui'
+import { USER_ROLES } from '@/entities/user'
 import { AuditLogCardSkeleton } from './AuditLogCardSkeleton'
 
 interface AuditLogsCardsProps {
@@ -60,8 +58,6 @@ interface LogCardProps {
 }
 
 const LogCard = ({ log, onClick, isFetching }: LogCardProps) => {
-	const entityTitle = formatEntitySummary(log.entityType, log.summary)
-
 	return (
 		<Card
 			className={cn(
@@ -95,7 +91,7 @@ const LogCard = ({ log, onClick, isFetching }: LogCardProps) => {
 			</div>
 
 			<div className='mt-3 pt-3 border-t border-edge flex items-center justify-between'>
-				<div className='text-sm truncate'>{entityTitle}</div>
+				<div className='text-sm truncate'>{log.entityDisplayName}</div>
 				<svg
 					width='16'
 					height='16'
@@ -114,7 +110,13 @@ const LogCard = ({ log, onClick, isFetching }: LogCardProps) => {
 			</div>
 
 			<div className='mt-2 text-xs text-muted'>
-				{log.user.name} ({log.user.role})
+				{log.user ? (
+					<>
+						{log.user.name} ({USER_ROLES[log.user.role]})
+					</>
+				) : (
+					'Пользователь удален'
+				)}
 			</div>
 		</Card>
 	)

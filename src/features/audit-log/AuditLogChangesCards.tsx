@@ -25,11 +25,12 @@ export const AuditLogChangesCards = ({
 							<div className='text-[10px] uppercase tracking-wider text-muted mb-1'>
 								Было
 							</div>
-							<div className='text-sm text-red-600 bg-red-50 p-2 rounded border border-red-100 break-all'>
+							<div className='text-sm text-red-600 bg-red-50 p-2 rounded border border-red-100 break-all dark:bg-red-950/40 dark:border-none'>
 								<AuditFieldValue
 									value={field.before}
 									fieldName={field.name}
 									entityNames={entityNames?.[field.name]}
+									isOldValue={true}
 								/>
 							</div>
 						</div>
@@ -37,7 +38,7 @@ export const AuditLogChangesCards = ({
 							<div className='text-[10px] uppercase tracking-wider text-muted mb-1'>
 								Стало
 							</div>
-							<div className='text-sm text-green-600 bg-green-50 p-2 rounded border border-green-100 break-all'>
+							<div className='text-sm text-green-600 bg-green-50 p-2 rounded border border-green-100 break-all dark:bg-green-950 dark:border-none'>
 								<AuditFieldValue
 									value={field.after}
 									fieldName={field.name}

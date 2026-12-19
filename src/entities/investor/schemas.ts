@@ -1,4 +1,3 @@
-// src/entities/investor/schemas.ts
 import { normalizePassport, normalizePhone } from '@/shared/utils'
 import { z } from 'zod'
 

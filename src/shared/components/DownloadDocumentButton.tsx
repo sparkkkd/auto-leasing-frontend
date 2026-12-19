@@ -1,9 +1,10 @@
 import toast from 'react-hot-toast'
 
-import { Button } from '@/components/ui'
 import { useDownloadDocument } from '@/entities/document/hooks'
-import { DownloadIcon } from '@/shared/icons/DownloadIcon'
 import { cn } from '@/shared/utils'
+
+import { Button } from '@/components/ui'
+import { DownloadIcon } from '@/shared/icons/DownloadIcon'
 
 interface DownloadDocumentButtonProps {
 	documentId: string
@@ -35,7 +36,10 @@ export const DownloadDocumentButton = ({
 			variant='outline'
 			size='sm'
 			className={cn(className)}
-			onClick={handleClick}
+			onClick={(e) => {
+				e.stopPropagation()
+				handleClick()
+			}}
 			disabled={isDownloading}
 		>
 			{isDownloading ? (

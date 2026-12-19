@@ -274,7 +274,6 @@ export const DealFormModal = ({
 				noValidate
 				className='space-y-6'
 			>
-				{/* Блок 1: Основная информация */}
 				<div>
 					<h3 className='text-sm font-semibold mb-3'>Основная информация</h3>
 					<div className='grid grid-cols-1 sm:grid-cols-3 gap-4'>
@@ -384,7 +383,6 @@ export const DealFormModal = ({
 					</div>
 				</div>
 
-				{/* Блок 2: Связи (Клиент и Машина) */}
 				<div className='pt-4 border-t border-edge'>
 					<h3 className='font-semibold mb-3'>Связи</h3>
 					<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
@@ -392,6 +390,12 @@ export const DealFormModal = ({
 							label='Клиент'
 							required
 							error={form.formState.errors.clientId?.message}
+							hint={
+								isEdit
+									? 'Менять клиента после создания сделки нельзя'
+									: undefined
+							}
+							hintClassName='text-red'
 						>
 							<Controller
 								name='clientId'
@@ -405,6 +409,7 @@ export const DealFormModal = ({
 										placeholder='Выберите клиента...'
 										isClearable
 										isSearchable
+										isDisabled={isEdit}
 										isMobile={isMobile}
 									/>
 								)}
@@ -415,6 +420,12 @@ export const DealFormModal = ({
 							label='Машина'
 							required
 							error={form.formState.errors.carId?.message}
+							hint={
+								isEdit
+									? 'Менять машину после создания сделки нельзя'
+									: undefined
+							}
+							hintClassName='text-red'
 						>
 							<Controller
 								name='carId'
@@ -429,6 +440,7 @@ export const DealFormModal = ({
 										isClearable
 										isSearchable
 										isMobile={isMobile}
+										isDisabled={isEdit}
 									/>
 								)}
 							/>
@@ -436,7 +448,6 @@ export const DealFormModal = ({
 					</div>
 				</div>
 
-				{/* Блок 3: Инвесторы (Динамический массив) */}
 				<div className='pt-4 border-t border-edge'>
 					<div className='flex items-center justify-between mb-3'>
 						<h3 className='text-sm font-semibold'>Инвесторы в сделке</h3>
@@ -469,7 +480,6 @@ export const DealFormModal = ({
 								key={field.id}
 								className='grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 border border-edge rounded-lg bg-wash/30 relative group'
 							>
-								{/* Выбор инвестора */}
 								<div className='md:col-span-4'>
 									<FormField
 										label='Инвестор'
@@ -501,7 +511,6 @@ export const DealFormModal = ({
 									</FormField>
 								</div>
 
-								{/* Сумма инвестора */}
 								<div className='md:col-span-3'>
 									<FormField
 										label='Сумма'
@@ -559,7 +568,6 @@ export const DealFormModal = ({
 									</FormField>
 								</div>
 
-								{/* Кнопка удаления */}
 								<div className='md:col-span-1 flex items-center justify-center pb-2'>
 									<Button
 										type='button'
@@ -578,7 +586,6 @@ export const DealFormModal = ({
 					</div>
 				</div>
 
-				{/* Блок 4: Финансы (только клиентские, инвесторские перенесены выше) */}
 				<div className='pt-4 border-t border-edge'>
 					<h3 className='text-sm font-semibold mb-3'>
 						Финансы (Клиентская часть)
@@ -654,7 +661,6 @@ export const DealFormModal = ({
 					</div>
 				</div>
 
-				{/* Блок 5: Дополнительно */}
 				<div className='pt-4 border-t border-edge'>
 					<FormField
 						label='Комментарий'
@@ -688,7 +694,6 @@ export const DealFormModal = ({
 					</FormField>
 				</div>
 
-				{/* Кнопки действий */}
 				<div className='flex items-center justify-end gap-2 pt-4 border-t border-edge'>
 					<Button
 						className='text-sm'
