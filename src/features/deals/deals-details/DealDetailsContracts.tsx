@@ -1,20 +1,29 @@
 import { Button, Card } from '@/components/ui'
-import { useGenerateDocument } from '@/entities/document'
+import {
+	useGenerateClientDocument,
+	useGenerateInvestorDocument,
+} from '@/entities/document'
 import { DownloadIcon } from '@/shared/icons/DownloadIcon'
 import { cn } from '@/shared/utils'
 
 interface DealDetailsContractsProps {
 	className?: string
 	dealId: string
+	investors: {
+		id: string
+		fullName: string
+	}[]
 	contractNumber?: string
 }
 
 export const DealDetailsContracts = ({
 	className,
 	dealId,
+	investors,
 	contractNumber,
 }: DealDetailsContractsProps) => {
-	const generateDoc = useGenerateDocument()
+	const generateClientDoc = useGenerateClientDocument()
+	const generateInvestorDoc = useGenerateInvestorDocument()
 
 	return (
 		<Card>
@@ -25,34 +34,41 @@ export const DealDetailsContracts = ({
 					<Button
 						variant='success'
 						size='sm'
-						disabled={generateDoc.isPending}
+						disabled={generateClientDoc.isPending}
 						onClick={() =>
-							generateDoc.mutate({
+							generateClientDoc.mutate({
 								dealId,
 								contractNumber,
-								template: 'contract-client',
 							})
 						}
 					>
 						<DownloadIcon className='w-3.5 h-3.5' />
-						{generateDoc.isPending ? 'Генерация...' : 'Договор с клиентом'}
+						{generateClientDoc.isPending
+							? 'Генерация...'
+							: 'Договор с клиентом'}
 					</Button>
 
-					<Button
-						variant='info'
-						size='sm'
-						disabled={generateDoc.isPending}
-						onClick={() =>
-							generateDoc.mutate({
-								dealId,
-								contractNumber,
-								template: 'contract-investor',
-							})
-						}
-					>
-						<DownloadIcon className='w-3.5 h-3.5' />
-						{generateDoc.isPending ? 'Генерация...' : 'Договор с инвестором'}
-					</Button>
+					<div>
+						{investors.map((i) => (
+							<Button
+								variant='info'
+								size='sm'
+								disabled={generateInvestorDoc.isPending}
+								onClick={() =>
+									generateInvestorDoc.mutate({
+										dealId,
+										investorId: i.id,
+										investorName: i.fullName,
+									})
+								}
+							>
+								<DownloadIcon className='w-3.5 h-3.5' />
+								{generateInvestorDoc.isPending
+									? 'Генерация...'
+									: `Договор с инвестором ${i.fullName}`}
+							</Button>
+						))}
+					</div>
 				</div>
 			</div>
 		</Card>

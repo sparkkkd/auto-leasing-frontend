@@ -15,6 +15,7 @@ import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useMediaQuery } from '@/shared/hooks'
 import {
 	cn,
+	formatCurrency,
 	formatFullName,
 	formatInputDate,
 	formInputClass,
@@ -23,6 +24,7 @@ import {
 import { Button, DateInput, FormField, Modal } from '@/components/ui'
 import { Select } from '@/components/ui/Select'
 
+import { CurrencyInput } from '@/components/ui/CurrencyInput'
 import type { DealDetails } from '@/entities/deal/types'
 import { DeleteIcon, PlusIcon } from '@/shared/icons'
 
@@ -111,6 +113,8 @@ export const DealFormModal = ({
 	const startDate = useWatch({ control: form.control, name: 'startDate' })
 	const endDate = useWatch({ control: form.control, name: 'endDate' })
 	const firstPayment = useWatch({ control: form.control, name: 'firstPayment' })
+	const carId = useWatch({ control: form.control, name: 'carId' })
+
 	const finalCarPrice = useWatch({
 		control: form.control,
 		name: 'finalCarPrice',
@@ -120,6 +124,17 @@ export const DealFormModal = ({
 		name: 'clientTotalAmount',
 	})
 	const term = useWatch({ control: form.control, name: 'term' })
+
+	const carSellingPriceHint = useMemo(() => {
+		if (!carId || !carsData?.data) return undefined
+
+		const selectedCar = carsData.data.find((c) => c.id === carId)
+		if (selectedCar?.sellingPrice) {
+			return `Цена машины в базе: ${formatCurrency(selectedCar.sellingPrice)}`
+		}
+
+		return undefined
+	}, [carId, carsData])
 
 	useEffect(() => {
 		if (isUpdatingEndDate.current) {
@@ -520,18 +535,19 @@ export const DealFormModal = ({
 												?.investorTotalAmount?.message
 										}
 									>
-										<input
-											type='number'
-											{...form.register(
-												`investors.${index}.investorTotalAmount`,
+										<Controller
+											name={`investors.${index}.investorTotalAmount`}
+											control={form.control}
+											render={({ field }) => (
+												<CurrencyInput
+													{...field}
+													className={formInputClass(
+														!!form.formState.errors.investors?.[index]
+															?.investorTotalAmount?.message,
+													)}
+													placeholder='0'
+												/>
 											)}
-											className={formInputClass(
-												!!form.formState.errors.investors?.[index]
-													?.investorTotalAmount?.message,
-											)}
-											placeholder='0'
-											min={0}
-											step={1000}
 										/>
 									</FormField>
 								</div>
@@ -539,7 +555,6 @@ export const DealFormModal = ({
 								<div className='md:col-span-4'>
 									<FormField
 										label='Дата первого платежа'
-										// hint='По умолчанию = дата начала'
 										error={
 											form.formState.errors.investors?.[index]
 												?.investorFirstPaymentDate?.message
@@ -596,13 +611,18 @@ export const DealFormModal = ({
 							required
 							error={form.formState.errors.firstPayment?.message}
 						>
-							<input
-								type='number'
-								{...form.register('firstPayment')}
-								className={formInputClass(!!form.formState.errors.firstPayment)}
-								placeholder='500000'
-								min={0}
-								step={1000}
+							<Controller
+								name='firstPayment'
+								control={form.control}
+								render={({ field }) => (
+									<CurrencyInput
+										{...field}
+										className={formInputClass(
+											!!form.formState.errors.firstPayment,
+										)}
+										placeholder='500 000'
+									/>
+								)}
 							/>
 						</FormField>
 
@@ -611,16 +631,21 @@ export const DealFormModal = ({
 							required
 							error={form.formState.errors.monthlyPayment?.message}
 						>
-							<input
-								type='number'
-								{...form.register('monthlyPayment')}
-								readOnly
-								tabIndex={-1}
-								className={cn(
-									formInputClass(!!form.formState.errors.monthlyPayment),
-									'bg-wash/60 text-muted cursor-not-allowed',
+							<Controller
+								name='monthlyPayment'
+								control={form.control}
+								render={({ field }) => (
+									<CurrencyInput
+										{...field}
+										readOnly
+										tabIndex={-1}
+										className={cn(
+											formInputClass(!!form.formState.errors.monthlyPayment),
+											'bg-wash/60 text-muted cursor-not-allowed',
+										)}
+										placeholder='Рассчитывается автоматически'
+									/>
 								)}
-								placeholder='Рассчитывается автоматически'
 							/>
 						</FormField>
 
@@ -628,16 +653,20 @@ export const DealFormModal = ({
 							label='Итоговая цена машины'
 							required
 							error={form.formState.errors.finalCarPrice?.message}
+							hint={carSellingPriceHint}
 						>
-							<input
-								type='number'
-								{...form.register('finalCarPrice')}
-								className={formInputClass(
-									!!form.formState.errors.finalCarPrice,
+							<Controller
+								name='finalCarPrice'
+								control={form.control}
+								render={({ field }) => (
+									<CurrencyInput
+										{...field}
+										className={formInputClass(
+											!!form.formState.errors.finalCarPrice,
+										)}
+										placeholder='2 800 000'
+									/>
 								)}
-								placeholder='2800000'
-								min={0}
-								step={1000}
 							/>
 						</FormField>
 
@@ -646,16 +675,21 @@ export const DealFormModal = ({
 							required
 							error={form.formState.errors.clientTotalAmount?.message}
 						>
-							<input
-								type='number'
-								{...form.register('clientTotalAmount')}
-								readOnly
-								tabIndex={-1}
-								className={cn(
-									formInputClass(!!form.formState.errors.clientTotalAmount),
-									'bg-wash/60 text-muted cursor-not-allowed font-semibold',
+							<Controller
+								name='clientTotalAmount'
+								control={form.control}
+								render={({ field }) => (
+									<CurrencyInput
+										{...field}
+										readOnly
+										tabIndex={-1}
+										className={cn(
+											formInputClass(!!form.formState.errors.clientTotalAmount),
+											'bg-wash/60 text-muted cursor-not-allowed font-semibold',
+										)}
+										placeholder='Рассчитывается автоматически'
+									/>
 								)}
-								placeholder='Рассчитывается автоматически'
 							/>
 						</FormField>
 					</div>

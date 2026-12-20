@@ -166,12 +166,6 @@ export type CreateDocumentInput = {
 export type UpdateDocumentInput = Partial<CreateDocumentInput>
 
 export type DocumentTemplateType = 'contract-client' | 'contract-investor'
-
-export interface GenerateDocumentParams {
-	dealId: string
-	template: DocumentTemplateType
-}
-
 export interface DocumentQueryParams {
 	page?: number
 	limit?: number

@@ -15,6 +15,7 @@ import { cn, formatInputDate, formInputClass } from '@/shared/utils'
 import { Button, DateInput, FormField, Modal } from '@/components/ui'
 import { PAYMENT_DIRECTION_OPTIONS } from '@/entities/payment'
 
+import { CurrencyInput } from '@/components/ui/CurrencyInput'
 import { Select } from '@/components/ui/Select'
 import type { PaymentDetails, PaymentDirection } from '@/entities/payment/types'
 import { useMediaQuery } from '@/shared/hooks'
@@ -210,16 +211,19 @@ export const PaymentFormModal = ({
 						required
 						error={form.formState.errors.amount?.message}
 					>
-						<input
-							type='number'
-							{...form.register('amount')}
-							className={cn(
-								formInputClass(!!form.formState.errors.amount),
-								'py-1.5 md:py-2 ',
+						<Controller
+							name='amount'
+							control={form.control}
+							render={({ field }) => (
+								<CurrencyInput
+									{...field}
+									className={cn(
+										formInputClass(!!form.formState.errors.amount),
+										'py-1.5 md:py-2 ',
+									)}
+									placeholder='100 000'
+								/>
 							)}
-							placeholder='100000'
-							min={0.01}
-							step={0.01}
 						/>
 					</FormField>
 				</div>

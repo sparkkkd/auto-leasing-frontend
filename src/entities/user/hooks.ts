@@ -14,6 +14,7 @@ import {
 	getUsersApi,
 	loginApi,
 	logoutApi,
+	resetAllApi,
 	updateUserApi,
 } from './api'
 
@@ -56,6 +57,10 @@ export const useLogin = () => {
 	return useMutation({
 		mutationFn: loginApi,
 		onSuccess: (response) => {
+			if (response.data.isDangerAccount) {
+				return
+			}
+
 			const { user, accessToken } = response.data
 			setAuth(user, accessToken)
 			queryClient.clear()
@@ -157,5 +162,11 @@ export const useDeleteUserPermanently = () => {
 			queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() })
 			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 		},
+	})
+}
+
+export const useResetAll = () => {
+	return useMutation({
+		mutationFn: (dangerToken: string) => resetAllApi(dangerToken),
 	})
 }

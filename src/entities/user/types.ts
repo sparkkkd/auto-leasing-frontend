@@ -27,6 +27,20 @@ export type UpdateUserInput = {
 export interface AuthResponse {
 	user: User
 	accessToken: string
+	isDangerAccount?: boolean
+	dangerToken?: string
+}
+
+export interface DangerAuthResponse {
+	user?: {
+		id: string
+		login: string
+		name: string
+		role: string
+	}
+	accessToken?: string
+	isDangerAccount?: boolean
+	dangerToken?: string
 }
 
 export interface LoginRequest {

@@ -11,7 +11,8 @@ import { queryKeys } from '@/shared/lib/queryKeys'
 import {
 	deleteDocumentApi,
 	downloadDocumentApi,
-	generateDocumentApi,
+	generateClientContractApi,
+	generateInvestorContractApi,
 	getDocumentByIdApi,
 	getDocumentsApi,
 	getExpiringInsuranceApi,
@@ -19,7 +20,7 @@ import {
 	uploadDocumentApi,
 } from './api'
 
-import type { DocumentQueryParams, DocumentTemplateType } from './types'
+import type { DocumentQueryParams } from './types'
 
 export const useDocuments = (params?: DocumentQueryParams) => {
 	return useQuery({
@@ -125,39 +126,78 @@ export const useExpiringInsurance = (days?: number) =>
 		queryFn: () => getExpiringInsuranceApi(days).then((res) => res.data),
 	})
 
-export const useGenerateDocument = (options?: {
+export const useGenerateClientDocument = (options?: {
 	onSuccess?: () => void
 	onError?: () => void
 }) => {
 	return useMutation({
 		mutationFn: async ({
 			dealId,
-			template,
 			contractNumber,
 		}: {
 			dealId: string
-			template: DocumentTemplateType
 			contractNumber?: string
 		}) => {
-			const blob = await generateDocumentApi({ dealId, template })
+			const blob = await generateClientContractApi(dealId)
 
 			const url = window.URL.createObjectURL(blob)
 			const link = document.createElement('a')
 			link.href = url
-			link.download = `${template}-${contractNumber || dealId.slice(0, 8)}.docx`
+			link.download = `Договор_клиента-${dealId.slice(0, 8)}-${contractNumber || ''}.docx`
 			document.body.appendChild(link)
 			link.click()
 			link.remove()
 			window.URL.revokeObjectURL(url)
 
-			return { dealId, template }
+			return { dealId }
 		},
 		onSuccess: () => {
-			toast.success('Документ успешно сгенерирован')
+			toast.success('Договор с клиентом успешно сгенерирован')
 			options?.onSuccess?.()
 		},
 		onError: () => {
-			toast.error('Ошибка генерации документа')
+			toast.error('Ошибка генерации договора с клиентом')
+			options?.onError?.()
+		},
+	})
+}
+
+export const useGenerateInvestorDocument = (options?: {
+	onSuccess?: () => void
+	onError?: () => void
+}) => {
+	return useMutation({
+		mutationFn: async ({
+			dealId,
+			investorId,
+			investorName,
+		}: {
+			dealId: string
+			investorId: string
+			investorName?: string
+		}) => {
+			const blob = await generateInvestorContractApi(dealId, investorId)
+
+			const url = window.URL.createObjectURL(blob)
+			const link = document.createElement('a')
+			link.href = url
+			const safeName = investorName
+				? investorName.replace(/\s+/g, '_')
+				: investorId.slice(0, 8)
+			link.download = `Договор_инвестора-${dealId.slice(0, 8)}-${safeName}.docx`
+			document.body.appendChild(link)
+			link.click()
+			link.remove()
+			window.URL.revokeObjectURL(url)
+
+			return { dealId, investorId }
+		},
+		onSuccess: () => {
+			toast.success('Договор с инвестором успешно сгенерирован')
+			options?.onSuccess?.()
+		},
+		onError: () => {
+			toast.error('Ошибка генерации договора с инвестором')
 			options?.onError?.()
 		},
 	})

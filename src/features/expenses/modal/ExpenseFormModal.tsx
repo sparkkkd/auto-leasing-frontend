@@ -11,13 +11,14 @@ import {
 	type ExpenseFormValues,
 } from '@/entities/expense/schemas'
 import { getApiErrorMessage } from '@/shared/api/api-error'
+import { useMediaQuery } from '@/shared/hooks'
 import { cn, formInputClass } from '@/shared/utils'
 
 import { Button, FormField, Modal } from '@/components/ui'
-
 import { Select } from '@/components/ui/Select'
+
+import { CurrencyInput } from '@/components/ui/CurrencyInput'
 import type { ExpenseDetails } from '@/entities/expense/types'
-import { useMediaQuery } from '@/shared/hooks'
 
 interface ExpenseFormModalProps {
 	isOpen: boolean
@@ -155,13 +156,16 @@ export const ExpenseFormModal = ({
 						required
 						error={form.formState.errors.amount?.message}
 					>
-						<input
-							type='number'
-							{...form.register('amount')}
-							className={formInputClass(!!form.formState.errors.amount)}
-							placeholder='50000'
-							min={0.01}
-							step={0.01}
+						<Controller
+							name='amount'
+							control={form.control}
+							render={({ field }) => (
+								<CurrencyInput
+									{...field}
+									className={formInputClass(!!form.formState.errors.amount)}
+									placeholder='50 000'
+								/>
+							)}
 						/>
 					</FormField>
 				</div>

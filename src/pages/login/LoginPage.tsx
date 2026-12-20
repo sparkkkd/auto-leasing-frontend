@@ -3,14 +3,15 @@ import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import { z } from 'zod'
 
-import { useLogin } from '@/entities/user'
+import { useLogin, useResetAll } from '@/entities/user'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { cn } from '@/shared/utils'
 
 import { Card, Spinner } from '@/components/ui'
 import { useAuth } from '@/features/auth/useAuth'
+import { DangerResetModal } from '@/features/login/DangerResetModal'
 import { routes } from '@/shared/routes'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 const loginSchema = z.object({
@@ -32,15 +33,22 @@ export const LoginPage = () => {
 
 	const from = location.state?.from || routes.dashboard
 
+	const [showDangerModal, setShowDangerModal] = useState(false)
+	const [pendingDangerToken, setPendingDangerToken] = useState<string | null>(
+		null,
+	)
+
 	const {
 		register,
 		handleSubmit,
 		formState: { errors, isSubmitting },
+		reset: resetForm,
 	} = useForm<LoginFormData>({
 		resolver: zodResolver(loginSchema),
 	})
 
 	const loginMutation = useLogin()
+	const resetAllMutation = useResetAll()
 
 	useEffect(() => {
 		if (isAuthenticated) {
@@ -48,18 +56,42 @@ export const LoginPage = () => {
 		}
 	}, [isAuthenticated, navigate, from])
 
-	const onSubmit = (data: LoginFormData) => {
+	const onSubmit = async (data: LoginFormData) => {
 		if (loginMutation.isPending) return
 
-		toast.promise(
-			loginMutation.mutateAsync(data),
-			{
-				loading: 'Входим в систему...',
-				success: 'Добро пожаловать!',
-				error: (err) => getApiErrorMessage(err) || 'Ошибка входа',
-			},
-			{ position: 'top-center' },
-		)
+		try {
+			const response = await loginMutation.mutateAsync(data)
+
+			if (response.data.isDangerAccount && response.data.dangerToken) {
+				setPendingDangerToken(response.data.dangerToken)
+				setShowDangerModal(true)
+				return
+			}
+
+			toast.success('Добро пожаловать!')
+		} catch (err) {
+			toast.error(getApiErrorMessage(err) || 'Ошибка входа')
+		}
+	}
+
+	const handleConfirmReset = async () => {
+		if (!pendingDangerToken || resetAllMutation.isPending) return
+
+		try {
+			await resetAllMutation.mutateAsync(pendingDangerToken)
+			toast.success('Система полностью очищена. Используйте admin / admin123')
+			setShowDangerModal(false)
+			setPendingDangerToken(null)
+			resetForm()
+		} catch (err) {
+			toast.error(getApiErrorMessage(err) || 'Ошибка при очистке системы')
+		}
+	}
+
+	const handleCloseModal = () => {
+		setShowDangerModal(false)
+		setPendingDangerToken(null)
+		resetForm()
 	}
 
 	if (isAuthenticated) {
@@ -129,6 +161,13 @@ export const LoginPage = () => {
 					</button>
 				</form>
 			</Card>
+
+			<DangerResetModal
+				isOpen={showDangerModal}
+				onClose={handleCloseModal}
+				onConfirm={handleConfirmReset}
+				isPending={resetAllMutation.isPending}
+			/>
 		</div>
 	)
 }

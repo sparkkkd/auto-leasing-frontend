@@ -115,12 +115,21 @@ export const useCreateDeal = () => {
 	return useMutation({
 		mutationFn: (values: DealFormValues) =>
 			createDealApi(formValuesToCreatePayload(values)).then((res) => res.data),
-		onSuccess: () => {
+		onSuccess: (_, values) => {
 			queryClient.invalidateQueries({ queryKey: queryKeys.deals.lists() })
 			queryClient.invalidateQueries({ queryKey: queryKeys.auditLogs.lists() })
 			queryClient.invalidateQueries({
 				queryKey: queryKeys.deals.activeParties(),
 			})
+
+			if (values.clientId) {
+				queryClient.invalidateQueries({
+					queryKey: queryKeys.clients.paymentSchedule(values.clientId),
+				})
+				queryClient.invalidateQueries({
+					queryKey: queryKeys.clients.detail(values.clientId),
+				})
+			}
 		},
 	})
 }

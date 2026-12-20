@@ -13,6 +13,7 @@ import { CAR_STATUS_OPTIONS } from '@/entities/car'
 
 import { Button, FormField, Modal } from '@/components/ui'
 
+import { CurrencyInput } from '@/components/ui/CurrencyInput'
 import { Select } from '@/components/ui/Select'
 import type { CarDetails } from '@/entities/car/types'
 import { useMediaQuery } from '@/shared/hooks'
@@ -263,13 +264,18 @@ export const CarFormModal = ({ isOpen, onClose, car }: CarFormModalProps) => {
 						required
 						error={form.formState.errors.purchasePrice?.message}
 					>
-						<input
-							type='number'
-							{...form.register('purchasePrice')}
-							className={formInputClass(!!form.formState.errors.purchasePrice)}
-							placeholder='2500000'
-							min={0}
-							step={1000}
+						<Controller
+							name='purchasePrice'
+							control={form.control}
+							render={({ field }) => (
+								<CurrencyInput
+									{...field}
+									className={formInputClass(
+										!!form.formState.errors.purchasePrice,
+									)}
+									placeholder='2 500 000'
+								/>
+							)}
 						/>
 					</FormField>
 
@@ -278,13 +284,18 @@ export const CarFormModal = ({ isOpen, onClose, car }: CarFormModalProps) => {
 						required
 						error={form.formState.errors.sellingPrice?.message}
 					>
-						<input
-							type='number'
-							{...form.register('sellingPrice')}
-							className={formInputClass(!!form.formState.errors.sellingPrice)}
-							placeholder='2800000'
-							min={0}
-							step={1000}
+						<Controller
+							name='sellingPrice'
+							control={form.control}
+							render={({ field }) => (
+								<CurrencyInput
+									{...field}
+									className={formInputClass(
+										!!form.formState.errors.sellingPrice,
+									)}
+									placeholder='2 800 000'
+								/>
+							)}
 						/>
 					</FormField>
 				</div>

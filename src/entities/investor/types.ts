@@ -16,6 +16,13 @@ export interface InvestorListItem {
 	comments: string | null
 	documents: DocumentInfo[]
 	createdAt: string
+
+	dealInvestors: {
+		deal: {
+			status: DealStatus
+		}
+	}[]
+
 	_count: {
 		dealInvestors: number
 	}

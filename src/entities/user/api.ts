@@ -35,3 +35,6 @@ export const activateUserApi = (id: string) =>
 
 export const deleteUserPermanentlyApi = (id: string) =>
 	api.delete(`/users/${id}/permanent`)
+
+export const resetAllApi = (dangerToken: string) =>
+	api.post('/auth/reset-all', { dangerToken })

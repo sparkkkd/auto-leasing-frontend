@@ -6,7 +6,6 @@ import type {
 	DocumentQueryParams,
 	DocumentsList,
 	ExpiringInsurance,
-	GenerateDocumentParams,
 } from './types'
 
 export const getDocumentsApi = (params?: DocumentQueryParams) =>
@@ -37,14 +36,19 @@ export const getExpiringInsuranceApi = (days?: number) =>
 		params: days ? { days } : undefined,
 	})
 
-export const generateDocumentApi = async ({
-	dealId,
-	template,
-}: GenerateDocumentParams): Promise<Blob> => {
-	const response = await api.get(`/documents/generate/${dealId}`, {
-		params: { template },
-		responseType: 'blob',
-	})
+export const generateClientContractApi = (dealId: string) =>
+	api
+		.get(`/documents/generate/client/${dealId}`, {
+			responseType: 'blob',
+		})
+		.then((res) => res.data as Blob)
 
-	return response.data as Blob
-}
+export const generateInvestorContractApi = (
+	dealId: string,
+	investorId: string,
+) =>
+	api
+		.get(`/documents/generate/${dealId}/investor/${investorId}`, {
+			responseType: 'blob',
+		})
+		.then((res) => res.data as Blob)

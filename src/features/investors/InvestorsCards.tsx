@@ -115,6 +115,11 @@ const InvestorCard = ({ investor, isFetching, onClick }: InvestorCardProps) => {
 				<Badge variant='default' className='text-[11px]'>
 					Сделки: {investor._count.dealInvestors}
 				</Badge>
+				{investor.dealInvestors.some((di) => di.deal.status === 'ACTIVE') && (
+					<Badge variant='success' className='text-[11px]'>
+						Есть активная
+					</Badge>
+				)}
 			</div>
 		</Card>
 	)

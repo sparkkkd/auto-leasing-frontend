@@ -31,6 +31,7 @@ import { PaymentFormModal } from '@/features/payments/modal/PaymentFormModal'
 import type { PaymentDirection } from '@/entities/payment'
 import { DealDetailsCommentsNotes } from '@/features/deals/deals-details/DealDetailsCommentsNotes'
 import { DealDetailsContracts } from '@/features/deals/deals-details/DealDetailsContracts'
+import { formatFullName } from '@/shared/utils'
 
 export const DealDetailsPage = () => {
 	const navigate = useNavigate()
@@ -192,6 +193,14 @@ export const DealDetailsPage = () => {
 
 			<DealDetailsContracts
 				dealId={deal.id}
+				investors={deal.dealInvestors.map((di) => ({
+					id: di.investor.id,
+					fullName: formatFullName(
+						di.investor.lastName,
+						di.investor.firstName,
+						di.investor.middleName,
+					),
+				}))}
 				contractNumber={deal.contractNumber}
 			/>
 
