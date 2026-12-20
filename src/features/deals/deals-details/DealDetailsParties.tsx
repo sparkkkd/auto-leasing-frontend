@@ -2,7 +2,7 @@ import { Card } from '@/components/ui'
 import type { DealDetails } from '@/entities/deal/types'
 import { INVESTOR_TYPE_MAP } from '@/entities/investor'
 import { routes } from '@/shared/routes'
-import { formatPhone } from '@/shared/utils'
+import { formatFullName, formatPhone } from '@/shared/utils'
 import { Link } from 'react-router-dom'
 
 interface DealDetailsPartiesProps {
@@ -59,7 +59,11 @@ export const DealDetailsParties = ({ deal }: DealDetailsPartiesProps) => {
 								className='block group'
 							>
 								<div className='text-sm font-semibold text-accent group-hover:underline'>
-									{di.investor.lastName} {di.investor.firstName}
+									{formatFullName(
+										di.investor.lastName,
+										di.investor.firstName,
+										di.investor.middleName,
+									)}
 								</div>
 								<div className='text-xs text-muted mt-0.5'>
 									{INVESTOR_TYPE_MAP[di.investor.type]?.label ||

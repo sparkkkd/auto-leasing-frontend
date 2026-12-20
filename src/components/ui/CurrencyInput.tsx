@@ -16,29 +16,39 @@ export const CurrencyInput = forwardRef<HTMLInputElement, CurrencyInputProps>(
 			if (value === '' || value === null || value === undefined) {
 				setDisplayValue('')
 			} else {
-				const raw = String(value).replace(/\s/g, '')
-				setDisplayValue(
-					raw ? new Intl.NumberFormat('ru-RU').format(Number(raw)) : '',
-				)
+				const num = parseFloat(String(value).replace(',', '.'))
+				if (!isNaN(num)) {
+					setDisplayValue(
+						new Intl.NumberFormat('ru-RU').format(Math.round(num)),
+					)
+				} else {
+					setDisplayValue('')
+				}
 			}
 		}, [value])
 
 		const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-			const rawValue = e.target.value.replace(/[^\d]/g, '')
-			const formatted = rawValue
-				? new Intl.NumberFormat('ru-RU').format(Number(rawValue))
-				: ''
+			const raw = e.target.value.replace(/[^\d.,]/g, '').replace(',', '.')
 
-			setDisplayValue(formatted)
+			const num = parseFloat(raw)
 
-			onChange(rawValue)
+			if (!isNaN(num)) {
+				const rounded = Math.round(num)
+				setDisplayValue(new Intl.NumberFormat('ru-RU').format(rounded))
+				onChange(String(rounded))
+			} else if (raw === '' || raw === '.') {
+				setDisplayValue('')
+				onChange('')
+			} else {
+				setDisplayValue(raw)
+			}
 		}
 
 		return (
 			<input
 				ref={ref}
 				type='text'
-				inputMode='numeric'
+				inputMode='decimal'
 				value={displayValue}
 				onChange={handleChange}
 				className={className}

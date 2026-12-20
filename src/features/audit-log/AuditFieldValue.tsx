@@ -28,8 +28,6 @@ export const AuditFieldValue = ({
 	isOldValue,
 }: AuditFieldValueProps) => {
 	if (fieldName === 'investors' && Array.isArray(value)) {
-		console.log({ fieldName, value })
-
 		return (
 			<div className='space-y-1'>
 				{value.map((item, index) => {

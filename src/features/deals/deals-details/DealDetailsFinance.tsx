@@ -1,6 +1,6 @@
 import { Card } from '@/components/ui'
 import type { DealDetails } from '@/entities/deal/types'
-import { cn, formatCurrency } from '@/shared/utils'
+import { cn, formatCurrency, formatFullName } from '@/shared/utils'
 
 interface DealDetailsFinanceProps {
 	deal: DealDetails
@@ -55,24 +55,48 @@ export const DealDetailsFinance = ({ deal }: DealDetailsFinanceProps) => {
 						Инвесторы
 					</h3>
 					<div className='space-y-4'>
-						{deal.investorsRemaining.map((inv, i) => {
+						{deal.dealInvestors.map((di, i) => {
 							const isLast = deal.dealInvestors.length - 1 === i
 
 							return (
-								<div key={inv.investorId} className='space-y-2'>
+								<div key={di.investor.id} className='space-y-2'>
 									<div className='text-sm font-medium text-accent'>
-										{inv.investorName}
+										{formatFullName(
+											di.investor.lastName,
+											di.investor.firstName,
+											di.investor.middleName,
+										)}
 									</div>
 									<div className='flex justify-between'>
-										<span className='text-sm text-muted'>Общая сумма:</span>
+										<span className='text-sm text-muted'>
+											Сумма инвестирования:
+										</span>
 										<span className='text-sm font-medium'>
-											{formatCurrency(inv.totalAmount)}
+											{formatCurrency(di.investorTotalAmount)}
+										</span>
+									</div>
+									<div className='flex justify-between'>
+										<span className='text-sm text-muted'>Наценка:</span>
+										<span className='text-sm font-medium'>
+											{formatCurrency(di.investorMarkup)}
+										</span>
+									</div>
+									<div className='flex justify-between'>
+										<span className='text-sm text-muted'>Процент наценки</span>
+										<span className='text-sm font-medium'>
+											{di.investorMarkupPercent}%
+										</span>
+									</div>
+									<div className='flex justify-between'>
+										<span className='text-sm text-muted'>Сумма к оплате:</span>
+										<span className='text-sm font-medium'>
+											{formatCurrency(di.investorTotalReturn)}
 										</span>
 									</div>
 									<div className='flex justify-between'>
 										<span className='text-sm text-muted'>Выплачено:</span>
 										<span className='text-sm font-medium text-green-600'>
-											{formatCurrency(inv.paid)}
+											{formatCurrency(di.paid)}
 										</span>
 									</div>
 									<div
@@ -84,7 +108,7 @@ export const DealDetailsFinance = ({ deal }: DealDetailsFinanceProps) => {
 									>
 										<span className='text-sm font-semibold'>Остаток:</span>
 										<span className='text-sm font-bold text-red-600'>
-											{formatCurrency(inv.remaining)}
+											{formatCurrency(di.remaining)}
 										</span>
 									</div>
 								</div>

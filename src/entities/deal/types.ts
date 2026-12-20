@@ -73,6 +73,13 @@ export interface DealInvestorDetails {
 	id: string
 	investorTotalAmount: string | number
 	investorFirstPaymentDate: string | null
+	investorMarkupPercent: string | number
+	investorMarkup: string | number
+	investorTotalReturn: string | number
+	investorMonthlyPayment: string | number
+	paid: number
+	remaining: number
+
 	investor: {
 		id: string
 		lastName: string
@@ -139,13 +146,6 @@ export interface DealDetails {
 	> | null
 
 	clientRemaining: number
-	investorsRemaining: {
-		investorId: string
-		investorName: string
-		totalAmount: number
-		paid: number
-		remaining: number
-	}[]
 	clientPaid: number
 	investorPaid: number
 }
@@ -179,6 +179,10 @@ export type CreateDealInput = {
 		investorId: string
 		investorTotalAmount: number
 		investorFirstPaymentDate?: string
+		investorMarkupPercent: number
+		investorMarkup: number
+		investorTotalReturn: number
+		investorMonthlyPayment: number
 	}[]
 	carId: string
 	contractScanId?: string

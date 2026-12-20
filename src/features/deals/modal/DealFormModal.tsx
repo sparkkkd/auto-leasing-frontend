@@ -27,6 +27,7 @@ import { Select } from '@/components/ui/Select'
 import { CurrencyInput } from '@/components/ui/CurrencyInput'
 import type { DealDetails } from '@/entities/deal/types'
 import { DeleteIcon, PlusIcon } from '@/shared/icons'
+import { getDefaultMarkupPercent } from '@/shared/utils/getDefaultMarkupPercent'
 
 interface DealFormModalProps {
 	isOpen: boolean
@@ -124,6 +125,7 @@ export const DealFormModal = ({
 		name: 'clientTotalAmount',
 	})
 	const term = useWatch({ control: form.control, name: 'term' })
+	const investors = useWatch({ control: form.control, name: 'investors' })
 
 	const carSellingPriceHint = useMemo(() => {
 		if (!carId || !carsData?.data) return undefined
@@ -205,6 +207,99 @@ export const DealFormModal = ({
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [clientTotalAmount, firstPayment, term])
 
+	const prevEditableValues = useRef<
+		Map<string, { totalAmount: string; percent: string; term: number }>
+	>(new Map())
+
+	useEffect(() => {
+		const currentTerm = parseInt(term || '0', 10)
+		if (!currentTerm || currentTerm <= 0) return
+		if (!investors || investors.length === 0) return
+
+		fields.forEach((_, index) => {
+			const inv = investors[index]
+			if (!inv) return
+
+			const totalAmount = inv.investorTotalAmount || '0'
+			const currentPercent = inv.investorMarkupPercent ?? ''
+			const prev = prevEditableValues.current.get(String(index))
+
+			const isTermChanged = !prev || prev.term !== currentTerm
+			const isAmountChanged = !prev || prev.totalAmount !== totalAmount
+			const isPercentChanged = !prev || prev.percent !== currentPercent
+
+			if (!isTermChanged && !isAmountChanged && !isPercentChanged) return
+
+			const defaultPercent = getDefaultMarkupPercent(currentTerm)
+
+			let percentToUse: number
+
+			if (isTermChanged) {
+				percentToUse = defaultPercent
+				form.setValue(
+					`investors.${index}.investorMarkupPercent`,
+					String(defaultPercent),
+					{ shouldValidate: true },
+				)
+			} else if (currentPercent === '' || currentPercent === '0') {
+				percentToUse = defaultPercent
+			} else {
+				percentToUse = parseFloat(currentPercent)
+			}
+
+			const totalAmountNum = parseFloat(totalAmount)
+			const markup = totalAmountNum * (percentToUse / 100)
+			const totalReturn = totalAmountNum + markup
+			const monthlyPayment = totalReturn / currentTerm
+
+			const currentMarkup = form.getValues(`investors.${index}.investorMarkup`)
+			const currentTotalReturn = form.getValues(
+				`investors.${index}.investorTotalReturn`,
+			)
+			const currentMonthlyPayment = form.getValues(
+				`investors.${index}.investorMonthlyPayment`,
+			)
+
+			if (String(markup) !== currentMarkup) {
+				form.setValue(`investors.${index}.investorMarkup`, String(markup), {
+					shouldValidate: true,
+				})
+			}
+			if (String(totalReturn) !== currentTotalReturn) {
+				form.setValue(
+					`investors.${index}.investorTotalReturn`,
+					String(totalReturn),
+					{ shouldValidate: true },
+				)
+			}
+			if (String(monthlyPayment) !== currentMonthlyPayment) {
+				form.setValue(
+					`investors.${index}.investorMonthlyPayment`,
+					String(monthlyPayment),
+					{ shouldValidate: true },
+				)
+			}
+
+			prevEditableValues.current.set(String(index), {
+				totalAmount,
+				percent: currentPercent,
+				term: currentTerm,
+			})
+		})
+
+		if (fields.length < prevEditableValues.current.size) {
+			const newMap = new Map<
+				string,
+				{ totalAmount: string; percent: string; term: number }
+			>()
+			fields.forEach((_, index) => {
+				const prev = prevEditableValues.current.get(String(index))
+				if (prev) newMap.set(String(index), prev)
+			})
+			prevEditableValues.current = newMap
+		}
+	}, [term, investors, fields, form])
+
 	useEffect(() => {
 		if (!isOpen) return
 
@@ -231,6 +326,10 @@ export const DealFormModal = ({
 					investorFirstPaymentDate: di.investorFirstPaymentDate
 						? formatInputDate(di.investorFirstPaymentDate)
 						: '',
+					investorMarkupPercent: String(di.investorMarkupPercent),
+					investorMarkup: String(di.investorMarkup),
+					investorTotalReturn: String(di.investorTotalReturn),
+					investorMonthlyPayment: String(di.investorMonthlyPayment),
 				})),
 			})
 		} else {
@@ -475,6 +574,10 @@ export const DealFormModal = ({
 									investorId: '',
 									investorTotalAmount: '',
 									investorFirstPaymentDate: '',
+									investorMarkup: '',
+									investorMarkupPercent: '',
+									investorMonthlyPayment: '',
+									investorTotalReturn: '',
 								})
 							}
 							className='flex items-center gap-1'
@@ -489,13 +592,13 @@ export const DealFormModal = ({
 						</p>
 					)}
 
-					<div className='space-y-3'>
+					<div className='space-y-3 relative'>
 						{fields.map((field, index) => (
 							<div
 								key={field.id}
-								className='grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 border border-edge rounded-lg bg-wash/30 relative group'
+								className='grid grid-cols-3 md:grid-cols-3 gap-4 items-start p-4 border border-edge rounded-lg bg-wash/30 relative group'
 							>
-								<div className='md:col-span-4'>
+								<div className='col-span-3 sm:col-span-2'>
 									<FormField
 										label='Инвестор'
 										required
@@ -526,7 +629,7 @@ export const DealFormModal = ({
 									</FormField>
 								</div>
 
-								<div className='md:col-span-3'>
+								<div className='col-span-3 sm:col-span-1'>
 									<FormField
 										label='Сумма'
 										required
@@ -552,7 +655,38 @@ export const DealFormModal = ({
 									</FormField>
 								</div>
 
-								<div className='md:col-span-4'>
+								<div className='col-span-3 sm:col-span-1'>
+									<FormField
+										label='% наценки'
+										required
+										error={
+											form.formState.errors.investors?.[index]
+												?.investorMarkupPercent?.message
+										}
+									>
+										<Controller
+											name={`investors.${index}.investorMarkupPercent`}
+											control={form.control}
+											render={({ field }) => (
+												<input
+													type='text'
+													inputMode='decimal'
+													{...field}
+													className={formInputClass(
+														!!form.formState.errors.investors?.[index]
+															?.investorMarkupPercent?.message,
+													)}
+													placeholder='30'
+													min={0}
+													max={100}
+													step={0.1}
+												/>
+											)}
+										/>
+									</FormField>
+								</div>
+
+								<div className='col-span-3 sm:col-span-2'>
 									<FormField
 										label='Дата первого платежа'
 										error={
@@ -571,7 +705,7 @@ export const DealFormModal = ({
 															!!form.formState.errors.investors?.[index]
 																?.investorFirstPaymentDate?.message,
 														),
-														'py-2',
+														'py-1.5',
 													)}
 													value={field.value || ''}
 													onChange={field.onChange}
@@ -583,12 +717,105 @@ export const DealFormModal = ({
 									</FormField>
 								</div>
 
-								<div className='md:col-span-1 flex items-center justify-center pb-2'>
+								<div className='col-span-3 sm:col-span-1'>
+									<FormField
+										label='Наценка'
+										required
+										error={
+											form.formState.errors.investors?.[index]?.investorMarkup
+												?.message
+										}
+									>
+										<Controller
+											name={`investors.${index}.investorMarkup`}
+											control={form.control}
+											render={({ field }) => (
+												<CurrencyInput
+													{...field}
+													readOnly
+													tabIndex={-1}
+													className={cn(
+														formInputClass(
+															!!form.formState.errors.investors?.[index]
+																?.investorMarkup?.message,
+														),
+														'bg-wash/60 text-muted cursor-not-allowed',
+													)}
+													placeholder='0'
+												/>
+											)}
+										/>
+									</FormField>
+								</div>
+
+								<div className='col-span-3 sm:col-span-1'>
+									<FormField
+										label='Итого к возврату'
+										required
+										error={
+											form.formState.errors.investors?.[index]
+												?.investorTotalReturn?.message
+										}
+									>
+										<Controller
+											name={`investors.${index}.investorTotalReturn`}
+											control={form.control}
+											render={({ field }) => (
+												<CurrencyInput
+													{...field}
+													readOnly
+													tabIndex={-1}
+													className={cn(
+														formInputClass(
+															!!form.formState.errors.investors?.[index]
+																?.investorTotalReturn?.message,
+														),
+														'bg-wash/60 text-muted cursor-not-allowed font-semibold',
+													)}
+													placeholder='0'
+												/>
+											)}
+										/>
+									</FormField>
+								</div>
+
+								<div className='col-span-3 sm:col-span-1'>
+									<FormField
+										label='Ежемесячный платеж'
+										required
+										error={
+											form.formState.errors.investors?.[index]
+												?.investorMonthlyPayment?.message
+										}
+									>
+										<Controller
+											name={`investors.${index}.investorMonthlyPayment`}
+											control={form.control}
+											render={({ field }) => (
+												<CurrencyInput
+													{...field}
+													readOnly
+													tabIndex={-1}
+													className={cn(
+														formInputClass(
+															!!form.formState.errors.investors?.[index]
+																?.investorMonthlyPayment?.message,
+														),
+														'bg-wash/60 text-muted cursor-not-allowed',
+													)}
+													placeholder='0'
+												/>
+											)}
+										/>
+									</FormField>
+								</div>
+
+								<div className='w-full col-span-3 flex justify-end'>
 									<Button
 										type='button'
 										variant='ghost'
 										size='sm'
-										className='text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-300'
+										className='w-fit text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-300'
 										onClick={() => remove(index)}
 										disabled={fields.length === 1}
 										title='Удалить инвестора'

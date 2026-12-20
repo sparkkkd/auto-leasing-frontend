@@ -5,7 +5,7 @@ import { DEAL_STATUS_MAP, useDeleteDeal } from '@/entities/deal'
 import { getApiErrorMessage } from '@/shared/api/api-error'
 import { useConfirmDialog } from '@/shared/hooks'
 import { useCan } from '@/shared/hooks/useCan'
-import { formatDate } from '@/shared/utils'
+import { formatCurrency, formatDate } from '@/shared/utils'
 
 import { Badge, Button, Card, ConfirmDialog } from '@/components/ui'
 import { DealFormModal } from '@/features/deals/modal/DealFormModal'
@@ -59,6 +59,9 @@ export const DealDetailsHeader = ({
 					<div className='mt-2 text-sm text-muted'>
 						Срок: {formatDate(deal.startDate)} — {formatDate(deal.endDate)} (
 						{deal.term} мес.)
+					</div>
+					<div className='mt-2 text-sm text-muted'>
+						Ежемесячный платеж: {formatCurrency(deal.monthlyPayment)}
 					</div>
 					<div className='mt-3 text-xs text-muted/70'>
 						<div>Дата создания: {formatDate(deal.createdAt)}</div>

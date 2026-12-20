@@ -44,10 +44,17 @@ export const DealDetailsPaymentSchedule = ({
 		<Card padding='none'>
 			<div className='p-4'>
 				<h2 className='text-lg font-semibold mb-2'>График платежей клиента</h2>
+
 				<div className='text-xs text-muted'>
-					Ежемесячный платеж: {formatCurrency(schedule.monthlyPayment)} · Срок:{' '}
-					{schedule.term} мес. · Период: {formatDate(schedule.startDate)} —{' '}
-					{formatDate(schedule.endDate)}
+					Ежемесячный платеж: {formatCurrency(schedule.monthlyPayment)}
+				</div>
+
+				<div className='flex gap-x-1 text-xs text-muted'>
+					<span>Срок: {schedule.term} мес.</span>
+					<span>
+						Период: {formatDate(schedule.startDate)} —{' '}
+						{formatDate(schedule.endDate)}
+					</span>
 				</div>
 			</div>
 

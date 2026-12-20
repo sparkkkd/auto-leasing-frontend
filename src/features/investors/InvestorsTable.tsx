@@ -84,8 +84,6 @@ interface InvestorRowProps {
 }
 
 const InvestorRow = ({ investor, onClick, isFetching }: InvestorRowProps) => {
-	console.log(investor)
-
 	return (
 		<tr
 			className={cn(
@@ -113,7 +111,6 @@ const InvestorRow = ({ investor, onClick, isFetching }: InvestorRowProps) => {
 				{investor.phone && <div>{formatPhone(investor.phone)}</div>}
 			</td>
 			<td className='py-3 px-4 text-sm'>
-				{/* {investor._count.dealInvestors} */}
 				<div className='flex gap-x-2'>
 					<span className='text-sm'>{investor._count.dealInvestors}</span>
 					{investor.dealInvestors.some((di) => di.deal.status === 'ACTIVE') && (

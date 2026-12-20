@@ -50,6 +50,10 @@ const formValuesToCreatePayload = (values: DealFormValues): CreateDealInput => {
 			investorTotalAmount: Number(inv.investorTotalAmount),
 			investorFirstPaymentDate:
 				formatDateForApi(inv.investorFirstPaymentDate) || undefined,
+			investorMarkupPercent: Number(inv.investorMarkupPercent),
+			investorMarkup: Number(inv.investorMarkup),
+			investorTotalReturn: Number(inv.investorTotalReturn),
+			investorMonthlyPayment: Number(inv.investorMonthlyPayment),
 		})),
 	} as CreateDealInput
 }
@@ -82,6 +86,10 @@ const formValuesToUpdatePayload = (values: DealFormValues): UpdateDealInput => {
 			investorTotalAmount: Number(inv.investorTotalAmount),
 			investorFirstPaymentDate:
 				formatDateForApi(inv.investorFirstPaymentDate) || undefined,
+			investorMarkupPercent: Number(inv.investorMarkupPercent),
+			investorMarkup: Number(inv.investorMarkup),
+			investorTotalReturn: Number(inv.investorTotalReturn),
+			investorMonthlyPayment: Number(inv.investorMonthlyPayment),
 		})),
 	} as UpdateDealInput
 }

@@ -77,6 +77,35 @@ export const dealFormSchema = z
 							(val) => !val || !isNaN(Date.parse(val)),
 							'Некорректная дата',
 						),
+					investorMarkupPercent: z
+						.string()
+						.min(1, 'Процент обязателен')
+						.refine(
+							(val) =>
+								!isNaN(Number(val)) && Number(val) >= 0 && Number(val) <= 100,
+							'Процент должен быть от 0 до 100',
+						),
+					investorMarkup: z
+						.string()
+						.min(1, 'Наценка обязательна')
+						.refine(
+							(val) => !isNaN(Number(val)) && Number(val) >= 0,
+							'Должно быть >= 0',
+						),
+					investorTotalReturn: z
+						.string()
+						.min(1, 'Итоговая сумма обязательна')
+						.refine(
+							(val) => !isNaN(Number(val)) && Number(val) >= 0,
+							'Должно быть >= 0',
+						),
+					investorMonthlyPayment: z
+						.string()
+						.min(1, 'Ежемесячный платеж обязателен')
+						.refine(
+							(val) => !isNaN(Number(val)) && Number(val) >= 0,
+							'Должно быть >= 0',
+						),
 				}),
 			)
 			.min(1, 'Добавьте хотя бы одного инвестора'),

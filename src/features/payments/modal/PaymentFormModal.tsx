@@ -10,7 +10,12 @@ import {
 	type PaymentFormValues,
 } from '@/entities/payment/schemas'
 import { getApiErrorMessage } from '@/shared/api/api-error'
-import { cn, formatInputDate, formInputClass } from '@/shared/utils'
+import {
+	cn,
+	formatFullName,
+	formatInputDate,
+	formInputClass,
+} from '@/shared/utils'
 
 import { Button, DateInput, FormField, Modal } from '@/components/ui'
 import { PAYMENT_DIRECTION_OPTIONS } from '@/entities/payment'
@@ -91,7 +96,11 @@ export const PaymentFormModal = ({
 		if (!selectedDeal?.dealInvestors) return []
 		return selectedDeal.dealInvestors.map((di) => ({
 			value: di.investor.id,
-			label: `${di.investor.lastName} ${di.investor.firstName}`,
+			label: formatFullName(
+				di.investor.lastName,
+				di.investor.firstName,
+				di.investor.middleName,
+			),
 		}))
 	}, [selectedDeal])
 
