@@ -77,6 +77,14 @@ export interface AuditLogChanges {
 	activation?: { isActive: boolean }
 }
 
+export type InvestorChange = {
+	investorId: string
+	investorName: string
+	type: 'updated' | 'added' | 'removed'
+	changes?: Record<string, { old: string | number; new: string | number }>
+	data?: Record<string, string | number>
+}
+
 export interface ChangeField {
 	name: string
 	before: unknown

@@ -1,5 +1,3 @@
-// src/features/auth/DangerResetModal.tsx
-
 import { Button, Modal } from '@/components/ui'
 
 interface DangerResetModalProps {

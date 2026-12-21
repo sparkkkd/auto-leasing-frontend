@@ -27,7 +27,6 @@ import { Select } from '@/components/ui/Select'
 import { CurrencyInput } from '@/components/ui/CurrencyInput'
 import type { DealDetails } from '@/entities/deal/types'
 import { DeleteIcon, PlusIcon } from '@/shared/icons'
-import { getDefaultMarkupPercent } from '@/shared/utils/getDefaultMarkupPercent'
 
 interface DealFormModalProps {
 	isOpen: boolean
@@ -207,10 +206,6 @@ export const DealFormModal = ({
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [clientTotalAmount, firstPayment, term])
 
-	const prevEditableValues = useRef<
-		Map<string, { totalAmount: string; percent: string; term: number }>
-	>(new Map())
-
 	useEffect(() => {
 		const currentTerm = parseInt(term || '0', 10)
 		if (!currentTerm || currentTerm <= 0) return
@@ -221,31 +216,12 @@ export const DealFormModal = ({
 			if (!inv) return
 
 			const totalAmount = inv.investorTotalAmount || '0'
-			const currentPercent = inv.investorMarkupPercent ?? ''
-			const prev = prevEditableValues.current.get(String(index))
+			const currentPercentStr = inv.investorMarkupPercent ?? ''
 
-			const isTermChanged = !prev || prev.term !== currentTerm
-			const isAmountChanged = !prev || prev.totalAmount !== totalAmount
-			const isPercentChanged = !prev || prev.percent !== currentPercent
-
-			if (!isTermChanged && !isAmountChanged && !isPercentChanged) return
-
-			const defaultPercent = getDefaultMarkupPercent(currentTerm)
-
-			let percentToUse: number
-
-			if (isTermChanged) {
-				percentToUse = defaultPercent
-				form.setValue(
-					`investors.${index}.investorMarkupPercent`,
-					String(defaultPercent),
-					{ shouldValidate: true },
-				)
-			} else if (currentPercent === '' || currentPercent === '0') {
-				percentToUse = defaultPercent
-			} else {
-				percentToUse = parseFloat(currentPercent)
-			}
+			const percentToUse =
+				currentPercentStr === '' || currentPercentStr === '0'
+					? 0
+					: parseFloat(currentPercentStr)
 
 			const totalAmountNum = parseFloat(totalAmount)
 			const markup = totalAmountNum * (percentToUse / 100)
@@ -279,25 +255,7 @@ export const DealFormModal = ({
 					{ shouldValidate: true },
 				)
 			}
-
-			prevEditableValues.current.set(String(index), {
-				totalAmount,
-				percent: currentPercent,
-				term: currentTerm,
-			})
 		})
-
-		if (fields.length < prevEditableValues.current.size) {
-			const newMap = new Map<
-				string,
-				{ totalAmount: string; percent: string; term: number }
-			>()
-			fields.forEach((_, index) => {
-				const prev = prevEditableValues.current.get(String(index))
-				if (prev) newMap.set(String(index), prev)
-			})
-			prevEditableValues.current = newMap
-		}
 	}, [term, investors, fields, form])
 
 	useEffect(() => {

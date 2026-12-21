@@ -1,4 +1,3 @@
-// src/features/investors/modal/InvestorFormModal.tsx
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
@@ -9,6 +8,8 @@ import {
 	investorFormSchema,
 	type InvestorFormValues,
 } from '@/entities/investor/schemas'
+import { getApiErrorMessage } from '@/shared/api/api-error'
+import { useMediaQuery } from '@/shared/hooks'
 import {
 	cn,
 	formatDepartmentCodeInput,
@@ -20,9 +21,8 @@ import {
 
 import { Button, DateInput, FormField, Modal } from '@/components/ui'
 import { Select } from '@/components/ui/Select'
+
 import type { InvestorDetails } from '@/entities/investor/types'
-import { getApiErrorMessage } from '@/shared/api/api-error'
-import { useMediaQuery } from '@/shared/hooks'
 
 interface InvestorFormModalProps {
 	isOpen: boolean

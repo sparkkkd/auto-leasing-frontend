@@ -7,6 +7,14 @@ export const getChangedFields = (log: AuditLogDetails): ChangeField[] => {
 
 	if (action === 'UPDATE' && changes.updated) {
 		return Object.entries(changes.updated).map(([fieldName, change]) => {
+			if (fieldName === 'investors' && Array.isArray(change)) {
+				return {
+					name: fieldName,
+					before: change,
+					after: change,
+				}
+			}
+
 			const { old, new: newValue } = change as { old: unknown; new: unknown }
 			return {
 				name: fieldName,
