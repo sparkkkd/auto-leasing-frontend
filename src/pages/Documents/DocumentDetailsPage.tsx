@@ -233,7 +233,8 @@ export const DocumentDetailsPage = () => {
 					<h2 className='text-lg font-semibold mb-4'>Превью</h2>
 					<div className='flex items-center justify-center p-4'>
 						<img
-							src={`/uploads/${document.fileName}`}
+							// src={`/uploads/${document.fileName}`} dev only
+							src={`${import.meta.env.VITE_API_URL}/uploads/${document.fileName}`}
 							alt={document.originalName}
 							className='max-w-full max-h-[600px] object-contain rounded'
 						/>
