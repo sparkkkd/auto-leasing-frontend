@@ -201,6 +201,7 @@ export const Select = ({
 		indicatorSeparator: () => ({ display: 'none' }),
 		dropdownIndicator: (provided, state) => ({
 			...provided,
+			display: state.isDisabled ? 'none' : 'flex',
 			color: state.isFocused ? c.accent : isDark ? '#FFFFFF' : c.muted,
 			padding: '4px',
 			transition: 'color 0.15s ease-in-out',
